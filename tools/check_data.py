@@ -29,6 +29,14 @@ EXPECTED_NIST = (19, 72)  # AI RMF 1.0 categories, subcategories
 NIST_COLUMNS = ["function", "category_id", "category", "subcategory_id", "subcategory"]
 CROSSWALK_COLUMNS = ["metric_id", "subcategory_id", "relation", "uncertain", "rationale", "basis", "basis_quote"]
 
+# NIST AI 600-1, the Generative AI Profile: its 12 risks and its suggested actions, and the
+# number of AI RMF subcategories those actions are listed under.
+EXPECTED_PROFILE = (12, 212, 49)
+PROFILE_RISK_COLUMNS = ["risk_id", "risk", "definition"]
+PROFILE_ACTION_COLUMNS = ["action_id", "subcategory_id", "action", "risk_ids", "risk_tags", "ai_actor_tasks"]
+PROFILE_CROSSWALK_COLUMNS = ["metric_id", "action_id", "relation", "uncertain", "risk_ids", "rationale"]
+FUNCTION_CODES = {"GOVERN": "GV", "MAP": "MP", "MEASURE": "MS", "MANAGE": "MG"}
+
 GOALS = {"Technical Quality", "Governance & Risk", "Business Value"}
 TIERS = {"Foundational", "Intermediate", "Advanced"}
 # NIST AI RMF 1.0 trustworthiness characteristics (§3), plus environmental impact
@@ -77,7 +85,7 @@ def read(path):
         return header, [dict(zip(header, row)) | {"_len": len(row)} for row in reader]
 
 
-# Each rule takes the loaded tables (metrics, areas, NIST, crosswalk) and yields messages.
+# Each rule takes the loaded tables (metrics, areas, NIST, crosswalks) and yields messages.
 def r01_headers(d):
     mh, m, lh, l = d["mh"], d["m"], d["lh"], d["l"]
     if mh != METRIC_COLUMNS:
@@ -177,7 +185,9 @@ def r10_toolkit_use_cases(d):
 
 def r11_clean_whitespace(d):
     for name, rows in (("metrics.csv", d["m"]), ("areas.csv", d["l"]), ("nist-ai-rmf.csv", d["n"]), ("nist-ai-rmf-crosswalk.csv", d["x"]),
-                       ("metric-audit.csv", d["a"]), ("sources.csv", d["s"])):
+                       ("metric-audit.csv", d["a"]), ("sources.csv", d["s"]),
+                       ("nist-genai-profile-risks.csv", d["pr"]), ("nist-genai-profile-actions.csv", d["pa"]),
+                       ("nist-genai-profile-crosswalk.csv", d["px"])):
         for i, row in enumerate(rows, 2):
             for col, val in row.items():
                 if col != "_len" and isinstance(val, str) and (val != val.strip() or "\n" in val or "​" in val):
@@ -249,6 +259,8 @@ def r17_quotes_verbatim(d):
             text = _ws(" ".join(entry[k] for k in ("description", "section_about", "section_actions", "section_doc"))) if entry else ""
         elif basis.startswith("AI RMF 1.0 "):
             text = d["framework"]
+        elif basis.startswith("GAI Profile "):
+            text = _ws(next((a.get("action", "") for a in d["pa"] if a.get("action_id") == basis[len("GAI Profile "):]), ""))
         else:
             yield f"crosswalk line {i}: basis {basis!r} names no known source"
             continue
@@ -430,12 +442,98 @@ def r25_atlas_example(d):
                 yield f"atlas-example.csv line {i}: {col} {r.get(col)!r} is not a YYYY-MM-DD date"
 
 
+def r26_profile_tables(d):
+    """The Generative AI Profile's risks and actions are complete and refer to each other correctly."""
+    if d["prh"] != PROFILE_RISK_COLUMNS:
+        yield f"nist-genai-profile-risks.csv header is {d['prh']}, expected {PROFILE_RISK_COLUMNS}"
+        return
+    if d["pah"] != PROFILE_ACTION_COLUMNS:
+        yield f"nist-genai-profile-actions.csv header is {d['pah']}, expected {PROFILE_ACTION_COLUMNS}"
+        return
+    risks = [r.get("risk_id") for r in d["pr"]]
+    ids = [a.get("action_id") for a in d["pa"]]
+    counts = (len(set(risks)), len(set(ids)), len({a.get("subcategory_id") for a in d["pa"]}))
+    if counts != EXPECTED_PROFILE or len(risks) != len(set(risks)) or len(ids) != len(set(ids)):
+        yield f"the Generative AI Profile files hold {counts} distinct risks, actions and subcategories, expected {EXPECTED_PROFILE}, each id once"
+    subs = {r.get("subcategory_id") for r in d["n"]}
+    for i, r in enumerate(d["pr"], 2):
+        if not r.get("risk", "").strip() or not r.get("definition", "").strip():
+            yield f"nist-genai-profile-risks.csv line {i}: risk or definition is blank"
+    for i, a in enumerate(d["pa"], 2):
+        aid, sub = a.get("action_id", ""), a.get("subcategory_id", "")
+        if sub not in subs:
+            yield f"nist-genai-profile-actions.csv line {i}: subcategory {sub!r} is not in nist-ai-rmf.csv"
+        else:
+            function, number = sub.split(" ")
+            if not re.fullmatch(re.escape(f"{FUNCTION_CODES[function]}-{number}-") + r"\d{3}", aid):
+                yield f"nist-genai-profile-actions.csv line {i}: id {aid!r} does not belong to {sub}"
+        tagged = _parts(a.get("risk_ids", ""))
+        if not tagged or not a.get("action", "").strip() or not a.get("risk_tags", "").strip():
+            yield f"nist-genai-profile-actions.csv line {i}: action, risk_ids or risk_tags is blank"
+        for rid in tagged:
+            if rid not in risks:
+                yield f"nist-genai-profile-actions.csv line {i}: risk {rid!r} is not in nist-genai-profile-risks.csv"
+
+
+def r27_profile_crosswalk(d):
+    """Every link names a real metric and a real action, and only risks NIST tagged on that action."""
+    if d["pxh"] != PROFILE_CROSSWALK_COLUMNS:
+        yield f"nist-genai-profile-crosswalk.csv header is {d['pxh']}, expected {PROFILE_CROSSWALK_COLUMNS}"
+        return
+    if not d["px"]:
+        yield "nist-genai-profile-crosswalk.csv has no links"
+    metrics = {r.get("id") for r in d["m"]}
+    tags = {a.get("action_id"): set(_parts(a.get("risk_ids", ""))) for a in d["pa"]}
+    seen = set()
+    for i, r in enumerate(d["px"], 2):
+        mid, aid = r.get("metric_id"), r.get("action_id")
+        if mid not in metrics:
+            yield f"profile crosswalk line {i}: metric {mid!r} is not in metrics.csv"
+        if aid not in tags:
+            yield f"profile crosswalk line {i}: action {aid!r} is not in nist-genai-profile-actions.csv"
+        if (mid, aid) in seen:
+            yield f"profile crosswalk line {i}: {mid} is linked to {aid} twice"
+        seen.add((mid, aid))
+        if r.get("relation") not in ("primary", "supporting"):
+            yield f"profile crosswalk line {i}: relation {r.get('relation')!r} is not primary or supporting"
+        if r.get("uncertain") not in ("yes", "no"):
+            yield f"profile crosswalk line {i}: uncertain {r.get('uncertain')!r} is not yes or no"
+        if not r.get("rationale", "").strip():
+            yield f"profile crosswalk line {i}: rationale is blank"
+        for rid in _parts(r.get("risk_ids", "")):
+            if rid not in tags.get(aid, {rid}):
+                yield f"profile crosswalk line {i}: NIST does not tag {aid} with risk {rid}"
+
+
+def wording_only(link, metrics, actions):
+    """Two measurable signs that a Profile link rests on the action's wording alone. Returns
+    (outside, no_risk): `outside` when the action sits under a subcategory that stands for one
+    trustworthiness characteristic and the metric is not tagged with it; `no_risk` when the
+    link names none of the risks NIST tagged on the action."""
+    want = CHARACTERISTIC_OF.get(actions.get(link.get("action_id"), {}).get("subcategory_id"))
+    tagged = _parts(metrics.get(link.get("metric_id"), {}).get("characteristic", ""))
+    return bool(want) and want not in tagged, not _parts(link.get("risk_ids", ""))
+
+
+def r28_wording_only_primary(d):
+    """A primary link that rests on the action's wording alone must be marked uncertain
+    (or be recorded as supporting)."""
+    metrics = {r.get("id"): r for r in d["m"]}
+    actions = {a.get("action_id"): a for a in d["pa"]}
+    for i, r in enumerate(d["px"], 2):
+        outside, no_risk = wording_only(r, metrics, actions)
+        if r.get("relation") == "primary" and (outside or no_risk) and r.get("uncertain") != "yes":
+            why = " and ".join(w for w, on in (("its action sits under another characteristic", outside), ("it names none of the action's risks", no_risk)) if on)
+            yield f"profile crosswalk line {i}: {r.get('metric_id')} is primary for {r.get('action_id')} but {why}: mark it uncertain or supporting"
+
+
 RULES = {f.__name__.split("_")[0]: f for f in (
     r01_headers, r02_row_counts, r03_row_width, r04_ids, r05_unique_names, r06_required_fields,
     r07_area_known, r08_goal_and_tier, r09_areas_used_or_known_gaps, r10_toolkit_use_cases, r11_clean_whitespace,
     r12_nist_table, r13_crosswalk_references, r14_crosswalk_values, r15_crosswalk_duplicates, r16_every_metric_mapped,
     r17_quotes_verbatim, r18_characteristics, r19_measurement_methods, r20_characteristic_matches_crosswalk,
     r21_metric_audit, r22_sources_registry, r23_business_questions, r24_scorecard_template, r25_atlas_example,
+    r26_profile_tables, r27_profile_crosswalk, r28_wording_only_primary,
 )}
 
 
@@ -452,6 +550,9 @@ def check(root, disabled=()):
     d["qh"], d["q"] = read(root / "data/business-questions.csv")
     d["th"], d["t"] = read(root / "business-goals/scorecard-template.csv")
     d["eh"], d["e"] = read(root / "business-goals/atlas-example.csv")
+    d["prh"], d["pr"] = read(root / "data/nist-genai-profile-risks.csv")
+    d["pah"], d["pa"] = read(root / "data/nist-genai-profile-actions.csv")
+    d["pxh"], d["px"] = read(root / "crosswalk/nist-genai-profile-crosswalk.csv")
     with open(root / "sources/NIST-AI-RMF-Playbook.json", encoding="utf-8") as f:
         d["playbook"] = {x["title"].strip(): x for x in json.load(f)}
     # Words split across lines in the PDF text are rejoined before matching.

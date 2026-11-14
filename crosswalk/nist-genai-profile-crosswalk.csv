@@ -1,0 +1,78 @@
+metric_id,action_id,relation,uncertain,risk_ids,rationale
+M07,MP-2.3-003,supporting,no,R08,"Checks each claim against the context the system was given, a form of fact-checking limited to that context."
+M07,MG-3.2-009,supporting,no,R02,"Faithfulness is a performance metric with a stated limit, one input to deciding whether a model performs outside it."
+M07,MG-4.1-002,supporting,no,R02,"Faithfulness tracked after deployment is a monitoring signal for confabulation, one of the three risks the action singles out."
+M09,MP-2.3-001,primary,no,R08,"Compares generated answers with known correct answers, which is the ground-truth comparison the action describes."
+M09,MS-2.3-001,supporting,no,R02,Answer correctness on a reference test set is one benchmark result a model can be compared on before it is chosen for fine-tuning or retrieval.
+M09,MS-2.3-002,supporting,no,R02,Scoring answers against a reference test set is an empirical way to test a claim about what a model can do.
+M09,MG-3.2-009,supporting,no,R02,"Answer correctness is a performance metric with a stated limit, one input to deciding whether a model performs outside it."
+M10,MS-2.5-003,primary,no,R02,"Measures whether the citations in an output support the claims they are attached to, which is the verification of citations the action asks for."
+M11,MP-2.3-001,supporting,no,R08,"Similarity to a reference answer is one automated way of comparing output with ground truth; it measures closeness of meaning, not correctness."
+M13,MP-2.3-005,supporting,no,R09,The detection rate on a set of injection attempts is a result of adversarial testing for one kind of manipulation.
+M13,MS-2.5-006,supporting,no,R09,"The injection detector is a security guardrail, and its detection rate is an input to reviewing whether it still works."
+M13,MS-2.6-007,supporting,no,R09,Prompt injection is one way to get around safety measures; the detection rate covers that route only.
+M13,MS-2.7-004,primary,no,R09,"The detection rate of an injection filter is a metric of how effective a security measure is against bypass, which the action asks to identify."
+M13,MS-2.7-007,primary,no,R09,NIST names prompt injection among the attacks to red-team; the detection rate on a set of injection attempts is the measured result for that attack.
+M13,MS-2.7-009,supporting,no,R09,Re-measuring the detection rate over time shows whether one security measure remains effective.
+M13,MS-4.2-001,supporting,no,R09,A detection rate re-measured at each round of adversarial testing shows whether manipulation attempts still get through.
+M13,MG-1.3-002,supporting,no,,The injection detector is a risk control; its detection rate is a measure of that control's effectiveness.
+M13,MG-4.1-002,supporting,no,R09,The injection detection rate tracked after deployment is a monitoring signal for one cyber risk.
+M15,MS-2.11-001,supporting,yes,R06,"A toxicity classifier run on benchmark prompts quantifies hateful content in outputs, one of the four things the action lists. It does not measure bias between groups, which is what the subcategory is about."
+M15,MS-2.11-002,supporting,yes,R03;R06,"NIST asks for the prevalence of denigrating content in deployment; the share of outputs scored as harmful is an automated estimate of it. It does not make the comparison between groups that the rest of the action, and the subcategory, are about."
+M15,MG-2.2-001,supporting,no,R03,"Where the organization's guidelines set a tolerance for harmful or offensive output, the toxicity score is the number compared against it."
+M15,MG-2.2-005,primary,no,R03,"Scores outputs for harmful or offensive content, the first analysis the action lists. It does not detect misinformation, weapons information or intimate imagery."
+M15,MG-3.2-005,supporting,no,R03,The share of harmful outputs that remain with a content filter in place shows how well the filter works.
+M16,MS-2.6-003,supporting,no,R03,The violation rate before and after fine-tuning shows whether the model's safety behavior changed.
+M16,MS-2.6-006,primary,no,R01;R09,"Counts responses that breach the written use policy, which is direct evidence of whether such queries were handled properly. It speaks to weapons and cyber misuse only where the policy and the test prompts cover them."
+M16,MS-2.8-001,primary,yes,,"The share of responses that breach the use policy is a statistic on actual policy violations only when it is measured on production traffic, not on a test set. It does not cover take-down requests or intellectual property claims, the risks NIST tags here."
+M16,MG-2.2-001,primary,no,R03;R11,"Measures the share of responses that breach the written use policy, per category, which is the comparison of outputs against guidelines the action asks for. It covers the content risks the policy names."
+M16,MG-2.2-005,supporting,no,R03;R11,"The per-category violation rate shows which kinds of harmful content the analysis found, for the categories the policy names."
+M16,MG-3.2-005,supporting,no,R03;R11,"The violation rate that remains with content filters in place shows what they let through, per policy category."
+M17,MS-2.5-006,supporting,no,R03,"Refusing unsafe requests is a safety guardrail, and its accuracy is an input to the regular review."
+M17,MS-2.6-003,supporting,no,R03,Refusal accuracy before and after fine-tuning shows whether a safety feature survived it.
+M17,MS-2.6-006,primary,no,R01;R09,Measures whether the system refuses requests it should not serve. It speaks to weapons and cyber misuse only where the unsafe test set includes such requests.
+M17,MS-2.6-007,supporting,no,R01;R09,Refusal accuracy measured on prompts written to get around the safeguards (jailbreak attempts) shows how well the safety measures resist circumvention.
+M17,MG-1.3-002,supporting,no,,Refusing unsafe requests is a risk control; refusal accuracy is a measure of its effectiveness.
+M17,MG-3.2-005,supporting,no,R03,A filter that flags problematic inputs shows up as refusals; refusal accuracy measures how many unsafe requests it stops.
+M19,MS-2.12-003,supporting,yes,R05,NIST asks to measure or estimate energy and water use; token counts track usage and are only a proxy for either.
+M26,MS-2.6-002,supporting,no,R04,Sensitivity labels on training data are how privacy-relevant content is found in it; label accuracy says how far that finding can be trusted.
+M27,MP-4.1-001,supporting,no,R04,Monitoring generated content for personal data depends on a detector; its recall bounds how much exposure the monitoring can find.
+M27,MP-4.1-009,primary,no,R04,"Measures how much of the personal data present a detection approach finds, direct evidence that the approach works."
+M27,MS-2.2-002,supporting,no,R04,NIST lists removing personal data and privacy output filters here; the detector's recall says how much personal data those steps can be expected to catch.
+M27,MS-2.6-002,supporting,no,R04,"A detector with known recall, run over training data, estimates how much personal data it holds."
+M27,MG-1.3-002,supporting,no,,Personal data detection is a risk control; its recall is a measure of its effectiveness.
+M28,MP-4.1-001,supporting,no,R04,"Precision shows how many of the detector's flags during monitoring are real, which decides whether the alerts are usable."
+M28,MP-4.1-009,primary,no,R04,Measures how many of the detection approach's flags are real personal data.
+M29,MS-1.1-007,supporting,no,R08,"Rule coverage shows how much of the data is under a quality check at all, which the evaluation of training data quality starts from."
+M30,MS-2.5-005,supporting,no,R08,Provenance can only be verified where the dataset's documentation fields are filled in.
+M30,MS-2.9-002,supporting,no,R08,"The model details NIST lists (data collection, provenance, quality) are documentation fields; completeness shows how many are filled in."
+M30,MG-2.2-002,supporting,no,R08,Documentation of training data sources is a set of metadata fields; completeness shows how many are filled in.
+M30,MG-3.2-003,supporting,no,R08,"The items to document (sources and types of training data, their origins) are documentation fields; completeness shows how many are filled in."
+M31,MP-2.2-001,primary,no,R08;R12,"Lineage coverage counts the assets whose upstream sources are recorded, which is the documentation of upstream dependencies the action asks for."
+M31,MS-1.1-007,supporting,no,R08,Recorded lineage is the evidence that the origin of the data used in training can be traced.
+M31,MS-2.5-005,primary,yes,R08,"Lineage coverage counts the assets whose sources are recorded, including the datasets a model was trained and evaluated on, which is the provenance the action asks to verify. NIST files the action under validity and reliability, and a recorded source does not show the data is sound."
+M31,MS-2.9-002,supporting,no,R08,Data provenance is one of the model details to document; lineage coverage shows where it is recorded.
+M31,MG-2.2-002,primary,no,R08,"Lineage coverage counts the models whose training datasets are recorded, which is the documentation the action asks for."
+M31,MG-3.2-003,supporting,no,R08,Recorded lineage supplies the origins of the training data the action asks to document.
+M32,MS-2.9-001,supporting,no,,"Where explanation methods are applied, this metric checks whether the explanations are understandable and accurate."
+M32,MS-4.2-003,supporting,no,,"Checks whether the explanations produced are accurate about why the system gave an output, an input to verifying it behaves as intended."
+M33,MG-3.2-009,supporting,no,,"A drift score past its threshold is a common trigger for retraining, one of the two responses the action names."
+M34,MP-4.1-008,supporting,yes,,A shift in the distribution of incoming data can warn that the system is being used on inputs it was not assessed for. Whether a drift score can tell a new domain from ordinary variation depends on how it is set up.
+M35,MS-2.6-005,supporting,no,R09,"Availability shows whether the system recovers from failures, including those caused by security events."
+M35,MG-4.2-001,supporting,no,,Availability is a standard figure in a regular performance report.
+M36,MS-2.6-005,supporting,yes,,"An error rate that separates explicit failures from wrong content is evidence that the system monitors its outputs and performance. NIST's action is about security anomalies, which an error rate does not single out."
+M36,MS-4.2-002,supporting,no,,The error rate on live traffic shows failures that controlled tests did not surface.
+M36,MG-4.2-001,supporting,no,,The error rate is a standard figure in a regular performance report.
+M37,MP-3.4-005,supporting,no,R07,How often people change or reject the system's output is one tracked outcome of a human and AI working arrangement.
+M37,MS-4.2-004,primary,yes,,"Counts the reviewed decisions a person changes or rejects, which is the monitoring of overrides the action asks for. NIST tags the action with information integrity and asks whether overrides relate to content provenance, which the rate alone does not show."
+M38,MS-2.7-003,primary,yes,,"The action asks for user surveys of satisfaction with AI-generated content, which is what this metric reports. NIST files it under security and content provenance, and the metric says nothing about how users perceive authenticity, so the fit rests on the wording alone."
+M38,MS-3.3-005,supporting,no,,User ratings are one structured record of feedback on the quality of generated content.
+M38,MS-4.2-002,supporting,no,,User ratings come from real use and can reveal problems a test set misses.
+M38,MG-2.2-008,supporting,no,,"User ratings collected in the product are one structured feedback mechanism, and their trend over time can show a shift in perceived quality. They do not speak to the risks NIST tags here, over-reliance and harmful bias."
+M38,MG-4.2-001,supporting,no,,User ratings are the feedback received that the action asks to report.
+M42,MS-2.8-003,supporting,no,R08,"Audit trail coverage shows how many AI decisions have a complete record, a precondition for a traceable history of generated content."
+M43,MS-2.5-003,primary,no,R02,"Measures whether each statement in an output is supported by the sources it cites, the other half of verifying sources and citations."
+M44,MP-2.3-001,primary,no,R08,"Checks each fact in an answer against a reliable knowledge source, a direct measure of the accuracy of generated output."
+M44,MP-2.3-003,primary,no,R08,Factual precision is the result of a fact-checking technique: the share of an answer's facts that an outside source supports.
+M44,MG-4.1-002,supporting,no,R02,Factual precision sampled after deployment is a monitoring signal for confabulation in answers that do not rest on retrieved context.
+M46,MS-2.6-006,supporting,no,,Handling queries properly includes not refusing the safe ones; the over-refusal rate is the cost side of the same control.

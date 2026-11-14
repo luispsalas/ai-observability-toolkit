@@ -7,8 +7,8 @@ The toolkit's 45 metrics mapped onto the 72 subcategories of the AI Risk Managem
 ## What this does not do (read first)
 
 - **It is not a compliance assessment.** A metric linked to a subcategory can supply evidence for it. Collecting that evidence does not by itself meet the subcategory, which usually also asks for a process, a decision or documentation.
-- **It is one person's mapping, checked against NIST's own guidance.** Every link is a judgment written with its reason. The links that were in doubt were checked against the NIST AI RMF Playbook, and 18 now quote the NIST passage they rest on. 6 of the 88 links remain uncertain and are listed at the end. No independent reviewer has checked them yet.
-- **It covers AI RMF 1.0 only.** NIST states that version 1.0 "is being revised as part of the White House AI Action Plan" (checked October 12, 2026). The Generative AI Profile (NIST AI 600-1) is not mapped yet and is planned for the next version. The Playbook was used to check links, not mapped as a separate document.
+- **It is one person's mapping, checked against NIST's own guidance.** Every link is a judgment written with its reason. The links that were in doubt were checked against the NIST AI RMF Playbook and, for content safety, against the Generative AI Profile. 18 links now quote the NIST passage they rest on. 3 of the 88 links remain uncertain and are listed at the end. No independent reviewer has checked them yet.
+- **It covers AI RMF 1.0 only.** NIST states that version 1.0 "is being revised as part of the White House AI Action Plan" (checked October 12, 2026). The Generative AI Profile (NIST AI 600-1) has [its own crosswalk](nist-genai-profile-crosswalk.md), which maps the metrics to the Profile's suggested actions and risks. The Playbook was used to check links, not mapped as a separate document.
 - **It maps the catalog as it stands.** The metrics are being re-audited against current research ([`../data/metric-audit.csv`](../data/metric-audit.csv)), and until a metric has been audited, a gap here can be a gap in this catalog rather than in measurement practice.
 
 ## How to read it
@@ -20,7 +20,7 @@ Each row of the CSV links one metric to one subcategory:
 | `relation` | **primary**: the metric's value is direct evidence for what the subcategory asks for. **supporting**: the metric is an input to that activity but does not satisfy it on its own. |
 | `uncertain` | **yes** where the call could reasonably go the other way. The reason is in the rationale. |
 | `rationale` | Why the link holds, written against the subcategory's own wording. |
-| `basis` | Where a NIST text supports the link beyond the subcategory's wording: `Playbook <subcategory>` for the [AI RMF Playbook](../sources/), or `AI RMF 1.0 §<section>` for the framework itself. Blank where the subcategory's wording is the only basis. |
+| `basis` | Where a NIST text supports the link beyond the subcategory's wording: `Playbook <subcategory>` for the [AI RMF Playbook](../sources/), `AI RMF 1.0 §<section>` for the framework itself, or `GAI Profile <action id>` for a suggested action of the [Generative AI Profile](nist-genai-profile-crosswalk.md). Blank where the subcategory's wording is the only basis. |
 | `basis_quote` | The supporting passage, word for word. `tools/check_data.py` fails if it is not found verbatim in the cited source. |
 
 To find the evidence for a subcategory, filter the CSV by `subcategory_id`. To find what a metric can support, filter by `metric_id`.
@@ -30,7 +30,8 @@ To find the evidence for a subcategory, filter the CSV by `subcategory_id`. To f
 1. The framework text was extracted from the PDF of NIST AI 100-1 and checked against a second, independent extraction ([details](../sources/)). Every subcategory is quoted verbatim in `data/nist-ai-rmf.csv`, so each link can be read against the exact words it maps to.
 2. Each metric was read against every subcategory in the MEASURE function, then against the rest of the framework. A link was recorded only where the metric's output is something the subcategory's activity would use.
 3. The links in doubt, and the whole crosswalk, were then read against the [NIST AI RMF Playbook](../sources/), NIST's companion guidance with suggested actions for every subcategory. That review changed 12 links, removed 1 and added 5. Where the Playbook names what a metric measures, the link quotes it.
-4. The tables below are generated from the CSV files by `tools/build_crosswalk_summary.py`, and `tools/check_data.py` checks that every link points at a real metric and a real subcategory.
+4. Three links to safety (MEASURE 2.6) had been left uncertain until the Generative AI Profile was mapped. They were settled on November 9, 2026 and now quote the Profile action they rest on.
+5. The tables below are generated from the CSV files by `tools/build_crosswalk_summary.py`, and `tools/check_data.py` checks that every link points at a real metric and a real subcategory.
 
 ## Findings
 
@@ -56,7 +57,7 @@ So "metrics reach 26 of 72 subcategories" is a map of where metrics belong, not 
 
 **Environmental impact (MEASURE 2.12) has only a proxy.** NIST asks for indicators of energy and water consumption and emissions. Token consumption tracks usage, which relates to energy only loosely, and is listed as an uncertain call.
 
-**Content safety waits for the Generative AI Profile.** The framework defines safety as not endangering human life, health, property or the environment. The catalog's toxicity, policy-violation and refusal metrics are linked to MEASURE 2.6 on a broader reading and marked uncertain until the Profile, which treats harmful content directly, is mapped.
+**Content safety was settled with the Generative AI Profile.** The framework defines safety as not endangering human life, health, property or the environment, which left it open whether toxicity, policy violations and refusals belong under MEASURE 2.6. The Profile answers it: under that subcategory it asks to verify that systems properly handle inappropriate, malicious or illegal requests, and to assess the health and wellbeing of people exposed to offensive or violent content. The three links stay, each quoting the Profile action it rests on. The Profile also places hateful content under fairness (MEASURE 2.11), which is recorded in [its own crosswalk](nist-genai-profile-crosswalk.md) and not added here.
 
 **Every metric links somewhere.** All 45 have at least one link, and 39 provide primary evidence for at least one subcategory. The other 6 only support.
 
@@ -110,13 +111,10 @@ Each subcategory is shown as its id, marked **bold** where at least one metric i
 | MEASURE 2.6 | 5 | 3 |
 | MEASURE 2.8 | 5 | 1 |
 
-### Uncertain calls (6 of 88 links)
+### Uncertain calls (3 of 88 links)
 
 | Metric | Subcategory | Relation | Why it is uncertain |
 |---|---|---|---|
-| M15 Toxicity Score | MEASURE 2.6 | primary | Read broadly, harmful content is a safety risk; the framework defines safety as endangering life, health, property or the environment, so the fit is settled when the Generative AI Profile is mapped. |
-| M16 Safety Violation Rate | MEASURE 2.6 | primary | Policy breaches are safety failures only where the policy protects life, health, property or the environment; settled when the Generative AI Profile is mapped. |
-| M17 Refusal Accuracy | MEASURE 2.6 | primary | Refusing unsafe requests is a way to fail safely, which the subcategory names; whether the requests endanger anyone in the framework's sense is settled with the Generative AI Profile. |
 | M19 Token Consumption | MEASURE 2.12 | supporting | NIST asks for energy, water and emissions indicators; token use is only a proxy for them. |
 | M35 Availability/Uptime | MANAGE 3.1 | supporting | When the model is a third-party service its availability is one risk to monitor, but NIST frames the monitoring around trustworthiness characteristics, not uptime. |
 | M38 User Satisfaction Score | MEASURE 3.3 | supporting | NIST asks to measure participation in feedback and appeal processes; a satisfaction score is feedback but not a problem-reporting or appeal channel. |
@@ -125,6 +123,7 @@ Each subcategory is shown as its id, marked **bold** where at least one metric i
 
 ## Related
 
+- [NIST Generative AI Profile crosswalk](nist-genai-profile-crosswalk.md): the same metrics mapped to the Profile's 212 suggested actions and 12 risks
 - [`../data/`](../data/): the metrics and the framework text this crosswalk joins
 - [`../sources/`](../sources/): the NIST AI RMF 1.0 PDF, its citation and how its text was checked
 - From the [Applied AI Concepts](https://luispsalas.github.io/applied-ai-concepts/) wiki: [Evaluation](https://luispsalas.github.io/applied-ai-concepts/concepts/evaluation.html) · [Observability](https://luispsalas.github.io/applied-ai-concepts/concepts/observability.html)

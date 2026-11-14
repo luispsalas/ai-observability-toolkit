@@ -4,7 +4,7 @@ Primary documents this toolkit quotes or maps against, kept here so every claim 
 
 ## Registry
 
-[`sources.csv`](sources.csv) lists every source the toolkit cites, each with a permanent id (`S01`, `S02`, …), title, authors, year, identifier and link. The metric audit ([`../data/metric-audit.csv`](../data/metric-audit.csv)) cites sources by these ids. Each entry was checked against the arXiv record or the publisher's page when it was added, not written from memory. Research papers are cited, not copied: only the two NIST documents below, which NIST allows to be reprinted, are kept here in full. Most entries are arXiv preprints, which are not peer-reviewed; `kind` says which.
+[`sources.csv`](sources.csv) lists every source the toolkit cites, each with a permanent id (`S01`, `S02`, …), title, authors, year, identifier and link. The metric audit ([`../data/metric-audit.csv`](../data/metric-audit.csv)) cites sources by these ids. Each entry was checked against the arXiv record or the publisher's page when it was added, not written from memory. Research papers are cited, not copied: only the three NIST documents below, which NIST allows to be reprinted, are kept here in full. Most entries are arXiv preprints, which are not peer-reviewed; `kind` says which.
 
 ## NIST AI 100-1: AI Risk Management Framework (AI RMF 1.0)
 
@@ -23,6 +23,35 @@ Primary documents this toolkit quotes or maps against, kept here so every claim 
 **Reuse.** NIST's [copyright and licensing statement](https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications) says that works by NIST employees are not subject to copyright protection in the United States. Outside the United States, NIST grants a worldwide, royalty-free right to reprint them. This is why the PDF and the verbatim text of its tables can be included here.
 
 **How the extracted text was checked.** All 19 categories and 72 subcategories were compared with a second, independent extraction of the same PDF (`pdftotext -raw`, which follows the document's own content order). 85 of the 91 texts match word for word. The other 6 match letter for letter: there, the second extraction drops spaces in justified lines or keeps the hyphens of words broken across lines.
+
+## NIST AI 600-1: Generative AI Profile
+
+| | |
+|---|---|
+| **File** | [`NIST.AI.600-1.pdf`](NIST.AI.600-1.pdf), 64 pages |
+| **Citation** | National Institute of Standards and Technology (2024), *Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile*, NIST AI 600-1, Gaithersburg, MD, https://doi.org/10.6028/NIST.AI.600-1 (Accessed November 9, 2026) |
+| **Downloaded from** | https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf, the primary resource registered for the DOI in Crossref, and the address the DOI redirects to |
+| **SHA-256** | `6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a` |
+| **Used by** | [`data/nist-genai-profile-risks.csv`](../data/nist-genai-profile-risks.csv) and [`data/nist-genai-profile-actions.csv`](../data/nist-genai-profile-actions.csv), extracted by [`tools/extract_nist_genai_profile.py`](../tools/extract_nist_genai_profile.py), and the [Generative AI Profile crosswalk](../crosswalk/nist-genai-profile-crosswalk.md). Three links in the AI RMF crosswalk, marked `GAI Profile …`, also quote it |
+
+**Status of this version.** The title page is dated July 2024, and the Crossref record gives July 26, 2024. The file's own metadata shows it was created on August 5, 2024 and last modified on March 24, 2025, so the copy NIST serves has been touched since release. No version number is printed. As of November 9, 2026, NIST's [AI RMF page](https://www.nist.gov/itl/ai-risk-management-framework) lists the Profile as released on July 26, 2024 and announces no revision of it. The same page says the AI RMF 1.0, which the Profile builds on, is being revised. When either changes, the extraction and the crosswalk have to be redone.
+
+**Author.** The title page names no author, and the Crossref record lists the institute itself. The acknowledgments name the NIST Generative AI Public Working Group and eight NIST staff and guest researchers.
+
+**Reuse.** The same NIST [statement](https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications) that covers the framework covers this publication, which is why the PDF and the verbatim text of its tables are included here.
+
+**What was extracted.** The 12 risks with their definitions, from the numbered list in section 2, and the 212 suggested actions in section 3, which are listed under 49 of the framework's 72 subcategories. Each action keeps NIST's id, its wording, its risk tags and the AI actor tasks listed for its subcategory. The risk ids `R01` to `R12` are this repository's, following the order of NIST's list: the document does not number the risks beyond that list.
+
+**How the extracted text was checked.** The tables have three columns, and the extractor assigns each word to a column by its position on the page. All 224 texts (12 risk definitions and 212 actions with their tags) were then looked up, letter for letter, in a second, independent extraction of the same PDF (`pdftotext -raw`, which follows the document's own content order). 221 were found whole. The other 3 were found in two pieces, because a footnote mark or a page break falls inside them. The check was seen to fail when the column boundary was moved: it then rejected more than 150 actions. The extractor also stops unless every line of the table pages is accounted for, the action ids are numbered without gaps, and every risk tag resolves.
+
+**Where the document is irregular.** These are recorded so that the data can be compared with the PDF:
+
+- One action id is misprinted as `GV4.3--001`. It is the first action under GOVERN 4.3 and is stored as `GV-4.3-001`.
+- The list in section 2 names one risk *Harmful Bias or Homogenization*, while the section title and all 57 tags say *Harmful Bias and Homogenization*. `nist-genai-profile-risks.csv` keeps the list's wording, and `risk_tags` keeps each tag as printed.
+- Eight tags are printed in a shorter or different form: *Environmental* (4 tags), *CBRN Information and Capability* (2), *Human AI Configuration* (1), and one tag on MG-3.2-004 that joins two risks with a comma where the others use a semicolon. `risk_ids` resolves them, and `risk_tags` keeps them as printed.
+- GV-1.4-002 carries the tag *Civil Rights violations*, which is not one of the 12 risks. It is kept in `risk_tags` and has no risk id.
+- Two footnote marks inside action text were left out, as were the footnotes themselves.
+- The Profile repeats the framework's wording for each subcategory it covers. For 40 of the 49 it matches the framework PDF letter for letter. Eight differ only in capitals (*AI Actors* for *AI actors*) and one, GOVERN 1.5, in wording. The framework PDF stays the authority for subcategory wording here.
 
 ## NIST AI RMF Playbook
 

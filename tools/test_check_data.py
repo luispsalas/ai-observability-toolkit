@@ -17,7 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = ["data/metrics.csv", "data/areas.csv", "data/nist-ai-rmf.csv", "crosswalk/nist-ai-rmf-crosswalk.csv",
          "sources/NIST-AI-RMF-Playbook.json", "sources/NIST.AI.100-1.txt",
          "data/metric-audit.csv", "sources/sources.csv", "data/business-questions.csv",
-         "business-goals/scorecard-template.csv", "business-goals/atlas-example.csv"]
+         "business-goals/scorecard-template.csv", "business-goals/atlas-example.csv",
+         "data/nist-genai-profile-risks.csv", "data/nist-genai-profile-actions.csv",
+         "crosswalk/nist-genai-profile-crosswalk.csv"]
 
 
 def edit_rows(name, change):
@@ -55,12 +57,24 @@ def drop_metric_from_questions(mid):
 with open(ROOT / "data/metrics.csv", newline="", encoding="utf-8") as _f:
     LAST = list(csv.reader(_f))[-1][0]
 
+# A subcategory with no crosswalk link and no Generative AI Profile action, so only the
+# row-count rule can notice it is gone.
+def _column(path, col):
+    with open(ROOT / path, newline="", encoding="utf-8") as f:
+        return {row[col] for row in csv.DictReader(f)}
+
+
+UNUSED = sorted(_column("data/nist-ai-rmf.csv", "subcategory_id")
+                - _column("crosswalk/nist-ai-rmf-crosswalk.csv", "subcategory_id")
+                - _column("data/nist-genai-profile-actions.csv", "subcategory_id"))[0]
+
 # Rule id -> (what is planted, how). Row 1 is the first data row.
 FAULTS = {
     "r01": ("a renamed column", edit_rows("metrics.csv", lambda r: r[0].__setitem__(r[0].index("toolkit_use_cases"), "use_cases"))),
     "r02": ("a metric deleted along with its links and audit row", lambda d: (
              edit_rows("metrics.csv", lambda r: r.pop())(d),
              edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
+             edit_rows("nist-genai-profile-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              edit_rows("metric-audit.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              drop_metric_from_questions(LAST)(d),
              edit_rows("atlas-example.csv", lambda r: [r.remove(x) for x in [x for x in r if x[1] == LAST]])(d))),
@@ -68,6 +82,7 @@ FAULTS = {
     "r04": ("a duplicated id, with its links renamed and its audit row removed", lambda d: (
              edit_rows("metrics.csv", lambda r: [x.__setitem__(0, "M01") for x in r if x[0] == "M13"])(d),
              edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [x.__setitem__(0, "M01") for x in r if x[0] == "M13"])(d),
+             edit_rows("nist-genai-profile-crosswalk.csv", lambda r: [x.__setitem__(0, "M01") for x in r if x[0] == "M13"])(d),
              edit_rows("metric-audit.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M13"]])(d),
              drop_metric_from_questions("M13")(d))),
     "r05": ("a duplicated name", set_cell("metrics.csv", 3, "name", "context precision")),
@@ -77,7 +92,7 @@ FAULTS = {
     "r09": ("an area left with no metrics", edit_rows("metrics.csv", lambda r: [row.__setitem__(2, "AI Model") for row in r[1:] if row[2] == "Runtime Operations"])),
     "r10": ("an unknown use-case tag", set_cell("metrics.csv", 7, "toolkit_use_cases", "privacy-gate;search")),
     "r11": ("a line break inside a field", set_cell("metrics.csv", 8, "example", "two\nlines")),
-    "r12": ("an unlinked subcategory deleted", edit_rows("nist-ai-rmf.csv", lambda r: r.pop(1))),
+    "r12": ("a subcategory that nothing refers to, deleted", edit_rows("nist-ai-rmf.csv", lambda r: [r.remove(x) for x in r if x[3] == UNUSED])),
     "r13": ("a link to a subcategory that does not exist", set_cell("nist-ai-rmf-crosswalk.csv", 3, "subcategory_id", "MEASURE 2.14")),
     "r14": ("a blank rationale", set_cell("nist-ai-rmf-crosswalk.csv", 4, "rationale", "")),
     "r15": ("a link entered twice", edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: r.insert(6, list(r[5])))),
@@ -85,12 +100,19 @@ FAULTS = {
              lambda r: [x.__setitem__(6, x[6].replace("frequency", "rate")) for x in r if x[0] == "M37" and x[1] == "MEASURE 4.2"])),
     "r18": ("a characteristic outside the list", set_cell("metrics.csv", 18, "characteristic", "trustworthy")),
     "r19": ("a measurement method outside the list", set_cell("metrics.csv", 19, "measurement_method", "vibes")),
-    "r20": ("a characteristic that contradicts the crosswalk", set_cell("metrics.csv", 15, "characteristic", "valid_reliable")),
+    # M32 has a primary AI RMF link under its characteristic and only supporting Profile links, so r28 stays silent.
+    "r20": ("a characteristic that contradicts the crosswalk", edit_rows("metrics.csv",
+             lambda r: [x.__setitem__(r[0].index("characteristic"), "valid_reliable") for x in r if x[0] == "M32"])),
     "r21": ("an assessed row citing a source that is not registered", set_cell("metric-audit.csv", 7, "sources", "S03;S99")),
     "r22": ("a source registered twice under one id", set_cell("sources.csv", 16, "id", "S15")),
     "r23": ("a question naming a metric that does not exist", set_cell("business-questions.csv", 1, "metric_ids", "M41;M38;M99")),
     "r24": ("a hand edit to the generated template", set_cell("scorecard-template.csv", 1, "card_target", "≥ 0.5")),
     "r25": ("an example row with a status outside the scale", set_cell("atlas-example.csv", 1, "status", "great")),
+    "r26": ("a suggested action that no metric links to, deleted", edit_rows("nist-genai-profile-actions.csv", lambda r: r.pop(1))),
+    "r27": ("a link naming a risk NIST does not tag on that action", edit_rows("nist-genai-profile-crosswalk.csv",
+             lambda r: [x.__setitem__(4, "R05") for x in r if x[0] == "M10" and x[1] == "MS-2.5-003"])),
+    "r28": ("a primary link that names none of its action's risks, no longer marked uncertain", edit_rows("nist-genai-profile-crosswalk.csv",
+             lambda r: [x.__setitem__(3, "no") for x in r if x[0] == "M16" and x[1] == "MS-2.8-001"])),
     "r16": ("a metric's only link deleted", edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M11"]])),
 }
 
