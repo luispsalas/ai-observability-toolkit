@@ -79,3 +79,11 @@ S77,Principles for effective risk data aggregation and risk reporting (BCBS 239)
 S78,Revisions to the Principles for the Sound Management of Operational Risk,Basel Committee on Banking Supervision,2021,BCBS d515,https://www.bis.org/bcbs/publ/d515.pdf,standard
 S79,Manage data quality with pipeline expectations,Databricks,2026,docs.databricks.com/aws/en/ldp/expectations (read 2026-11-11),https://docs.databricks.com/aws/en/ldp/expectations,documentation
 S80,The Site Reliability Workbook: Example Error Budget Policy (Appendix B),Steven Thurgood (Google),2018,sre.google/workbook/error-budget-policy,https://sre.google/workbook/error-budget-policy/,documentation
+S81,Equality of Opportunity in Supervised Learning,"Moritz Hardt, Eric Price, Nathan Srebro",2016,arXiv:1610.02413,https://arxiv.org/abs/1610.02413,preprint
+S82,Fairness Through Awareness,Cynthia Dwork et al.,2011,arXiv:1104.3913,https://arxiv.org/abs/1104.3913,preprint
+S83,Inherent Trade-Offs in the Fair Determination of Risk Scores,"Jon Kleinberg, Sendhil Mullainathan, Manish Raghavan",2016,arXiv:1609.05807,https://arxiv.org/abs/1609.05807,preprint
+S84,Fair prediction with disparate impact: A study of bias in recidivism prediction instruments,Alexandra Chouldechova,2016,arXiv:1610.07524,https://arxiv.org/abs/1610.07524,preprint
+S85,BBQ: A Hand-Built Bias Benchmark for Question Answering,Alicia Parrish et al.,2021,arXiv:2110.08193,https://arxiv.org/abs/2110.08193,preprint
+S86,"Designing Disaggregated Evaluations of AI Systems: Choices, Considerations, and Tradeoffs",Solon Barocas et al.,2021,arXiv:2103.06076,https://arxiv.org/abs/2103.06076,preprint
+S87,Uniform Guidelines on Employee Selection Procedures: Information on impact (29 CFR 1607.4),US Equal Employment Opportunity Commission,1978,29 CFR 1607.4 (eCFR as of 2026-01-01),https://www.ecfr.gov/current/title-29/section-1607.4,regulation
+S88,"Fairlearn API reference: demographic_parity_difference, equalized_odds_difference, MetricFrame",Fairlearn contributors,2026,"fairlearn.org/main/api_reference (v0.15.0, read 2026-11-14)",https://fairlearn.org/main/api_reference/index.html,documentation

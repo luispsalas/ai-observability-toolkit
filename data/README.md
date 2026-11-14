@@ -1,12 +1,12 @@
 # Metric catalog data
 
-45 AI metrics in one CSV file, each placed in one area of an AI system and tagged with the trustworthiness characteristic it gives evidence for. Every other item in the toolkit refers to a metric by its `id`, so this file is the shared vocabulary.
+49 AI metrics in one CSV file, each placed in one area of an AI system and tagged with the trustworthiness characteristic it gives evidence for. Every other item in the toolkit refers to a metric by its `id`, so this file is the shared vocabulary.
 
 ## What this does not do (read first)
 
-- **The audit reflects research and tools as of its date.** The metrics' structure, formulas, targets and wording were reviewed in October 2026, and each was then checked against current research and tools in October and November 2026. [`metric-audit.csv`](metric-audit.csv) records the result, sources and date for all 45 (plus M14, which was merged into M07 and retired). Tools in this area change quickly, so read each row's date. Alignment with standards beyond the AI Risk Management Framework (AI RMF 1.0) and the Generative AI Profile of the US National Institute of Standards and Technology (NIST) is still planned.
+- **The audit reflects research and tools as of its date.** The metrics' structure, formulas, targets and wording were reviewed in October 2026, and each was then checked against current research and tools in October and November 2026. [`metric-audit.csv`](metric-audit.csv) records the result, sources and date for all 49 (plus M14, which was merged into M07 and retired). Tools in this area change quickly, so read each row's date. Alignment with standards beyond the AI Risk Management Framework (AI RMF 1.0) and the Generative AI Profile of the US National Institute of Standards and Technology (NIST) is still planned.
 - **Healthy targets are rules of thumb.** They suit a typical deployment and need to be set again for each system. Where no general number makes sense, the target says "Set per system" and gives the rule for setting it.
-- **26 of the 45 metrics rest on a judgment.** Their formulas count things ("supported claims ÷ total claims"), but deciding what counts is done by an AI judge or a human rater. The `measurement_method` column says which, so read those scores as judgments with their own error.
+- **27 of the 49 metrics rest on a judgment.** Their formulas count things ("supported claims ÷ total claims"), but deciding what counts is done by an AI judge or a human rater. The `measurement_method` column says which, so read those scores as judgments with their own error.
 - **The `toolkit_use_cases` column is empty for now.** It fills in as the use cases are written.
 
 ## Files
@@ -16,7 +16,7 @@
 | `metrics.csv` | One row per metric, 17 columns (below) |
 | `areas.csv` | The 6 areas in display order, with a description of each and whether it is a known gap |
 | `metric-audit.csv` | The audit result for each metric: `pending`, `assessed` (with its outcome: keep, revise, split, merge or retire) or `proposed` (a split, merge or retirement awaiting a decision), with the reason, the sources (ids in [`../sources/sources.csv`](../sources/sources.csv)) and the date |
-| `business-questions.csv` | 15 questions grouped by business goal, each with the metrics that answer it. Used by [Metrics and business goals](../business-goals/) |
+| `business-questions.csv` | 16 questions grouped by business goal, each with the metrics that answer it. Used by [Metrics and business goals](../business-goals/) |
 | `nist-ai-rmf.csv` | The 19 categories and 72 subcategories of the NIST AI RMF 1.0, verbatim, extracted from [the PDF](../sources/) by `tools/extract_nist_rmf.py`. Used by the [crosswalk](../crosswalk/). |
 | `nist-genai-profile-risks.csv` | The 12 risks of NIST's Generative AI Profile (AI 600-1) with their definitions, verbatim, each given an id (`R01` to `R12`) in the document's order |
 | `nist-genai-profile-actions.csv` | The Profile's 212 suggested actions, verbatim, each with NIST's action id, its AI RMF subcategory, its risk tags as printed (`risk_tags`) and resolved to risk ids (`risk_ids`), and the AI actor tasks listed for its subcategory. Extracted from [the PDF](../sources/) by `tools/extract_nist_genai_profile.py`. Used by the [Generative AI Profile crosswalk](../crosswalk/nist-genai-profile-crosswalk.md). |
@@ -31,22 +31,22 @@ Each metric sits in **one area**, chosen by the part of the AI system it measure
 | AI Model | Properties of the model itself: robustness, explainability, drift in its predictions | 3 |
 | Task & Output | The quality and safety of outputs, and the success of the actions the system takes | 17 |
 | Application Context | Human oversight, records of decisions, adoption, satisfaction and business results | 5 |
-| People & Planet | Effects on people, society and the environment, such as fairness and environmental impact | 0 (a known gap) |
+| People & Planet | Effects on people, society and the environment, such as fairness and environmental impact | 4 (fairness only; environmental impact is still a gap) |
 | Runtime Operations | Latency, availability, errors and cost of the running service | 6 |
 
-Each metric also carries a **`characteristic`**: the trustworthiness characteristic of the [NIST AI RMF](../sources/) (§3) it gives evidence for. The values are `valid_reliable`, `safe`, `secure_resilient`, `accountable_transparent`, `explainable_interpretable`, `privacy_enhanced` and `fair`, plus `environmental` (NIST's MEASURE 2.12) and `none` for metrics, such as cost or adoption, that bear on none of them. No metric is tagged `fair` or `environmental` yet: those are the catalog's clearest gaps, also listed in the [crosswalk](../crosswalk/).
+Each metric also carries a **`characteristic`**: the trustworthiness characteristic of the [NIST AI RMF](../sources/) (§3) it gives evidence for. The values are `valid_reliable`, `safe`, `secure_resilient`, `accountable_transparent`, `explainable_interpretable`, `privacy_enhanced` and `fair`, plus `environmental` (NIST's MEASURE 2.12) and `none` for metrics, such as cost or adoption, that bear on none of them. Four metrics are tagged `fair` (M47 to M50, added in November 2026). None is tagged `environmental` yet, which is the clearest remaining gap and is also listed in the [crosswalk](../crosswalk/).
 
 And each carries a **`measurement_method`**, how the number is actually produced, one or more of:
 
 | Value | Meaning | Metrics |
 |---|---|---|
-| `deterministic` | Counted or computed by fixed code from logs or data | 19 |
-| `human_rating` | Rated by people, or scored against labels people made | 21 |
+| `deterministic` | Counted or computed by fixed code from logs or data | 22 |
+| `human_rating` | Rated by people, or scored against labels people made | 22 |
 | `llm_judge` | Rated by an AI model following a rubric | 20 |
 | `model_score` | Produced by a specialized model, such as an embedding or a toxicity classifier | 7 |
-| `statistical` | A statistical test or divergence measure | 3 |
+| `statistical` | A statistical test or divergence measure | 4 |
 
-Counts add up to more than 45 because a metric can use more than one method.
+Counts add up to more than 49 because a metric can use more than one method.
 
 ## Columns of `metrics.csv`
 

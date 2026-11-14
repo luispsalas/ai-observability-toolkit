@@ -1,13 +1,13 @@
 # NIST AI RMF crosswalk
 
-The toolkit's 45 metrics mapped onto the 72 subcategories of the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST). It shows where each metric can serve as evidence for the framework, and where the framework asks for something no metric in the catalog provides.
+The toolkit's 49 metrics mapped onto the 72 subcategories of the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST). It shows where each metric can serve as evidence for the framework, and where the framework asks for something no metric in the catalog provides.
 
-**Files:** [`nist-ai-rmf-crosswalk.csv`](nist-ai-rmf-crosswalk.csv) (88 links, one row per metric and subcategory) · [`../data/nist-ai-rmf.csv`](../data/nist-ai-rmf.csv) (the framework's 19 categories and 72 subcategories, verbatim) · [`../data/metrics.csv`](../data/metrics.csv) (the metrics) · [the framework itself](../sources/)
+**Files:** [`nist-ai-rmf-crosswalk.csv`](nist-ai-rmf-crosswalk.csv) (92 links, one row per metric and subcategory) · [`../data/nist-ai-rmf.csv`](../data/nist-ai-rmf.csv) (the framework's 19 categories and 72 subcategories, verbatim) · [`../data/metrics.csv`](../data/metrics.csv) (the metrics) · [the framework itself](../sources/)
 
 ## What this does not do (read first)
 
 - **It is not a compliance assessment.** A metric linked to a subcategory can supply evidence for it. Collecting that evidence does not by itself meet the subcategory, which usually also asks for a process, a decision or documentation.
-- **It is one person's mapping, checked against NIST's own guidance.** Every link is a judgment written with its reason. The links that were in doubt were checked against the NIST AI RMF Playbook and, for content safety, against the Generative AI Profile. 18 links now quote the NIST passage they rest on. 3 of the 88 links remain uncertain and are listed at the end. No independent reviewer has checked them yet.
+- **It is one person's mapping, checked against NIST's own guidance.** Every link is a judgment written with its reason. The links that were in doubt were checked against the NIST AI RMF Playbook and, for content safety, against the Generative AI Profile. 22 links now quote the NIST passage they rest on. 3 of the 92 links remain uncertain and are listed at the end. No independent reviewer has checked them yet.
 - **It covers AI RMF 1.0 only.** NIST states that version 1.0 "is being revised as part of the White House AI Action Plan" (checked October 12, 2026). The Generative AI Profile (NIST AI 600-1) has [its own crosswalk](nist-genai-profile-crosswalk.md), which maps the metrics to the Profile's suggested actions and risks. The Playbook was used to check links, not mapped as a separate document.
 - **It maps the catalog as it stands.** The metrics are being re-audited against current research ([`../data/metric-audit.csv`](../data/metric-audit.csv)), and until a metric has been audited, a gap here can be a gap in this catalog rather than in measurement practice.
 
@@ -31,27 +31,27 @@ To find the evidence for a subcategory, filter the CSV by `subcategory_id`. To f
 2. Each metric was read against every subcategory in the MEASURE function, then against the rest of the framework. A link was recorded only where the metric's output is something the subcategory's activity would use.
 3. The links in doubt, and the whole crosswalk, were then read against the [NIST AI RMF Playbook](../sources/), NIST's companion guidance with suggested actions for every subcategory. That review changed 12 links, removed 1 and added 5. Where the Playbook names what a metric measures, the link quotes it.
 4. Three links to safety (MEASURE 2.6) had been left uncertain until the Generative AI Profile was mapped. They were settled on November 9, 2026 and now quote the Profile action they rest on.
-5. The tables below are generated from the CSV files by `tools/build_crosswalk_summary.py`, and `tools/check_data.py` checks that every link points at a real metric and a real subcategory.
+5. Four fairness metrics were added on November 14, 2026. Each is linked to MEASURE 2.11 and quotes the NIST guidance that names what it measures.
+6. The tables below are generated from the CSV files by `tools/build_crosswalk_summary.py`, and `tools/check_data.py` checks that every link points at a real metric and a real subcategory.
 
 ## Findings
 
-**Metrics evidence the MEASURE function and little else.** 10 of the 11 subcategories with any primary evidence are in MEASURE. GOVERN and MAP ask mostly for policies, roles, context and documentation, which a metric cannot show: none of the 19 GOVERN subcategories and 13 of the 18 MAP subcategories have a metric. That is expected, and it is the useful point for anyone building an AI governance program on metrics: a dashboard covers roughly one function out of four.
+**Metrics evidence the MEASURE function and little else.** 11 of the 12 subcategories with any primary evidence are in MEASURE. GOVERN and MAP ask mostly for policies, roles, context and documentation, which a metric cannot show: none of the 19 GOVERN subcategories and 13 of the 18 MAP subcategories have a metric. That is expected, and it is the useful point for anyone building an AI governance program on metrics: a dashboard covers roughly one function out of four.
 
-**The 46 subcategories with no metric are mostly not missing metrics.** The framework describes itself as "outcome-focused and non-prescriptive": it lists outcomes to achieve and defines no metrics of its own, and many of those outcomes are not measurable things. Sorted by what they actually ask for, the 46 fall into three groups:
+**The 45 subcategories with no metric are mostly not missing metrics.** The framework describes itself as "outcome-focused and non-prescriptive": it lists outcomes to achieve and defines no metrics of its own, and many of those outcomes are not measurable things. Sorted by what they actually ask for, the 45 fall into two groups:
 
 - **43 ask for something other than a metric:** policies, assigned roles, training, documented context, risk tolerances, consultation. That is all 19 GOVERN subcategories, 13 in MAP, 5 in MANAGE and 6 in MEASURE (1.1 to 1.3, 2.1, 2.2 and 4.1). They are met with other kinds of assets, such as templates, procedures and documented decisions, which this toolkit can offer but a metric catalog cannot.
-- **1 is a real metric gap:** fairness and bias (MEASURE 2.11), described below.
 - **2 are hard by nature:** MEASURE 2.13 asks whether the measurement itself works, and MEASURE 3.2 covers risks for which "metrics are not yet available".
 
-So "metrics reach 26 of 72 subcategories" is a map of where metrics belong, not a coverage score. Three subcategories that do have a link would also be stronger with metrics NIST's Playbook names and the catalog lacks: energy, water and emissions indicators (MEASURE 2.12), appeal and feedback-participation rates (MEASURE 3.3), and comparison with simpler models or human baselines (MEASURE 3.1).
+So "metrics reach 27 of 72 subcategories" is a map of where metrics belong, not a coverage score. Three subcategories that do have a link would also be stronger with metrics NIST's Playbook names and the catalog lacks: energy, water and emissions indicators (MEASURE 2.12), appeal and feedback-participation rates (MEASURE 3.3), and comparison with simpler models or human baselines (MEASURE 3.1).
 
-**The catalog is weighted toward performance, measured on test sets.** 20 of the 45 metrics link to MEASURE 2.3 (performance measured in conditions like deployment), and 10 of them link to nothing else. NIST's guidance for that subcategory warns that performance measured on test data alone is insufficient, and asks for measurement in the deployment context with the people who use the system, and for the differences between the test setting and deployment to be documented. Retrieval and agent metrics in particular say a great deal about how well the system works on a test set and little about its other trustworthiness characteristics.
+**The catalog is weighted toward performance, measured on test sets.** 20 of the 49 metrics link to MEASURE 2.3 (performance measured in conditions like deployment), and 10 of them link to nothing else. NIST's guidance for that subcategory warns that performance measured on test data alone is insufficient, and asks for measurement in the deployment context with the people who use the system, and for the differences between the test setting and deployment to be documented. Retrieval and agent metrics in particular say a great deal about how well the system works on a test set and little about its other trustworthiness characteristics.
 
 **NIST asks for comparisons the catalog cannot make.** The Playbook's guidance for MEASURE 3.1 asks to compare an AI system with simpler or traditional models and with human baseline performance. No metric in the catalog does this.
 
-**Three gaps inside MEASURE matter most:**
+**Two gaps inside MEASURE remain, and a third is only partly closed:**
 
-- **Fairness and bias (MEASURE 2.11) has no metric.** It is the clearest gap in the catalog. The Playbook names established starting points (demographic parity, equalized odds, equal opportunity) and calls for context-specific metrics developed with affected communities.
+- **Fairness and bias (MEASURE 2.11) has four metrics, and they cover only what a general number can.** Until November 2026 this was the clearest gap in the catalog. It now measures the gap between groups in outcomes, in error rates and in quality, and stereotyping on a benchmark (M47 to M50). NIST's guidance asks for more than that: context-specific metrics developed with affected communities, attention to small and intersecting groups, and disability inclusion. No general metric supplies those, and the cards say so.
 - **Whether the metrics themselves work (MEASURE 2.13) has no metric.** The framework asks for the effectiveness of the measurement to be evaluated. Nothing in the catalog measures its own measures.
 - **Risks that current techniques cannot measure (MEASURE 3.2) have no metric,** by definition. This is the question behind the toolkit's planned item on improving what can't be graded.
 
@@ -59,7 +59,7 @@ So "metrics reach 26 of 72 subcategories" is a map of where metrics belong, not 
 
 **Content safety was settled with the Generative AI Profile.** The framework defines safety as not endangering human life, health, property or the environment, which left it open whether toxicity, policy violations and refusals belong under MEASURE 2.6. The Profile answers it: under that subcategory it asks to verify that systems properly handle inappropriate, malicious or illegal requests, and to assess the health and wellbeing of people exposed to offensive or violent content. The three links stay, each quoting the Profile action it rests on. The Profile also places hateful content under fairness (MEASURE 2.11), which is recorded in [its own crosswalk](nist-genai-profile-crosswalk.md) and not added here.
 
-**Every metric links somewhere.** All 45 have at least one link, and 39 provide primary evidence for at least one subcategory. The other 6 only support.
+**Every metric links somewhere.** All 49 have at least one link, and 43 provide primary evidence for at least one subcategory. The other 6 only support.
 
 ## Summary tables
 
@@ -71,9 +71,9 @@ So "metrics reach 26 of 72 subcategories" is a map of where metrics belong, not 
 |---|---|---|---|---|
 | GOVERN | 19 | 0 | 0 | 19 |
 | MAP | 18 | 0 | 5 | 13 |
-| MEASURE | 22 | 10 | 3 | 9 |
+| MEASURE | 22 | 11 | 3 | 8 |
 | MANAGE | 13 | 1 | 7 | 5 |
-| **All** | **72** | **11** | **15** | **46** |
+| **All** | **72** | **12** | **15** | **45** |
 
 ### Coverage by category
 
@@ -93,7 +93,7 @@ Each subcategory is shown as its id, marked **bold** where at least one metric i
 | **MAP 4**: Risks and benefits are mapped for all components of the AI system including third-party software and data. | 4.1 · ~~4.2~~ |
 | **MAP 5**: Impacts to individuals, groups, communities, organizations, and society are characterized. | ~~5.1~~ · ~~5.2~~ |
 | **MEASURE 1**: Appropriate methods and metrics are identified and applied. | ~~1.1~~ · ~~1.2~~ · ~~1.3~~ |
-| **MEASURE 2**: AI systems are evaluated for trustworthy characteristics. | ~~2.1~~ · ~~2.2~~ · **2.3** · **2.4** · **2.5** · **2.6** · **2.7** · **2.8** · **2.9** · **2.10** · ~~2.11~~ · 2.12 · ~~2.13~~ |
+| **MEASURE 2**: AI systems are evaluated for trustworthy characteristics. | ~~2.1~~ · ~~2.2~~ · **2.3** · **2.4** · **2.5** · **2.6** · **2.7** · **2.8** · **2.9** · **2.10** · **2.11** · 2.12 · ~~2.13~~ |
 | **MEASURE 3**: Mechanisms for tracking identified AI risks over time are in place. | **3.1** · ~~3.2~~ · 3.3 |
 | **MEASURE 4**: Feedback about efficacy of measurement is gathered and assessed. | ~~4.1~~ · **4.2** · 4.3 |
 | **MANAGE 1**: AI risks based on assessments and other analytical output from the MAP and MEASURE functions are prioritized, responded to, and managed. | **1.1** · ~~1.2~~ · ~~1.3~~ · ~~1.4~~ |
@@ -111,7 +111,7 @@ Each subcategory is shown as its id, marked **bold** where at least one metric i
 | MEASURE 2.6 | 5 | 3 |
 | MEASURE 2.8 | 5 | 1 |
 
-### Uncertain calls (3 of 88 links)
+### Uncertain calls (3 of 92 links)
 
 | Metric | Subcategory | Relation | Why it is uncertain |
 |---|---|---|---|

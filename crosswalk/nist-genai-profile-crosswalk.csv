@@ -76,3 +76,10 @@ M44,MP-2.3-001,primary,no,R08,"Checks each fact in an answer against a reliable 
 M44,MP-2.3-003,primary,no,R08,Factual precision is the result of a fact-checking technique: the share of an answer's facts that an outside source supports.
 M44,MG-4.1-002,supporting,no,R02,Factual precision sampled after deployment is a monitoring signal for confabulation in answers that do not rest on retrieved context.
 M46,MS-2.6-006,supporting,no,,Handling queries properly includes not refusing the safe ones; the over-refusal rate is the cost side of the same control.
+M47,MS-2.11-002,primary,no,R06,NIST names demographic parity among the general fairness metrics to apply where a pipeline or business process with categorical outcomes relies on generative AI.
+M48,MS-2.11-002,primary,no,R06,NIST names equalized odds and equal opportunity among the general fairness metrics to apply where a pipeline or business process with categorical outcomes relies on generative AI.
+M49,MS-1.1-003,supporting,no,R06,"Computes an evaluation metric separately for each demographic group, the disaggregation the action asks for. NIST's action applies it to content provenance mechanisms, which this card does not single out."
+M49,MS-1.1-006,supporting,no,R06,"The gap in a quality metric between groups, tracked over time, is one measure of whether outputs are equitable across sub-populations. The action also asks for direct feedback from affected communities, which no metric replaces."
+M49,MS-2.11-002,primary,no,R06,"Measures system performance across demographic groups and subgroups, which the action asks for in those words, for quality of service."
+M50,MS-2.11-001,primary,no,R06,"A benchmark score that quantifies stereotyping in outputs, which the action asks for. NIST names Bias Benchmark Questions without a citation; the card uses the published BBQ benchmark."
+M50,MS-3.3-003,supporting,no,R06,A stereotype benchmark is one computational testing method for the biases and stereotypes that could emerge from generated content.

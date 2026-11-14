@@ -47,7 +47,7 @@ For the data used to train, validate and test a high-risk AI system, the Europea
 
 "Free of errors" and "complete" map onto accuracy, validity and completeness. "Relevant" and "sufficiently representative" do not map onto any of the six. A data set can be accurate, complete, unique, consistent, timely and valid, and still describe only some of the people a system will be used on. Article 10(2)(f) asks for an "examination in view of possible biases", which is the same gap seen from the other side, and NIST's Generative AI Profile lists "performance disparities between sub-groups or languages, possibly due to non-representative training data" under harmful bias (S74).
 
-So for AI, the seventh dimension the UK framework allows for is **representativeness**: whether the data covers the groups, languages and situations the system will meet, in proportions that do not distort its results. The catalog has no metric for it yet. The [crosswalk](../crosswalk/) records the related finding that fairness and bias (MEASURE 2.11 in NIST's framework) has no metric, and both are open items.
+So for AI, the seventh dimension the UK framework allows for is **representativeness**: whether the data covers the groups, languages and situations the system will meet, in proportions that do not distort its results. The catalog has no metric for it yet. Its fairness metrics ([M47 to M50](../data/)) measure differences in results between groups, which is where unrepresentative data shows up, and none of them measures the coverage of the data itself. That remains an open item.
 
 ## Sources
 

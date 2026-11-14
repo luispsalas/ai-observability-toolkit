@@ -24,7 +24,7 @@ Status: **available** · **next** (the next batch being built) · **planned**. N
 
 | Item | What it does | Status |
 |---|---|---|
-| [**Metric catalog data**](data/) | The toolkit's 45 metrics as one data file, each placed in an area of the AI system, tagged with the trustworthiness characteristic it gives evidence for, as defined by NIST (the US National Institute of Standards and Technology), and with how it is measured | **available** |
+| [**Metric catalog data**](data/) | The toolkit's 49 metrics as one data file, each placed in an area of the AI system, tagged with the trustworthiness characteristic it gives evidence for, as defined by NIST (the US National Institute of Standards and Technology), and with how it is measured | **available** |
 | [**NIST AI RMF crosswalk**](crosswalk/) | Maps the metrics to NIST's AI Risk Management Framework (AI RMF 1.0) and its four functions (Govern, Map, Measure, Manage) and shows where the framework asks for evidence no metric provides | **available** |
 | [**NIST Generative AI Profile crosswalk**](crosswalk/nist-genai-profile-crosswalk.md) | Maps the metrics to the 212 actions NIST's Generative AI Profile (AI 600-1) suggests for twelve risks of generative systems, such as confabulation and harmful content, and shows which of those risks no metric speaks to | **available** |
 | EU AI Act crosswalk | Maps the metrics, and the records a system has to keep, to the obligations of the European Union's AI Act by role (provider or deployer) and risk category, quoting each article from the official text. It shows which duties call for a record rather than a metric, and when each duty applies | planned |
@@ -46,9 +46,9 @@ Status: **available** · **next** (the next batch being built) · **planned**. N
 
 ## What this does not do (read first)
 
-- **It is not a compliance checklist.** The NIST crosswalks show where metrics can supply evidence. Metrics reach 26 of the framework's 72 subcategories and 46 of the Generative AI Profile's 212 suggested actions, and meeting either takes policies, roles and documentation as well.
+- **It is not a compliance checklist.** The NIST crosswalks show where metrics can supply evidence. Metrics reach 27 of the framework's 72 subcategories and 49 of the Generative AI Profile's 212 suggested actions, and meeting either takes policies, roles and documentation as well.
 - **The use cases are small.** Most run on a lab built for this purpose, not on a production system, and each will say so with its sample size.
-- **The metrics were checked against research and tools as of October and November 2026.** All 45 have an audit result with its sources ([`data/metric-audit.csv`](data/metric-audit.csv)). Tools in this area change quickly, so each row's date matters. Alignment with standards beyond NIST's AI RMF 1.0 and Generative AI Profile is still planned.
+- **The metrics were checked against research and tools as of October and November 2026.** All 49 have an audit result with its sources ([`data/metric-audit.csv`](data/metric-audit.csv)). Tools in this area change quickly, so each row's date matters. Alignment with standards beyond NIST's AI RMF 1.0 and Generative AI Profile is still planned.
 
 ## Why it matters
 
@@ -71,7 +71,7 @@ Python 3, standard library only. The data is plain CSV, so it opens in any sprea
 ## Repository map
 
 ```
-data/       metrics.csv (45 metrics), areas.csv (6 areas), business-questions.csv (15 questions), metric-audit.csv, nist-ai-rmf.csv (72 subcategories),
+data/       metrics.csv (49 metrics), areas.csv (6 areas), business-questions.csv (16 questions), metric-audit.csv, nist-ai-rmf.csv (72 subcategories),
             nist-genai-profile-risks.csv (12 risks), nist-genai-profile-actions.csv (212 suggested actions)
 business-goals/  questions to metrics to scorecard: a README, the generated scorecard template and the Atlas example
 data-quality/  data quality dimensions for AI, the Trust Tiers design and its synthetic worked example
