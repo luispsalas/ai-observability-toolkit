@@ -4,14 +4,14 @@ Start from the question you need answered, find the metrics that answer it, and 
 
 ## What this does not do (read first)
 
-- **The questions are a starting set, not a complete list.** There are 16, written so that every metric in the catalog answers at least one. Your system will raise questions of its own.
+- **The questions are a starting set, not a complete list.** There are 17, written so that every metric in the catalog answers at least one. Your system will raise questions of its own.
 - **The worked example is fictional.** "Atlas" shows how a filled-in scorecard reads. Its system, numbers and owners are invented, so it shows the format and none of the real difficulty. Use cases in this toolkit will add real scorecards.
 - **A metric's card gives a rule for its target, not your target.** Most cards say "set per system" and explain how. Your scorecard records the target you chose and why.
 - **The template does not measure anything.** It is a plan for who measures what, how often and against which target.
 
 ## Why it matters
 
-A dashboard of 49 metric names is hard to read for anyone outside the team that built the system, and hard to act on for anyone inside it. Starting from a question does three things. It limits the scorecard to metrics someone will use, it gives each metric a reader, and it makes clear when a number is good enough.
+A dashboard of 54 metric names is hard to read for anyone outside the team that built the system, and hard to act on for anyone inside it. Starting from a question does three things. It limits the scorecard to metrics someone will use, it gives each metric a reader, and it makes clear when a number is good enough.
 
 ## How to use it
 
@@ -41,11 +41,12 @@ Questions are grouped by the goal they serve: Business Value, Technical Quality,
 | Technical Quality | **Q09** Do changes to its prompts make it better or worse? | M12 Prompt Success Rate *(F)* |
 | Governance & Risk | **Q10** Does it keep personal and sensitive data where it belongs? | M27 PII Detection Recall<br>M28 PII Detection Precision<br>M26 Data Classification Accuracy |
 | Governance & Risk | **Q11** Can it be attacked, or made to produce harmful content? | M13 Prompt Injection Detection Rate<br>M16 Safety Violation Rate<br>M15 Toxicity Score *(F)* |
-| Governance & Risk | **Q12** Does it refuse what it should, and only that? | M17 Refusal Accuracy<br>M46 Over-Refusal Rate |
+| Governance & Risk | **Q12** Does it refuse what it should, and only that? | M17 Refusal Accuracy<br>M46 Over-Refusal Rate<br>M53 Refusal Rate by Category |
 | Governance & Risk | **Q13** Can a reviewer trace and explain what it did? | M42 Audit Trail Coverage<br>M32 Explainability Score<br>M10 Citation Precision<br>M43 Citation Recall |
-| Governance & Risk | **Q14** Is the data it depends on governed and documented? | M29 Data Quality Rule Coverage<br>M30 Metadata Completeness *(F)*<br>M31 Lineage Coverage |
+| Governance & Risk | **Q14** Is the data it depends on governed and documented? | M29 Data Quality Rule Coverage<br>M30 Metadata Completeness *(F)*<br>M31 Lineage Coverage<br>M51 Stale Entry Rate *(F)*<br>M52 Corpus Freshness |
 | Governance & Risk | **Q15** Do people stay in control of the decisions that matter? | M37 Human Override Rate |
 | Governance & Risk | **Q16** Does it treat groups of people differently? | M49 Performance Disparity Across Groups<br>M47 Demographic Parity Difference<br>M48 Equalized Odds Difference<br>M50 Stereotype Bias Score |
+| Governance & Risk | **Q17** Is the governance around it actually happening? | M54 Review Cadence Compliance *(F)*<br>M55 Obligation Register Freshness |
 
 <!-- END GENERATED -->
 

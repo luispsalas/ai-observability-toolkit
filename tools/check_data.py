@@ -22,7 +22,7 @@ OPTIONAL = {"toolkit_use_cases"}  # filled in as use cases are written
 
 # How many rows the checks expect to see. A check that inspects fewer rows than
 # this fails loudly instead of passing quietly on an empty or truncated file.
-EXPECTED_METRICS = 49
+EXPECTED_METRICS = 54
 EXPECTED_AREAS = 6
 EXPECTED_NIST = (19, 72)  # AI RMF 1.0 categories, subcategories
 
@@ -36,6 +36,12 @@ PROFILE_RISK_COLUMNS = ["risk_id", "risk", "definition"]
 PROFILE_ACTION_COLUMNS = ["action_id", "subcategory_id", "action", "risk_ids", "risk_tags", "ai_actor_tasks"]
 PROFILE_CROSSWALK_COLUMNS = ["metric_id", "action_id", "relation", "uncertain", "risk_ids", "rationale"]
 FUNCTION_CODES = {"GOVERN": "GV", "MAP": "MP", "MEASURE": "MS", "MANAGE": "MG"}
+
+# Evidence records: logs and registers that must exist and be kept current. They have no
+# calculation and no target, so they do not take the metric card.
+EXPECTED_RECORDS = 5
+RECORD_COLUMNS = ["id", "name", "holds", "kept_by", "retention_and_freshness", "feeds_metrics"]
+RECORD_LINK_COLUMNS = ["record_id", "subcategory_id", "rationale", "basis", "basis_quote"]
 
 GOALS = {"Technical Quality", "Governance & Risk", "Business Value"}
 TIERS = {"Foundational", "Intermediate", "Advanced"}
@@ -187,7 +193,8 @@ def r11_clean_whitespace(d):
     for name, rows in (("metrics.csv", d["m"]), ("areas.csv", d["l"]), ("nist-ai-rmf.csv", d["n"]), ("nist-ai-rmf-crosswalk.csv", d["x"]),
                        ("metric-audit.csv", d["a"]), ("sources.csv", d["s"]),
                        ("nist-genai-profile-risks.csv", d["pr"]), ("nist-genai-profile-actions.csv", d["pa"]),
-                       ("nist-genai-profile-crosswalk.csv", d["px"])):
+                       ("nist-genai-profile-crosswalk.csv", d["px"]),
+                       ("evidence-records.csv", d["er"]), ("evidence-records-crosswalk.csv", d["ex"])):
         for i, row in enumerate(rows, 2):
             for col, val in row.items():
                 if col != "_len" and isinstance(val, str) and (val != val.strip() or "\n" in val or "​" in val):
@@ -243,6 +250,18 @@ def _ws(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _basis_text(d, basis):
+    """The text of the NIST source a `basis` cell names, or None if it names no known source."""
+    if basis.startswith("Playbook "):
+        entry = d["playbook"].get(basis[len("Playbook "):])
+        return _ws(" ".join(entry[k] for k in ("description", "section_about", "section_actions", "section_doc"))) if entry else ""
+    if basis.startswith("AI RMF 1.0 "):
+        return d["framework"]
+    if basis.startswith("GAI Profile "):
+        return _ws(next((a.get("action", "") for a in d["pa"] if a.get("action_id") == basis[len("GAI Profile "):]), ""))
+    return None
+
+
 def r17_quotes_verbatim(d):
     """Every quoted basis must appear word for word in the NIST file it cites."""
     checked = 0
@@ -254,14 +273,8 @@ def r17_quotes_verbatim(d):
         if not basis:
             continue
         checked += 1
-        if basis.startswith("Playbook "):
-            entry = d["playbook"].get(basis[len("Playbook "):])
-            text = _ws(" ".join(entry[k] for k in ("description", "section_about", "section_actions", "section_doc"))) if entry else ""
-        elif basis.startswith("AI RMF 1.0 "):
-            text = d["framework"]
-        elif basis.startswith("GAI Profile "):
-            text = _ws(next((a.get("action", "") for a in d["pa"] if a.get("action_id") == basis[len("GAI Profile "):]), ""))
-        else:
+        text = _basis_text(d, basis)
+        if text is None:
             yield f"crosswalk line {i}: basis {basis!r} names no known source"
             continue
         if _ws(quote) not in text:
@@ -527,6 +540,54 @@ def r28_wording_only_primary(d):
             yield f"profile crosswalk line {i}: {r.get('metric_id')} is primary for {r.get('action_id')} but {why}: mark it uncertain or supporting"
 
 
+def r29_evidence_records(d):
+    """Every evidence record is complete, has a permanent id, and names only real metrics."""
+    if d["erh"] != RECORD_COLUMNS:
+        yield f"evidence-records.csv header is {d['erh']}, expected {RECORD_COLUMNS}"
+        return
+    if len(d["er"]) != EXPECTED_RECORDS:
+        yield f"evidence-records.csv has {len(d['er'])} rows, expected {EXPECTED_RECORDS} (update EXPECTED_RECORDS when adding records)"
+    metrics = {r.get("id") for r in d["m"]}
+    seen = set()
+    for i, r in enumerate(d["er"], 2):
+        rid = r.get("id", "")
+        if not re.fullmatch(r"E\d{2,}", rid) or rid in seen:
+            yield f"evidence-records.csv line {i}: id {rid!r} is malformed or used twice"
+        seen.add(rid)
+        for col in ("name", "holds", "kept_by", "retention_and_freshness"):
+            if not r.get(col, "").strip():
+                yield f"evidence-records.csv line {i}: {col} is blank"
+        for mid in _parts(r.get("feeds_metrics", "")):
+            if mid not in metrics:
+                yield f"evidence-records.csv line {i}: {mid} is not a metric in metrics.csv"
+
+
+def r30_evidence_record_links(d):
+    """Every record is linked to at least one real subcategory, and every link quotes NIST word for word."""
+    if d["exh"] != RECORD_LINK_COLUMNS:
+        yield f"evidence-records-crosswalk.csv header is {d['exh']}, expected {RECORD_LINK_COLUMNS}"
+        return
+    records = {r.get("id") for r in d["er"]}
+    subs = {r.get("subcategory_id") for r in d["n"]}
+    seen = set()
+    for i, r in enumerate(d["ex"], 2):
+        rid, sub, basis = r.get("record_id"), r.get("subcategory_id"), r.get("basis", "")
+        if rid not in records:
+            yield f"evidence-records-crosswalk line {i}: record {rid!r} is not in evidence-records.csv"
+        if sub not in subs:
+            yield f"evidence-records-crosswalk line {i}: subcategory {sub!r} is not in nist-ai-rmf.csv"
+        if (rid, sub) in seen:
+            yield f"evidence-records-crosswalk line {i}: {rid} is linked to {sub} twice"
+        seen.add((rid, sub))
+        if not r.get("rationale", "").strip():
+            yield f"evidence-records-crosswalk line {i}: rationale is blank"
+        text = _basis_text(d, basis)
+        if not text or not r.get("basis_quote", "").strip() or _ws(r.get("basis_quote", "")) not in text:
+            yield f"evidence-records-crosswalk line {i}: the link needs a quote found word for word in {basis or 'a NIST source'}"
+    for rid in sorted(records - {r.get("record_id") for r in d["ex"]}):
+        yield f"{rid} has no link in evidence-records-crosswalk.csv"
+
+
 RULES = {f.__name__.split("_")[0]: f for f in (
     r01_headers, r02_row_counts, r03_row_width, r04_ids, r05_unique_names, r06_required_fields,
     r07_area_known, r08_goal_and_tier, r09_areas_used_or_known_gaps, r10_toolkit_use_cases, r11_clean_whitespace,
@@ -534,6 +595,7 @@ RULES = {f.__name__.split("_")[0]: f for f in (
     r17_quotes_verbatim, r18_characteristics, r19_measurement_methods, r20_characteristic_matches_crosswalk,
     r21_metric_audit, r22_sources_registry, r23_business_questions, r24_scorecard_template, r25_atlas_example,
     r26_profile_tables, r27_profile_crosswalk, r28_wording_only_primary,
+    r29_evidence_records, r30_evidence_record_links,
 )}
 
 
@@ -553,6 +615,8 @@ def check(root, disabled=()):
     d["prh"], d["pr"] = read(root / "data/nist-genai-profile-risks.csv")
     d["pah"], d["pa"] = read(root / "data/nist-genai-profile-actions.csv")
     d["pxh"], d["px"] = read(root / "crosswalk/nist-genai-profile-crosswalk.csv")
+    d["erh"], d["er"] = read(root / "data/evidence-records.csv")
+    d["exh"], d["ex"] = read(root / "crosswalk/evidence-records-crosswalk.csv")
     with open(root / "sources/NIST-AI-RMF-Playbook.json", encoding="utf-8") as f:
         d["playbook"] = {x["title"].strip(): x for x in json.load(f)}
     # Words split across lines in the PDF text are rejoined before matching.

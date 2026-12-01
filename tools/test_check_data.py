@@ -19,7 +19,8 @@ FILES = ["data/metrics.csv", "data/areas.csv", "data/nist-ai-rmf.csv", "crosswal
          "data/metric-audit.csv", "sources/sources.csv", "data/business-questions.csv",
          "business-goals/scorecard-template.csv", "business-goals/atlas-example.csv",
          "data/nist-genai-profile-risks.csv", "data/nist-genai-profile-actions.csv",
-         "crosswalk/nist-genai-profile-crosswalk.csv"]
+         "crosswalk/nist-genai-profile-crosswalk.csv",
+         "data/evidence-records.csv", "crosswalk/evidence-records-crosswalk.csv"]
 
 
 def edit_rows(name, change):
@@ -68,6 +69,12 @@ UNUSED = sorted(_column("data/nist-ai-rmf.csv", "subcategory_id")
                 - _column("crosswalk/nist-ai-rmf-crosswalk.csv", "subcategory_id")
                 - _column("data/nist-genai-profile-actions.csv", "subcategory_id"))[0]
 
+# A Profile action with no link and no quotation resting on it, so only the row-count rule can notice it is gone.
+UNUSED_ACTION = sorted(_column("data/nist-genai-profile-actions.csv", "action_id")
+                       - _column("crosswalk/nist-genai-profile-crosswalk.csv", "action_id")
+                       - {b[len("GAI Profile "):] for f in ("crosswalk/nist-ai-rmf-crosswalk.csv", "crosswalk/evidence-records-crosswalk.csv")
+                          for b in _column(f, "basis")})[0]
+
 # Rule id -> (what is planted, how). Row 1 is the first data row.
 FAULTS = {
     "r01": ("a renamed column", edit_rows("metrics.csv", lambda r: r[0].__setitem__(r[0].index("toolkit_use_cases"), "use_cases"))),
@@ -77,6 +84,7 @@ FAULTS = {
              edit_rows("nist-genai-profile-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              edit_rows("metric-audit.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              drop_metric_from_questions(LAST)(d),
+             edit_rows("evidence-records.csv", lambda r: [x.__setitem__(5, ";".join(i for i in x[5].split(";") if i != LAST)) for x in r[1:]])(d),
              edit_rows("atlas-example.csv", lambda r: [r.remove(x) for x in [x for x in r if x[1] == LAST]])(d))),
     "r03": ("a row with an extra field", edit_rows("metrics.csv", lambda r: r[5].append("stray"))),
     "r04": ("a duplicated id, with its links renamed and its audit row removed", lambda d: (
@@ -108,11 +116,14 @@ FAULTS = {
     "r23": ("a question naming a metric that does not exist", set_cell("business-questions.csv", 1, "metric_ids", "M41;M38;M99")),
     "r24": ("a hand edit to the generated template", set_cell("scorecard-template.csv", 1, "card_target", "≥ 0.5")),
     "r25": ("an example row with a status outside the scale", set_cell("atlas-example.csv", 1, "status", "great")),
-    "r26": ("a suggested action that no metric links to, deleted", edit_rows("nist-genai-profile-actions.csv", lambda r: r.pop(1))),
+    "r26": ("a suggested action that nothing refers to, deleted", edit_rows("nist-genai-profile-actions.csv", lambda r: [r.remove(x) for x in r if x[0] == UNUSED_ACTION])),
     "r27": ("a link naming a risk NIST does not tag on that action", edit_rows("nist-genai-profile-crosswalk.csv",
              lambda r: [x.__setitem__(4, "R05") for x in r if x[0] == "M10" and x[1] == "MS-2.5-003"])),
     "r28": ("a primary link that names none of its action's risks, no longer marked uncertain", edit_rows("nist-genai-profile-crosswalk.csv",
              lambda r: [x.__setitem__(3, "no") for x in r if x[0] == "M16" and x[1] == "MS-2.8-001"])),
+    "r29": ("an evidence record that feeds a metric that does not exist", set_cell("evidence-records.csv", 1, "feeds_metrics", "M42;M99")),
+    "r30": ("one word changed inside a NIST quote on an evidence record's link", edit_rows("evidence-records-crosswalk.csv",
+             lambda r: [x.__setitem__(4, x[4].replace("histories", "records")) for x in r if x[0] == "E01"])),
     "r16": ("a metric's only link deleted", edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M11"]])),
 }
 

@@ -71,6 +71,17 @@ def main():
             "| Metric | Subcategory | Relation | Why it is uncertain |", "|---|---|---|---|"]
     for l in unc:
         out.append(f"| {l['metric_id']} {metrics[l['metric_id']]} | {l['subcategory_id']} | {l['relation']} | {l['rationale']} |")
+    records = rows("data/evidence-records.csv")
+    record_links = rows("crosswalk/evidence-records-crosswalk.csv")
+    order = {r["subcategory_id"]: i for i, r in enumerate(nist)}
+    reached = {l["subcategory_id"] for l in record_links}
+    out += ["", f"### Evidence records ({len(records)} records, {len(reached)} subcategories)", "",
+            "Logs and registers that give evidence without being metrics. A subcategory marked ~~struck~~ has no metric, so the record is the only evidence the toolkit offers for it.", "",
+            "| Record | What it holds | Subcategories | Metrics computed from it |", "|---|---|---|---|"]
+    for r in records:
+        subs = sorted({l["subcategory_id"] for l in record_links if l["record_id"] == r["id"]}, key=order.get)
+        cell = " · ".join(s if by_sub[s] else f"~~{s}~~" for s in subs)
+        out.append(f"| {r['id']} {r['name']} | {r['holds']} | {cell} | {r['feeds_metrics'].replace(';', ' · ') or 'none'} |")
     out += ["", END]
 
     write(README, out)

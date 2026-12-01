@@ -83,3 +83,9 @@ M49,MS-1.1-006,supporting,no,R06,"The gap in a quality metric between groups, tr
 M49,MS-2.11-002,primary,no,R06,"Measures system performance across demographic groups and subgroups, which the action asks for in those words, for quality of service."
 M50,MS-2.11-001,primary,no,R06,"A benchmark score that quantifies stereotyping in outputs, which the action asks for. NIST names Bias Benchmark Questions without a citation; the card uses the published BBQ benchmark."
 M50,MS-3.3-003,supporting,no,R06,A stereotype benchmark is one computational testing method for the biases and stereotypes that could emerge from generated content.
+M53,MS-2.5-006,supporting,no,R03,A shift in refusal rates by category is a signal for the regular review of safety guardrails.
+M53,MS-2.6-003,supporting,no,R03,"Refusals by category, compared before and after fine-tuning, show where the model's safety behavior changed and needs re-evaluation."
+M53,MS-2.7-008,supporting,no,R03,Comparing refusal rates before and after fine-tuning is one check that safety controls were not weakened. It does not cover security controls.
+M54,MS-4.2-001,supporting,no,,NIST asks for adversarial testing at a regular cadence; the share of scheduled tests held on time shows whether the cadence is kept.
+M54,MG-4.2-001,supporting,no,,Regular monitoring is a schedule; this metric shows how much of it took place.
+M55,GV-1.1-001,supporting,no,,Aligning with applicable laws depends on knowing which apply; the metric shows how current that knowledge is kept for each system.

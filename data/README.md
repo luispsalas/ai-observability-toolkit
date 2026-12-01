@@ -1,12 +1,12 @@
 # Metric catalog data
 
-49 AI metrics in one CSV file, each placed in one area of an AI system and tagged with the trustworthiness characteristic it gives evidence for. Every other item in the toolkit refers to a metric by its `id`, so this file is the shared vocabulary.
+54 AI metrics in one CSV file, each placed in one area of an AI system and tagged with the trustworthiness characteristic it gives evidence for, and 5 evidence records in a second file. Every other item in the toolkit refers to a metric by its `id`, so this file is the shared vocabulary.
 
 ## What this does not do (read first)
 
-- **The audit reflects research and tools as of its date.** The metrics' structure, formulas, targets and wording were reviewed in October 2026, and each was then checked against current research and tools in October and November 2026. [`metric-audit.csv`](metric-audit.csv) records the result, sources and date for all 49 (plus M14, which was merged into M07 and retired). Tools in this area change quickly, so read each row's date. Alignment with standards beyond the AI Risk Management Framework (AI RMF 1.0) and the Generative AI Profile of the US National Institute of Standards and Technology (NIST) is still planned.
+- **The audit reflects research and tools as of its date.** The metrics' structure, formulas, targets and wording were reviewed in October 2026, and each was then checked against current research and tools in October and November 2026. [`metric-audit.csv`](metric-audit.csv) records the result, sources and date for all 54 (plus M14, which was merged into M07 and retired). Tools in this area change quickly, so read each row's date. Alignment with standards beyond the AI Risk Management Framework (AI RMF 1.0) and the Generative AI Profile of the US National Institute of Standards and Technology (NIST) is still planned.
 - **Healthy targets are rules of thumb.** They suit a typical deployment and need to be set again for each system. Where no general number makes sense, the target says "Set per system" and gives the rule for setting it.
-- **27 of the 49 metrics rest on a judgment.** Their formulas count things ("supported claims ÷ total claims"), but deciding what counts is done by an AI judge or a human rater. The `measurement_method` column says which, so read those scores as judgments with their own error.
+- **28 of the 54 metrics rest on a judgment.** Their formulas count things ("supported claims ÷ total claims"), but deciding what counts is done by an AI judge or a human rater. The `measurement_method` column says which, so read those scores as judgments with their own error.
 - **The `toolkit_use_cases` column is empty for now.** It fills in as the use cases are written.
 
 ## Files
@@ -16,7 +16,8 @@
 | `metrics.csv` | One row per metric, 17 columns (below) |
 | `areas.csv` | The 6 areas in display order, with a description of each and whether it is a known gap |
 | `metric-audit.csv` | The audit result for each metric: `pending`, `assessed` (with its outcome: keep, revise, split, merge or retire) or `proposed` (a split, merge or retirement awaiting a decision), with the reason, the sources (ids in [`../sources/sources.csv`](../sources/sources.csv)) and the date |
-| `business-questions.csv` | 16 questions grouped by business goal, each with the metrics that answer it. Used by [Metrics and business goals](../business-goals/) |
+| `evidence-records.csv` | The 5 evidence records: logs and registers that must exist and be kept current ([below](#evidence-records)). Their links to the NIST AI RMF are in [`../crosswalk/evidence-records-crosswalk.csv`](../crosswalk/evidence-records-crosswalk.csv) |
+| `business-questions.csv` | 17 questions grouped by business goal, each with the metrics that answer it. Used by [Metrics and business goals](../business-goals/) |
 | `nist-ai-rmf.csv` | The 19 categories and 72 subcategories of the NIST AI RMF 1.0, verbatim, extracted from [the PDF](../sources/) by `tools/extract_nist_rmf.py`. Used by the [crosswalk](../crosswalk/). |
 | `nist-genai-profile-risks.csv` | The 12 risks of NIST's Generative AI Profile (AI 600-1) with their definitions, verbatim, each given an id (`R01` to `R12`) in the document's order |
 | `nist-genai-profile-actions.csv` | The Profile's 212 suggested actions, verbatim, each with NIST's action id, its AI RMF subcategory, its risk tags as printed (`risk_tags`) and resolved to risk ids (`risk_ids`), and the AI actor tasks listed for its subcategory. Extracted from [the PDF](../sources/) by `tools/extract_nist_genai_profile.py`. Used by the [Generative AI Profile crosswalk](../crosswalk/nist-genai-profile-crosswalk.md). |
@@ -27,10 +28,10 @@ Each metric sits in **one area**, chosen by the part of the AI system it measure
 
 | Area | What it covers | Metrics |
 |---|---|---|
-| Data & Input | Source and training data, retrieved context, agent memory, incoming prompts | 14 |
+| Data & Input | Source and training data, retrieved context, agent memory, incoming prompts | 16 |
 | AI Model | Properties of the model itself: robustness, explainability, drift in its predictions | 3 |
-| Task & Output | The quality and safety of outputs, and the success of the actions the system takes | 17 |
-| Application Context | Human oversight, records of decisions, adoption, satisfaction and business results | 5 |
+| Task & Output | The quality and safety of outputs, and the success of the actions the system takes | 18 |
+| Application Context | Human oversight, records of decisions, whether governance reviews happen, adoption, satisfaction and business results | 7 |
 | People & Planet | Effects on people, society and the environment, such as fairness and environmental impact | 4 (fairness only; environmental impact is still a gap) |
 | Runtime Operations | Latency, availability, errors and cost of the running service | 6 |
 
@@ -40,13 +41,13 @@ And each carries a **`measurement_method`**, how the number is actually produced
 
 | Value | Meaning | Metrics |
 |---|---|---|
-| `deterministic` | Counted or computed by fixed code from logs or data | 22 |
+| `deterministic` | Counted or computed by fixed code from logs or data | 27 |
 | `human_rating` | Rated by people, or scored against labels people made | 22 |
-| `llm_judge` | Rated by an AI model following a rubric | 20 |
+| `llm_judge` | Rated by an AI model following a rubric | 21 |
 | `model_score` | Produced by a specialized model, such as an embedding or a toxicity classifier | 7 |
 | `statistical` | A statistical test or divergence measure | 4 |
 
-Counts add up to more than 49 because a metric can use more than one method.
+Counts add up to more than 54 because a metric can use more than one method.
 
 ## Columns of `metrics.csv`
 
@@ -72,6 +73,25 @@ Counts add up to more than 49 because a metric can use more than one method.
 
 `applications` and `toolkit_use_cases` answer different questions. The first says where a metric is generally useful, and the second says where this toolkit shows it at work.
 
+## Evidence records
+
+Some of what a team has to keep about an AI system is not a metric. A log of which system prompt was active, or a register of the laws that apply to each system, has no formula and no healthy target: it either exists and is current, or it does not. Forcing such things into a metric card produces a card with empty fields. So they have their own short file, `evidence-records.csv`.
+
+The rule for telling the two apart: anything that yields a number takes the metric card, whether it measures the system (a refusal rate) or a governance activity (the share of reviews held on time). Anything that must exist and be kept is an evidence record. Several metrics are computed from a record, and the file says which.
+
+| Column | Meaning |
+|---|---|
+| `id` | Permanent identifier (`E01`, `E02`, …), never reused |
+| `name` | Name of the record |
+| `holds` | What it records |
+| `kept_by` | Who is usually responsible for keeping it |
+| `retention_and_freshness` | How long it is kept and what keeps it current |
+| `feeds_metrics` | The metrics computed from it, semicolon-separated (may be empty) |
+
+Each record is linked to the NIST AI RMF subcategories it gives evidence for in [`../crosswalk/evidence-records-crosswalk.csv`](../crosswalk/evidence-records-crosswalk.csv), and every link quotes the NIST passage it rests on. The [crosswalk](../crosswalk/) lists them in its last summary table.
+
+Two limits. The `kept_by` and `retention_and_freshness` cells are this toolkit's suggestions, not taken from a standard, and no retention period is given in days or months because that depends on the law and policy that apply to you. And five records are a start: the set came from the governance signals of the [Applied AI Concepts](https://luispsalas.github.io/applied-ai-concepts/notes/governance-and-observability.html) wiki, which names more.
+
 ## Checking the data
 
 ```bash
@@ -79,4 +99,4 @@ python3 tools/test_check_data.py
 python3 tools/check_data.py
 ```
 
-The first command proves the checker works. Each of its 28 rules must catch a planted error and miss it when switched off, and the run ends with `ALL PASSED`. The second checks the data and both crosswalks, including that every area and method is one of the allowed values, that an area is empty only when marked as a known gap, that a metric's characteristic agrees with its primary links in the crosswalk, that a primary link to the Generative AI Profile resting on wording alone is marked uncertain, and that every audit result cites registered sources. Run both after any edit.
+The first command proves the checker works. Each of its 30 rules must catch a planted error and miss it when switched off, and the run ends with `ALL PASSED`. The second checks the data and both crosswalks, including that every area and method is one of the allowed values, that an area is empty only when marked as a known gap, that a metric's characteristic agrees with its primary links in the crosswalk, that a primary link to the Generative AI Profile resting on wording alone is marked uncertain, that every audit result cites registered sources, and that every evidence record names real metrics and quotes NIST word for word. Run both after any edit.
