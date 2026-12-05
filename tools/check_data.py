@@ -7,6 +7,7 @@ Usage:
 Prints one line per problem and exits 1 if there are any. Standard library only.
 """
 import csv
+import html
 import json
 import re
 import sys
@@ -42,6 +43,23 @@ FUNCTION_CODES = {"GOVERN": "GV", "MAP": "MP", "MEASURE": "MS", "MANAGE": "MG"}
 EXPECTED_RECORDS = 5
 RECORD_COLUMNS = ["id", "name", "holds", "kept_by", "retention_and_freshness", "feeds_metrics"]
 RECORD_LINK_COLUMNS = ["record_id", "subcategory_id", "rationale", "basis", "basis_quote"]
+
+# EU AI Act crosswalk. Quotes are taken from the consolidated text (S90, no legal effect) and
+# must also appear in the authentic act the link cites: S73, the Act as published in 2024, or
+# S89, the Digital Omnibus on AI, for wording it changed. Application dates are derived from
+# the dates table, whose rows quote Article 113.
+EU_ACTS = {
+    "S73": "sources/eu-ai-act-2024-1689.xhtml",
+    "S89": "sources/eu-digital-omnibus-2026-1744.xhtml",
+}
+EU_CONSOLIDATED = "sources/eu-ai-act-consolidated-2026-07-27.xhtml"
+EU_DATE_COLUMNS = ["id", "articles", "applies_from", "scope", "basis", "basis_quote"]
+EU_LINK_COLUMNS = ["item_id", "provision", "role", "risk_tier", "applies_from", "relation", "uncertain",
+                   "rationale", "basis", "basis_quote"]
+EU_ROLES = {"provider", "deployer"}
+EU_TIERS = {"high_risk", "gpai", "gpai_systemic_risk", "transparency", "all_ai_systems"}
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
 
 GOALS = {"Technical Quality", "Governance & Risk", "Business Value"}
 TIERS = {"Foundational", "Intermediate", "Advanced"}
@@ -260,6 +278,37 @@ def _basis_text(d, basis):
     if basis.startswith("GAI Profile "):
         return _ws(next((a.get("action", "") for a in d["pa"] if a.get("action_id") == basis[len("GAI Profile "):]), ""))
     return None
+
+
+def _xhtml_text(raw):
+    return _ws(html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+
+
+def _eu_articles(raw):
+    """Article number -> text, from the consolidated XHTML (one heading per article)."""
+    heads = list(re.finditer(r'<p class="title-article-norm"[^>]*>\s*Article\s+(\d+[a-z]?)\s*</p>', raw))
+    out = {}
+    for k, m in enumerate(heads):
+        end = heads[k + 1].start() if k + 1 < len(heads) else len(raw)
+        out[m.group(1)] = _xhtml_text(raw[m.end():end])
+    return out
+
+
+def _covers(spec, n):
+    """Whether an `articles` cell such as '50;72-94' covers article number n."""
+    for part in _parts(spec):
+        lo, _, hi = part.partition("-")
+        if int(lo) <= n <= int(hi or lo):
+            return True
+    return False
+
+
+def eu_applies_from(provision, dates):
+    """The application date(s) of a provision, derived from the dates table: 'YYYY-MM-DD' or two joined by ' or '."""
+    m = re.match(r"Art\. (\d+)", provision)
+    if not m:
+        return ""
+    return " or ".join(r["applies_from"] for r in dates if _covers(r.get("articles", ""), int(m.group(1))))
 
 
 def r17_quotes_verbatim(d):
@@ -588,6 +637,73 @@ def r30_evidence_record_links(d):
         yield f"{rid} has no link in evidence-records-crosswalk.csv"
 
 
+def r31_eu_application_dates(d):
+    """Every application date quotes Article 113 word for word, in force and in the authentic act it cites."""
+    if d["edh"] != EU_DATE_COLUMNS:
+        yield f"eu-ai-act-application-dates.csv header is {d['edh']}, expected {EU_DATE_COLUMNS}"
+        return
+    if not d["ed"]:
+        yield "eu-ai-act-application-dates.csv has no rows"
+    seen = set()
+    for i, r in enumerate(d["ed"], 2):
+        rid, quote, basis = r.get("id", ""), _ws(r.get("basis_quote", "")), r.get("basis", "")
+        if not re.fullmatch(r"D\d{2,}", rid) or rid in seen:
+            yield f"eu-ai-act-application-dates line {i}: id {rid!r} is malformed or used twice"
+        seen.add(rid)
+        if not re.fullmatch(r"\d+(-\d+)?(;\d+(-\d+)?)*", r.get("articles", "")):
+            yield f"eu-ai-act-application-dates line {i}: articles {r.get('articles')!r} is not like '50;72-94'"
+        if basis not in d["eu_acts"]:
+            yield f"eu-ai-act-application-dates line {i}: basis {basis!r} is not an authentic act ({sorted(EU_ACTS)})"
+        elif not quote or quote not in d["eu_acts"][basis]:
+            yield f"eu-ai-act-application-dates line {i}: the quote is not word for word in {basis}"
+        if quote and quote not in d["eu_consolidated"]:
+            yield f"eu-ai-act-application-dates line {i}: the quote is not in the consolidated text, so it may no longer be in force"
+        said = re.search(r"(\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})", quote)
+        written = f"{said.group(3)}-{MONTHS.index(said.group(2)) + 1:02d}-{int(said.group(1)):02d}" if said else None
+        if said and written != r.get("applies_from"):
+            yield f"eu-ai-act-application-dates line {i}: applies_from {r.get('applies_from')} but the quote says {written}"
+        if not said and r.get("applies_from") != "2026-08-02":
+            yield f"eu-ai-act-application-dates line {i}: the quote names no date, which only the general rule (2026-08-02) may do"
+
+
+def r32_eu_ai_act_crosswalk(d):
+    """Every EU AI Act link names a real metric or record and a provision in force, quotes that article
+    word for word in the consolidated text and in the authentic act it cites, and carries the derived date."""
+    if d["euh"] != EU_LINK_COLUMNS:
+        yield f"eu-ai-act-crosswalk.csv header is {d['euh']}, expected {EU_LINK_COLUMNS}"
+        return
+    if not d["eu"]:
+        yield "eu-ai-act-crosswalk.csv has no links"
+    items = {r.get("id") for r in d["m"]} | {r.get("id") for r in d["er"]}
+    seen = set()
+    for i, r in enumerate(d["eu"], 2):
+        item, prov, basis, quote = r.get("item_id"), r.get("provision", ""), r.get("basis", ""), _ws(r.get("basis_quote", ""))
+        where = f"eu-ai-act-crosswalk line {i}"
+        if item not in items:
+            yield f"{where}: {item!r} is not a metric or an evidence record"
+        m = re.fullmatch(r"Art\. (\d+[a-z]?)(\(\w+\))+", prov)
+        if not m or m.group(1) not in d["eu_articles"]:
+            yield f"{where}: provision {prov!r} is not like 'Art. 12(1)' or names no article in force"
+        elif not quote or quote not in d["eu_articles"][m.group(1)]:
+            yield f"{where}: the quote is not word for word in Article {m.group(1)} as in force (consolidated text)"
+        if basis not in d["eu_acts"]:
+            yield f"{where}: basis {basis!r} is not an authentic act ({sorted(EU_ACTS)})"
+        elif quote and quote not in d["eu_acts"][basis]:
+            yield f"{where}: the quote is not word for word in {basis}"
+        for col, allowed in (("role", EU_ROLES), ("risk_tier", EU_TIERS), ("relation", {"primary", "supporting"}),
+                             ("uncertain", {"yes", "no"})):
+            if r.get(col) not in allowed:
+                yield f"{where}: {col} {r.get(col)!r} is not one of {sorted(allowed)}"
+        derived = eu_applies_from(prov, d["ed"])
+        if not derived or r.get("applies_from") != derived:
+            yield f"{where}: applies_from {r.get('applies_from')!r}, but the dates table gives {derived!r}"
+        if (item, prov) in seen:
+            yield f"{where}: {item} is linked to {prov} twice"
+        seen.add((item, prov))
+        if not r.get("rationale", "").strip():
+            yield f"{where}: rationale is blank"
+
+
 RULES = {f.__name__.split("_")[0]: f for f in (
     r01_headers, r02_row_counts, r03_row_width, r04_ids, r05_unique_names, r06_required_fields,
     r07_area_known, r08_goal_and_tier, r09_areas_used_or_known_gaps, r10_toolkit_use_cases, r11_clean_whitespace,
@@ -595,7 +711,7 @@ RULES = {f.__name__.split("_")[0]: f for f in (
     r17_quotes_verbatim, r18_characteristics, r19_measurement_methods, r20_characteristic_matches_crosswalk,
     r21_metric_audit, r22_sources_registry, r23_business_questions, r24_scorecard_template, r25_atlas_example,
     r26_profile_tables, r27_profile_crosswalk, r28_wording_only_primary,
-    r29_evidence_records, r30_evidence_record_links,
+    r29_evidence_records, r30_evidence_record_links, r31_eu_application_dates, r32_eu_ai_act_crosswalk,
 )}
 
 
@@ -617,6 +733,11 @@ def check(root, disabled=()):
     d["pxh"], d["px"] = read(root / "crosswalk/nist-genai-profile-crosswalk.csv")
     d["erh"], d["er"] = read(root / "data/evidence-records.csv")
     d["exh"], d["ex"] = read(root / "crosswalk/evidence-records-crosswalk.csv")
+    d["edh"], d["ed"] = read(root / "data/eu-ai-act-application-dates.csv")
+    d["euh"], d["eu"] = read(root / "crosswalk/eu-ai-act-crosswalk.csv")
+    d["eu_acts"] = {k: _xhtml_text((root / v).read_text(encoding="utf-8")) for k, v in EU_ACTS.items()}
+    consolidated = (root / EU_CONSOLIDATED).read_text(encoding="utf-8")
+    d["eu_consolidated"], d["eu_articles"] = _xhtml_text(consolidated), _eu_articles(consolidated)
     with open(root / "sources/NIST-AI-RMF-Playbook.json", encoding="utf-8") as f:
         d["playbook"] = {x["title"].strip(): x for x in json.load(f)}
     # Words split across lines in the PDF text are rejoined before matching.

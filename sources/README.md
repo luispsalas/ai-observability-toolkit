@@ -4,7 +4,7 @@ Primary documents this toolkit quotes or maps against, kept here so every claim 
 
 ## Registry
 
-[`sources.csv`](sources.csv) lists every source the toolkit cites, each with a permanent id (`S01`, `S02`, …), title, authors, year, identifier and link. The metric audit ([`../data/metric-audit.csv`](../data/metric-audit.csv)) cites sources by these ids. Each entry was checked against the arXiv record or the publisher's page when it was added, not written from memory. Research papers are cited, not copied: only the three NIST documents below, which NIST allows to be reprinted, are kept here in full. Most entries are arXiv preprints, which are not peer-reviewed; `kind` says which.
+[`sources.csv`](sources.csv) lists every source the toolkit cites, each with a permanent id (`S01`, `S02`, …), title, authors, year, identifier and link. The metric audit ([`../data/metric-audit.csv`](../data/metric-audit.csv)) cites sources by these ids. Each entry was checked against the arXiv record or the publisher's page when it was added, not written from memory. Research papers are cited, not copied: only the NIST documents and the EU legal texts below, whose publishers allow them to be reproduced, are kept here in full. Most entries are arXiv preprints, which are not peer-reviewed; `kind` says which.
 
 ## NIST AI 100-1: AI Risk Management Framework (AI RMF 1.0)
 
@@ -70,12 +70,30 @@ Primary documents this toolkit quotes or maps against, kept here so every claim 
 
 **Reuse.** The Playbook is a NIST publication, covered by the same [statement](https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications) as the framework. Its reference lists cite other authors' work, which is not reproduced here beyond the citations themselves.
 
+## EU AI Act
+
+| | |
+|---|---|
+| **Files** | [`eu-ai-act-2024-1689.xhtml`](eu-ai-act-2024-1689.xhtml) (the Act as published in 2024, S73) · [`eu-digital-omnibus-2026-1744.xhtml`](eu-digital-omnibus-2026-1744.xhtml) (the Digital Omnibus on AI that amended it, S89) · [`eu-ai-act-consolidated-2026-07-27.xhtml`](eu-ai-act-consolidated-2026-07-27.xhtml) (the consolidated text as of July 27, 2026, S90) |
+| **Citations** | Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), OJ L, 2024/1689, 12.7.2024, CELEX 32024R1689 · Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 (Digital Omnibus on AI), OJ L, 2026/1744, 24.7.2026, CELEX 32026R1744 · consolidated text CELEX 02024R1689-20260727 (all accessed December 5, 2026) |
+| **Downloaded from** | The Publications Office of the European Union, which publishes the Official Journal and runs EUR-Lex: `https://publications.europa.eu/resource/celex/<CELEX number>`, asking for the English XHTML. EUR-Lex itself returned an empty response to a script |
+| **SHA-256** | 2024 Act `8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a` · Omnibus `9d754652b867722807e4219c85912ce354233e58a1b4eb8c7752b4d1922993db` · consolidated `5e7719f77e8a606b257dc25958ee3222c4383300a5a34270a5b850a2ce8b8715` |
+| **Used by** | The [EU AI Act crosswalk](../crosswalk/eu-ai-act-crosswalk.md) and the [application dates](../data/eu-ai-act-application-dates.csv). `tools/check_data.py` searches all three files to confirm quotations |
+
+**Status of these versions.** The Omnibus was signed on July 8, 2026, published on July 24, 2026 and entered into force on July 27, 2026, the third day after publication. It changed, among other things, the AI literacy duty (Article 4), the data governance duty (Article 10) and the dates from which the duties for high-risk systems apply (Article 113). The consolidated text combines the two acts as of that day. Later amendments will need a new consolidated text, and the crosswalk will have to be checked against it.
+
+**Which text is authoritative.** The consolidated text states that it is "meant purely as a documentation tool and has no legal effect". Only the acts published in the Official Journal are authentic. So the crosswalk quotes the consolidated text, which is easier to read as a whole, and the checker requires every quote to appear word for word in the authentic act the link names as well.
+
+**How the copies were checked.** The 2024 Act was compared with the text EUR-Lex shows in a browser, article by article, and all 113 articles matched. The check was seen to fail on a copy with one article altered. The other two files come from the same Publications Office service. Every quote the crosswalk uses is found in both the consolidated text and an authentic act, so a fault in either copy would show up as a failed check.
+
+**Reuse.** The EUR-Lex legal notice allows legal documents published in EUR-Lex to be reused under Commission Decision 2011/833/EU. It licenses consolidated texts under Creative Commons Attribution 4.0 (CC BY 4.0), with an acknowledgment of the source and an indication of any changes. The source is EUR-Lex and the Publications Office of the European Union, and the files here are kept unchanged.
+
 ## Sources for the data quality pages
 
 The [data quality dimensions](../data-quality/) and [Trust Tiers](../data-quality/trust-tiers.md) pages cite S73 to S80. Their texts are not kept here, because most of them are not published under terms that allow a copy. Every quotation on those pages was checked word for word against a copy read on November 11, 2026:
 
 - **S75**, the UK's Government Data Quality Framework, from its GOV.UK page. GOV.UK records no change to it since it was first published on December 3, 2020.
 - **S77** (BCBS 239) and **S78**, from the Bank for International Settlements' PDFs. The live site refused automated downloads, so both were read from Internet Archive copies of the same addresses, captured on January 4, 2026 and December 14, 2025. The Bank's page for BCBS 239 lists it as current.
-- **S73**, Article 10 of the EU AI Act, from EUR-Lex.
+- **S73**, Article 10 of the EU AI Act, from EUR-Lex. The whole Act is now kept here, [above](#eu-ai-act).
 - **S79** and **S80**, from the Databricks and Google pages linked in the registry.
 - **S76**, ISO/IEC 25012, only from ISO's public page for the standard. The standard itself was not read.

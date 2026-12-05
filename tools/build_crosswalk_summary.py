@@ -1,6 +1,6 @@
-"""Generate the summary tables of both NIST crosswalks from the CSV files:
-crosswalk/README.md (AI RMF 1.0) and crosswalk/nist-genai-profile-crosswalk.md
-(Generative AI Profile, AI 600-1).
+"""Generate the summary tables of the crosswalks from the CSV files:
+crosswalk/README.md (AI RMF 1.0), crosswalk/nist-genai-profile-crosswalk.md
+(Generative AI Profile, AI 600-1) and crosswalk/eu-ai-act-crosswalk.md (EU AI Act).
 
 Rewrites only the text between the two GENERATED markers in each file, so the
 numbers there always match the data. Run after any change to a crosswalk:
@@ -17,6 +17,7 @@ import check_data  # noqa: E402  (the two wording-only conditions are defined on
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "crosswalk/README.md"
 PROFILE = ROOT / "crosswalk/nist-genai-profile-crosswalk.md"
+EU_PAGE = ROOT / "crosswalk/eu-ai-act-crosswalk.md"
 START, END = "<!-- GENERATED: do not edit by hand -->", "<!-- END GENERATED -->"
 FUNCTIONS = ["GOVERN", "MAP", "MEASURE", "MANAGE"]
 
@@ -87,6 +88,7 @@ def main():
     write(README, out)
     print(f"AI RMF summary written: {len(links)} links, {total['none']} subcategories with no metric, {len(unc)} uncertain calls")
     profile(metrics, nist, links)
+    eu_act(metrics)
 
 
 def write(path, out):
@@ -183,6 +185,54 @@ def profile(metrics, nist, rmf_links):
     write(PROFILE, out)
     print(f"Profile summary written: {len(links)} links from {len(linked)} metrics to {len({l['action_id'] for l in links})} of {len(actions)} actions, "
           f"{len(new)} metric and subcategory pairs not in the AI RMF crosswalk, {len(unc)} uncertain calls")
+
+
+def eu_act(metrics):
+    import html
+    import re
+    records = {r["id"]: r["name"] for r in rows("data/evidence-records.csv")}
+    names = {**metrics, **records}
+    links = rows("crosswalk/eu-ai-act-crosswalk.csv")
+    dates = rows("data/eu-ai-act-application-dates.csv")
+    raw = (ROOT / check_data.EU_CONSOLIDATED).read_text(encoding="utf-8")
+    title = {m.group(1): html.unescape(m.group(2)).strip() for m in re.finditer(
+        r'<p class="title-article-norm"[^>]*>\s*Article\s+(\d+[a-z]?)\s*</p>\s*<div class="eli-title"[^>]*>\s*<p class="stitle-article-norm">(.*?)</p>', raw, re.S)}
+    art = lambda l: re.match(r"Art\. (\d+[a-z]?)", l["provision"]).group(1)
+    by_art = collections.defaultdict(list)
+    for l in links:
+        by_art[art(l)].append(l)
+    label = lambda i: f"{i} {names[i]}"
+    tiers = collections.Counter(l["risk_tier"] for l in links)
+    roles = collections.Counter(l["role"] for l in links)
+    items = {l["item_id"] for l in links}
+    out = [START, "", f"{len(links)} links from {len({i for i in items if i.startswith('M')})} metrics and {len({i for i in items if i.startswith('E')})} evidence records "
+           f"to {len({l['provision'] for l in links})} provisions in {len(by_art)} articles. "
+           f"By role: {roles['provider']} provider, {roles['deployer']} deployer. "
+           f"By risk tier: {tiers['high_risk']} high-risk, {tiers['gpai']} general-purpose AI model, {tiers['gpai_systemic_risk']} general-purpose AI model with systemic risk.", "",
+           "### Coverage by article", "",
+           "Article titles are taken from the consolidated text. An item in **bold** is primary evidence for at least one provision of the article.", "",
+           "| Article | Title | Applies from | Role | Provisions | Items linked |", "|---|---|---|---|---|---|"]
+    for a in sorted(by_art, key=lambda a: (int(re.match(r"\d+", a).group()), a)):
+        ls = by_art[a]
+        prim = {l["item_id"] for l in ls if l["relation"] == "primary"}
+        its = sorted({l["item_id"] for l in ls}, key=lambda i: (i[0] != "M", int(i[1:])))
+        provs = sorted({l["provision"][len("Art. "):] for l in ls})
+        out.append(f"| {a} | {title[a]} | {' or '.join(sorted({l['applies_from'] for l in ls}))} | "
+                   f"{' · '.join(sorted({l['role'] for l in ls}, reverse=True))} | {' · '.join(provs)} | "
+                   f"{' · '.join(f'**{label(i)}**' if i in prim else label(i) for i in its)} |")
+    out += ["", "### Application dates", "",
+            "Each row quotes Article 113 of the Act, in its 2024 text or as amended in 2026, and `tools/check_data.py` checks that the date in the quote equals the date in the row.", "",
+            "| Articles | Applies from | Scope | Source |", "|---|---|---|---|"]
+    for r in dates:
+        out.append(f"| {r['articles'].replace(';', ', ').replace('-', ' to ')} | {r['applies_from']} | {r['scope']} | {r['basis']} |")
+    unc = [l for l in links if l["uncertain"] == "yes"]
+    out += ["", f"### Uncertain calls ({len(unc)} of {len(links)} links)", "",
+            "| Item | Provision | Relation | Why it is uncertain |", "|---|---|---|---|"]
+    for l in unc:
+        out.append(f"| {label(l['item_id'])} | {l['provision']} | {l['relation']} | {l['rationale']} |")
+    out += ["", END]
+    write(EU_PAGE, out)
+    print(f"EU AI Act summary written: {len(links)} links to {len(by_art)} articles, {len(unc)} uncertain calls")
 
 
 if __name__ == "__main__":

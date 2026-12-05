@@ -20,7 +20,10 @@ FILES = ["data/metrics.csv", "data/areas.csv", "data/nist-ai-rmf.csv", "crosswal
          "business-goals/scorecard-template.csv", "business-goals/atlas-example.csv",
          "data/nist-genai-profile-risks.csv", "data/nist-genai-profile-actions.csv",
          "crosswalk/nist-genai-profile-crosswalk.csv",
-         "data/evidence-records.csv", "crosswalk/evidence-records-crosswalk.csv"]
+         "data/evidence-records.csv", "crosswalk/evidence-records-crosswalk.csv",
+         "data/eu-ai-act-application-dates.csv", "crosswalk/eu-ai-act-crosswalk.csv",
+         "sources/eu-ai-act-2024-1689.xhtml", "sources/eu-digital-omnibus-2026-1744.xhtml",
+         "sources/eu-ai-act-consolidated-2026-07-27.xhtml"]
 
 
 def edit_rows(name, change):
@@ -82,6 +85,7 @@ FAULTS = {
              edit_rows("metrics.csv", lambda r: r.pop())(d),
              edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              edit_rows("nist-genai-profile-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
+             edit_rows("eu-ai-act-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              edit_rows("metric-audit.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              drop_metric_from_questions(LAST)(d),
              edit_rows("evidence-records.csv", lambda r: [x.__setitem__(5, ";".join(i for i in x[5].split(";") if i != LAST)) for x in r[1:]])(d),
@@ -91,6 +95,7 @@ FAULTS = {
              edit_rows("metrics.csv", lambda r: [x.__setitem__(0, "M01") for x in r if x[0] == "M13"])(d),
              edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [x.__setitem__(0, "M01") for x in r if x[0] == "M13"])(d),
              edit_rows("nist-genai-profile-crosswalk.csv", lambda r: [x.__setitem__(0, "M01") for x in r if x[0] == "M13"])(d),
+             edit_rows("eu-ai-act-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M13"]])(d),
              edit_rows("metric-audit.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M13"]])(d),
              drop_metric_from_questions("M13")(d))),
     "r05": ("a duplicated name", set_cell("metrics.csv", 3, "name", "context precision")),
@@ -124,6 +129,10 @@ FAULTS = {
     "r29": ("an evidence record that feeds a metric that does not exist", set_cell("evidence-records.csv", 1, "feeds_metrics", "M42;M99")),
     "r30": ("one word changed inside a NIST quote on an evidence record's link", edit_rows("evidence-records-crosswalk.csv",
              lambda r: [x.__setitem__(4, x[4].replace("histories", "records")) for x in r if x[0] == "E01"])),
+    "r31": ("one word changed inside an Article 113 quote", edit_rows("eu-ai-act-application-dates.csv",
+             lambda r: [x.__setitem__(5, x[5].replace("shall apply", "will apply")) for x in r if x[0] == "D05"])),
+    "r32": ("an EU AI Act link moved to an article that does not hold its quote", edit_rows("eu-ai-act-crosswalk.csv",
+             lambda r: [x.__setitem__(1, "Art. 13(1)") for x in r if x[0] == "M42" and x[1] == "Art. 12(1)"])),
     "r16": ("a metric's only link deleted", edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M11"]])),
 }
 
