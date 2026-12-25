@@ -1,0 +1,71 @@
+clause,heading,part,heading_from,nist_subcategories
+4.1,Understanding the organization and its context,requirement,S112,GOVERN 1.1;MAP 1.3;MAP 1.4;MAP 4.1
+4.2,Understanding the needs and expectations of interested parties,requirement,S112,
+4.3,Determining the scope of the AI management system,requirement,S112,MAP 3.3
+4.4,AI management system,requirement,S112,GOVERN 1.2;MEASURE 3.1
+5.1,Leadership and commitment,requirement,S112,GOVERN 2.3;MAP 1.4
+5.2,AI policy,requirement,S112,GOVERN 1.2;GOVERN 2.3;MAP 1.3
+5.3,"Roles, responsibilities and authorities",requirement,S112,GOVERN 2.1
+6.1.1,General (actions to address risks and opportunities),requirement,S112,GOVERN 1.3;MAP 1.5;MEASURE 1.1;MANAGE 1.3;MANAGE 2.3
+6.1.2,AI risk assessment,requirement,S112,GOVERN 1.3;GOVERN 1.4;MAP 5.1;MEASURE 1.1;MEASURE 1.3;MEASURE 2.8;MANAGE 1.2;MANAGE 1.3;MANAGE 2.3
+6.1.3,AI risk treatment,requirement,S112,GOVERN 1.3;GOVERN 1.4;MANAGE 1.2;MANAGE 1.3;MANAGE 2.3
+6.1.4,AI system impact assessment,requirement,S112,GOVERN 4.2;MAP 1.1;MANAGE 1.2;MANAGE 1.3
+6.2,AI objectives and planning to achieve them,requirement,S112,GOVERN 1.1;MAP 1.3
+6.3,Planning of changes,requirement,S112,
+7.1,Resources,requirement,S112,GOVERN 2.1;MANAGE 2.1;MANAGE 2.2
+7.2,Competence,requirement,S112,GOVERN 2.1;GOVERN 2.2;GOVERN 3.2;MAP 1.2;MAP 3.4
+7.3,Awareness,requirement,S112,GOVERN 2.1;MAP 1.3
+7.4,Communication,requirement,S112,GOVERN 2.1;GOVERN 4.2;MAP 1.3
+7.5.1,General (documented information),requirement,S112,
+7.5.2,Creating and updating documented information,requirement,S112,
+7.5.3,Control of documented information,requirement,S112,MAP 1.3
+8.1,Operational planning and control,requirement,S112,
+8.2,AI risk assessment,requirement,S112,GOVERN 1.5;MAP 3.2;MEASURE 2.6;MEASURE 3.1
+8.3,AI risk treatment,requirement,S112,GOVERN 1.4;GOVERN 1.5;MAP 3.2
+8.4,AI system impact assessment,requirement,S112,GOVERN 1.5;MAP 3.2;MEASURE 3.1
+9.1,"Monitoring, measurement, analysis and evaluation",requirement,S112,GOVERN 2.1;MEASURE 2.4;MEASURE 4.1;MEASURE 4.2
+9.2.1,General (internal audit),requirement,S112,MEASURE 4.2;MANAGE 4.1
+9.2.2,Internal audit programme,requirement,S112,MEASURE 1.3
+9.3.1,General (management review),requirement,S112,GOVERN 2.3;MEASURE 4.3
+9.3.2,Management review inputs,requirement,S112,GOVERN 2.3;MANAGE 4.3
+9.3.3,Management review results,requirement,S112,GOVERN 2.3;MANAGE 1.2;MANAGE 4.2
+10.1,Continual improvement,requirement,S112,MEASURE 3.2;MANAGE 2.2
+10.2,Nonconformity and corrective action,requirement,S112,MANAGE 2.3
+B.2.2,AI policy,guidance,S113,GOVERN 1.1;GOVERN 1.2;MAP 4.1
+B.2.3,Alignment with other organizational policies,guidance,S113,MEASURE 2.7;MEASURE 2.10
+B.2.4,Review of the AI policy,guidance,S113,GOVERN 1.1
+B.3.2,AI roles and responsibilities,guidance,S113,GOVERN 2.1;MEASURE 2.7
+B.3.3,Reporting of concerns,guidance,S113,MANAGE 2.2
+B.4.2,Resource documentation,guidance,S113,GOVERN 1.6;MAP 2.1;MEASURE 2.1;MANAGE 2.1
+B.4.3,Data resources,guidance,S113,GOVERN 1.6;MAP 2.1
+B.4.4,Tooling resources,guidance,S113,GOVERN 1.6;MAP 2.1;MANAGE 3.2
+B.4.5,System and computing resources,guidance,S113,GOVERN 1.6;MAP 2.1;MEASURE 2.12
+B.4.6,Human resources,guidance,S113,GOVERN 1.6;GOVERN 3.1;GOVERN 3.2;MAP 1.2;MAP 2.1;MAP 3.4
+B.5.2,AI system impact assessment process,guidance,S113,GOVERN 4.1;MAP 1.1;MAP 1.4;MAP 3.1;MAP 3.2;MAP 3.3;MAP 5.1;MEASURE 1.2;MEASURE 1.3;MEASURE 2.7;MEASURE 2.10
+B.5.3,Documentation of AI system impact assessments,guidance,S113,GOVERN 3.2;GOVERN 5.1;MAP 1.1;MAP 3.1;MAP 3.2;MAP 3.3;MANAGE 1.4
+B.5.4,Assessing AI system impact on individuals and groups of individuals,guidance,S113,GOVERN 3.1;GOVERN 4.1;GOVERN 4.2;GOVERN 5.1;GOVERN 5.2;MAP 1.1;MAP 1.6;MAP 3.1;MAP 3.2;MAP 3.3;MEASURE 1.2;MEASURE 1.3;MEASURE 2.8;MEASURE 2.11;MEASURE 4.1;MANAGE 1.4
+B.5.5,Assessing societal impacts of AI systems,guidance,S113,GOVERN 4.2;GOVERN 5.2;MAP 1.1;MAP 1.6;MAP 3.1;MAP 3.2;MAP 3.3;MEASURE 1.2;MEASURE 1.3;MEASURE 2.8;MEASURE 2.11;MEASURE 2.12;MEASURE 4.1
+B.6.1.2,Objectives for responsible development of AI system,guidance,S113,GOVERN 1.2;GOVERN 4.1;GOVERN 4.3;MEASURE 2.7;MEASURE 2.8;MANAGE 2.2
+B.6.1.3,Processes for responsible design and development of AI systems,guidance,S113,GOVERN 1.2;GOVERN 3.2;GOVERN 4.1;GOVERN 4.3;GOVERN 5.2;MAP 2.3;MAP 3.5;MAP 5.2;MANAGE 1.1;MANAGE 2.2;MANAGE 2.4
+B.6.2.2,AI system requirements and specification,guidance,S113,MAP 1.4;MAP 1.6
+B.6.2.3,Documentation of AI system design and development,guidance,S113,MAP 2.1;MEASURE 2.7
+B.6.2.4,AI system verification and validation,guidance,S113,GOVERN 4.3;MAP 2.3;MEASURE 1.2;MEASURE 2.1;MEASURE 2.2;MEASURE 2.5;MEASURE 2.6;MEASURE 2.13;MEASURE 4.1;MANAGE 1.1;MANAGE 2.2;MANAGE 4.2
+B.6.2.5,AI system deployment,guidance,S113,MEASURE 2.5;MEASURE 2.9
+B.6.2.6,AI system operation and monitoring,guidance,S113,GOVERN 1.7;GOVERN 4.3;GOVERN 5.2;MAP 5.2;MEASURE 2.3;MEASURE 2.4;MEASURE 2.6;MEASURE 2.13;MEASURE 3.2;MEASURE 4.3;MANAGE 2.2;MANAGE 3.2;MANAGE 4.1;MANAGE 4.2;MANAGE 4.3
+B.6.2.7,AI system technical documentation,guidance,S113,GOVERN 4.3;MAP 2.2;MAP 2.3;MAP 3.5;MAP 4.2;MEASURE 2.1;MEASURE 2.5;MEASURE 2.9;MEASURE 4.3;MANAGE 1.4;MANAGE 2.4
+B.6.2.8,AI system recording of event logs,guidance,S113,MEASURE 2.4;MEASURE 2.6;MEASURE 3.2
+B.7.2,Data for development and enhancement of AI system,guidance,S113,MAP 2.3;MEASURE 2.7;MEASURE 2.8;MEASURE 2.10;MANAGE 2.2
+B.7.3,Acquisition of data,guidance,S113,MAP 2.3;MEASURE 2.10
+B.7.4,Quality of data for AI systems,guidance,S113,MAP 2.3;MEASURE 2.3
+B.7.5,Data provenance,guidance,S113,MAP 2.3;MEASURE 2.9
+B.7.6,Data preparation,guidance,S113,MAP 2.3
+B.8.2,System documentation and information for users,guidance,S113,GOVERN 4.3;MAP 2.2;MAP 3.5;MAP 4.2;MEASURE 2.5;MEASURE 2.9;MEASURE 3.3;MEASURE 4.2;MANAGE 1.4;MANAGE 2.4
+B.8.3,External reporting,guidance,S113,GOVERN 4.3;GOVERN 5.1;GOVERN 5.2;MAP 5.2;MEASURE 3.3;MEASURE 4.2;MANAGE 4.1
+B.8.4,Communication of incidents,guidance,S113,GOVERN 4.3;MEASURE 2.1;MEASURE 3.3
+B.8.5,Information for interested parties,guidance,S113,GOVERN 4.2;GOVERN 4.3;MANAGE 4.3
+B.9.2,Processes for responsible use of AI systems,guidance,S113,GOVERN 4.1;MAP 4.1;MANAGE 1.1
+B.9.3,Objectives for responsible use of AI system,guidance,S113,GOVERN 1.2;GOVERN 3.2;GOVERN 4.1;MAP 2.2;MEASURE 2.7;MEASURE 2.8;MANAGE 1.1
+B.9.4,Intended use of the AI system,guidance,S113,MAP 1.4;MAP 4.1;MANAGE 1.1;MANAGE 2.4
+B.10.2,Allocating responsibilities,guidance,S113,GOVERN 6.1;GOVERN 6.2;MANAGE 3.1
+B.10.3,Suppliers,guidance,S113,GOVERN 1.2;GOVERN 4.1;GOVERN 6.1;GOVERN 6.2;MAP 4.2;MANAGE 3.1
+B.10.4,Customers,guidance,S113,GOVERN 5.1;GOVERN 5.2;MANAGE 4.1

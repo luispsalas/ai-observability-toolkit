@@ -22,6 +22,7 @@ FILES = ["data/metrics.csv", "data/areas.csv", "data/nist-ai-rmf.csv", "crosswal
          "crosswalk/nist-genai-profile-crosswalk.csv",
          "data/evidence-records.csv", "crosswalk/evidence-records-crosswalk.csv",
          "data/eu-ai-act-application-dates.csv", "crosswalk/eu-ai-act-crosswalk.csv",
+         "data/iso-42001-clauses.csv", "crosswalk/iso-42001-crosswalk.csv",
          "sources/eu-ai-act-2024-1689.xhtml", "sources/eu-digital-omnibus-2026-1744.xhtml",
          "sources/eu-ai-act-consolidated-2026-07-27.xhtml"]
 
@@ -86,6 +87,7 @@ FAULTS = {
              edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              edit_rows("nist-genai-profile-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              edit_rows("eu-ai-act-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
+             edit_rows("iso-42001-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              edit_rows("metric-audit.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              drop_metric_from_questions(LAST)(d),
              edit_rows("evidence-records.csv", lambda r: [x.__setitem__(5, ";".join(i for i in x[5].split(";") if i != LAST)) for x in r[1:]])(d),
@@ -105,7 +107,10 @@ FAULTS = {
     "r09": ("an area left with no metrics", edit_rows("metrics.csv", lambda r: [row.__setitem__(2, "AI Model") for row in r[1:] if row[2] == "Runtime Operations"])),
     "r10": ("an unknown use-case tag", set_cell("metrics.csv", 7, "toolkit_use_cases", "privacy-gate;search")),
     "r11": ("a line break inside a field", set_cell("metrics.csv", 8, "example", "two\nlines")),
-    "r12": ("a subcategory that nothing refers to, deleted", edit_rows("nist-ai-rmf.csv", lambda r: [r.remove(x) for x in r if x[3] == UNUSED])),
+    # Every subcategory appears in the ISO/IEC 42001 clause table, so the fixture takes it out of there too.
+    "r12": ("a subcategory that nothing else refers to, deleted", lambda d: (
+             edit_rows("nist-ai-rmf.csv", lambda r: [r.remove(x) for x in r if x[3] == UNUSED])(d),
+             edit_rows("iso-42001-clauses.csv", lambda r: [x.__setitem__(4, ";".join(s for s in x[4].split(";") if s != UNUSED)) for x in r[1:]])(d))),
     "r13": ("a link to a subcategory that does not exist", set_cell("nist-ai-rmf-crosswalk.csv", 3, "subcategory_id", "MEASURE 2.14")),
     "r14": ("a blank rationale", set_cell("nist-ai-rmf-crosswalk.csv", 4, "rationale", "")),
     "r15": ("a link entered twice", edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: r.insert(6, list(r[5])))),
@@ -133,6 +138,8 @@ FAULTS = {
              lambda r: [x.__setitem__(5, x[5].replace("shall apply", "will apply")) for x in r if x[0] == "D05"])),
     "r32": ("an EU AI Act link moved to an article that does not hold its quote", edit_rows("eu-ai-act-crosswalk.csv",
              lambda r: [x.__setitem__(1, "Art. 13(1)") for x in r if x[0] == "M42" and x[1] == "Art. 12(1)"])),
+    "r33": ("a link routed through a subcategory the public crosswalk does not map to that clause", edit_rows("iso-42001-crosswalk.csv",
+             lambda r: [x.__setitem__(2, "MEASURE 2.3") for x in r if x[0] == "M18" and x[1] == "9.1"])),
     "r16": ("a metric's only link deleted", edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M11"]])),
 }
 

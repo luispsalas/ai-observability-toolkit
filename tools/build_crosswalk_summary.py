@@ -1,6 +1,7 @@
 """Generate the summary tables of the crosswalks from the CSV files:
 crosswalk/README.md (AI RMF 1.0), crosswalk/nist-genai-profile-crosswalk.md
-(Generative AI Profile, AI 600-1) and crosswalk/eu-ai-act-crosswalk.md (EU AI Act).
+(Generative AI Profile, AI 600-1), crosswalk/eu-ai-act-crosswalk.md (EU AI Act) and
+crosswalk/iso-iec-standards.md (ISO/IEC 42001).
 
 Rewrites only the text between the two GENERATED markers in each file, so the
 numbers there always match the data. Run after any change to a crosswalk:
@@ -18,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "crosswalk/README.md"
 PROFILE = ROOT / "crosswalk/nist-genai-profile-crosswalk.md"
 EU_PAGE = ROOT / "crosswalk/eu-ai-act-crosswalk.md"
+ISO_PAGE = ROOT / "crosswalk/iso-iec-standards.md"
 START, END = "<!-- GENERATED: do not edit by hand -->", "<!-- END GENERATED -->"
 FUNCTIONS = ["GOVERN", "MAP", "MEASURE", "MANAGE"]
 
@@ -89,6 +91,7 @@ def main():
     print(f"AI RMF summary written: {len(links)} links, {total['none']} subcategories with no metric, {len(unc)} uncertain calls")
     profile(metrics, nist, links)
     eu_act(metrics)
+    iso_42001(metrics)
 
 
 def write(path, out):
@@ -233,6 +236,32 @@ def eu_act(metrics):
     out += ["", END]
     write(EU_PAGE, out)
     print(f"EU AI Act summary written: {len(links)} links to {len(by_art)} articles, {len(unc)} uncertain calls")
+
+
+
+def iso_42001(metrics):
+    names = {**metrics, **{r["id"]: r["name"] for r in rows("data/evidence-records.csv")}}
+    clauses, links = rows("data/iso-42001-clauses.csv"), rows("crosswalk/iso-42001-crosswalk.csv")
+    by_clause = collections.defaultdict(list)
+    for l in links:
+        by_clause[l["clause"]].append(l)
+    label = lambda l: f"{l['item_id']} {names[l['item_id']]}" + ("?" if l["uncertain"] == "yes" else "")
+    items = {l["item_id"] for l in links}
+    unc = [l for l in links if l["uncertain"] == "yes"]
+    out = [START, "", f"{len(links)} links from {sum(i[0] == 'M' for i in items)} metrics and {sum(i[0] == 'E' for i in items)} evidence records "
+           f"to {len(by_clause)} of {len(clauses)} clauses. {len(unc)} are marked uncertain, "
+           f"{sum(l['route'] == check_data.OWN_READING for l in links)} of them because they are this toolkit's own reading.", ""]
+    for part, title in (("requirement", "Requirements (clauses 4 to 10)"), ("guidance", "Guidance on the controls (Annex B)")):
+        cs = [c for c in clauses if c["part"] == part]
+        out += [f"### {title}: {sum(c['clause'] in by_clause for c in cs)} of {len(cs)} with an item", "",
+                "A question mark means the link is uncertain.", "", "| Clause | Heading | Items to bring |", "|---|---|---|"]
+        out += [f"| {c['clause']} | {c['heading']} | {' · '.join(label(l) for l in by_clause.get(c['clause'], [])) or 'none'} |" for c in cs]
+        out.append("")
+    out += [f"### Uncertain calls ({len(unc)} of {len(links)} links)", "", "| Item | Clause | Route | Why it is uncertain |", "|---|---|---|---|"]
+    out += [f"| {l['item_id']} {names[l['item_id']]} | {l['clause']} | {l['route']} | {l['rationale']} |" for l in unc]
+    out += ["", END]
+    write(ISO_PAGE, out)
+    print(f"ISO/IEC 42001 summary written: {len(links)} links to {len(by_clause)} of {len(clauses)} clauses, {len(unc)} uncertain calls")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,84 @@
+item_id,clause,route,uncertain,rationale
+M55,4.1,GOVERN 1.1,no,Shows whether the record of those duties is current.
+E05,4.1,GOVERN 1.1,no,The legal duties on each system are part of the context the organization has to understand.
+E05,4.2,own reading,yes,"Regulators are interested parties, and the register writes down what they require. The NIST-hosted crosswalk has no row for this clause."
+E07,6.1.4,GOVERN 4.2,no,A completed assessment for each use is what an impact assessment process leaves behind.
+M20,7.1,MANAGE 2.1,no,The running cost of a system is one input to deciding the resources it needs.
+M57,7.2,GOVERN 2.2,no,"Counts who has completed the training, which is one input to showing competence. Completing training does not prove it."
+E06,7.5.3,own reading,yes,"The file is documented information about each system, kept by version. The crosswalk links this clause to another subcategory."
+M54,8.2,GOVERN 1.5,no,"Shows whether planned reviews, risk assessments among them, happen when they are due."
+E09,8.2,GOVERN 1.5,no,"States how often each metric is reviewed and what value triggers action, which is when a risk is assessed again."
+E07,8.4,own reading,yes,"The clause repeats the impact assessment heading under operation, where assessments are carried out. The crosswalk reaches it through other subcategories."
+M18,9.1,MEASURE 2.4,no,"A measure of the system in use, monitored against a target."
+M33,9.1,MEASURE 2.4,no,A measure of change in the model's behavior over time.
+M34,9.1,MEASURE 2.4,no,A measure of change in the data the system receives over time.
+M35,9.1,MEASURE 2.4,no,"A measure of the system in use, monitored against a target."
+M36,9.1,MEASURE 2.4,no,"A measure of failures in use, monitored against a target."
+M37,9.1,MEASURE 4.2,no,"Shows how often people correct the system, a result to analyze and not only to record."
+M38,9.1,MEASURE 4.2,no,"Shows how users judge the system, to be read beside a measured outcome."
+M53,9.1,MEASURE 2.4,no,"A measure of what the system declines to do, by category, over time."
+M66,9.1,MEASURE 2.4,no,A measure of how close the service is to its limits.
+E09,9.1,own reading,yes,"The plan says what is measured, how often and by whom, which is what a clause on monitoring and measurement needs first. The crosswalk reaches this clause through other subcategories."
+M54,9.2.1,MANAGE 4.1,yes,Shows whether scheduled reviews happen. It serves this clause only if internal audits are among the reviews counted.
+M36,9.3.2,MANAGE 4.3,no,The failure rate over the period summarizes performance for a management review.
+M58,9.3.2,MANAGE 4.3,no,Shows whether incident reports met their deadlines in the period under review.
+M65,9.3.2,MANAGE 4.3,no,Shows how long problems took to correct in the period under review.
+E10,9.3.2,MANAGE 4.3,no,The incidents since the last review are something management should have in front of it.
+M38,10.1,MANAGE 2.2,no,User ratings over time are one sign of whether the system is improving.
+M39,10.1,MANAGE 2.2,yes,"Shows whether the result the system was built for is improving. The clause is about the management system, which a business result reflects only indirectly."
+E10,10.2,own reading,yes,The register records the cause of each incident and its correction. The crosswalk links this clause to a subcategory (MANAGE 2.3) that no item here reaches.
+E08,B.4.2,GOVERN 1.6,yes,"The inventory lists systems, and the heading asks for the resources behind them, so it is a starting point."
+M19,B.4.5,MEASURE 2.12,yes,"Token counts show how much computing a system uses, but only as a proxy."
+M59,B.4.5,MEASURE 2.12,no,Measures the energy that the computing resources use for each request.
+E07,B.5.2,MAP 5.1,no,The assessments show the process in use.
+M47,B.5.4,MEASURE 2.11,no,Measures a gap in outcomes between groups.
+M48,B.5.4,MEASURE 2.11,no,Measures a gap in error rates between groups.
+M49,B.5.4,MEASURE 2.11,no,Measures a gap in quality between groups.
+M64,B.5.4,MEASURE 2.8,yes,"Appeals and their results show effects on individuals after release, while an assessment is mostly done before."
+E07,B.5.4,GOVERN 4.2,no,Records who is affected and how they could be harmed.
+M50,B.5.5,MEASURE 2.11,yes,"Measures stereotyping on a benchmark, a narrow view of effects on society."
+M59,B.5.5,MEASURE 2.12,no,"Energy use, with the emissions that follow, is an effect on the environment."
+E07,B.5.5,GOVERN 4.2,yes,The record covers who is affected by a use. Effects on society as a whole need a wider question than it asks.
+M04,B.6.2.4,MEASURE 2.5,no,Tests how the system copes with irrelevant material.
+M07,B.6.2.4,MEASURE 2.5,no,Tests whether answers stay within the sources given.
+M09,B.6.2.4,MEASURE 2.5,no,Tests answers against a reference.
+M10,B.6.2.4,MEASURE 2.5,no,Tests whether citations support what they are attached to.
+M12,B.6.2.4,MEASURE 2.5,no,Tests a prompt on a fixed set of cases.
+M15,B.6.2.4,MEASURE 2.6,no,Tests output for toxic language.
+M16,B.6.2.4,MEASURE 2.6,no,Tests output against the content policy.
+M17,B.6.2.4,MEASURE 2.6,no,Tests whether the system declines what it should.
+M43,B.6.2.4,MEASURE 2.5,no,Tests whether the claims that need a citation have one.
+M44,B.6.2.4,MEASURE 2.5,no,Tests single facts against sources.
+M45,B.6.2.4,MEASURE 2.5,no,Tests whether an agent calls the right tool with the right inputs.
+M46,B.6.2.4,MEASURE 2.5,no,Tests whether the system declines harmless requests.
+M60,B.6.2.4,MEASURE 2.5,no,Tests how often a system that classifies raises a wrong flag.
+M61,B.6.2.4,MEASURE 2.5,no,Tests how often a system that classifies misses a real case.
+M62,B.6.2.4,MEASURE 2.5,no,Tests whether stated confidence matches results.
+M18,B.6.2.6,MEASURE 2.4,no,Monitored while the system runs.
+M33,B.6.2.6,MEASURE 2.4,no,"Monitored while the system runs, to catch a change in the model's behavior."
+M34,B.6.2.6,MEASURE 2.4,no,"Monitored while the system runs, to catch a change in its inputs."
+M35,B.6.2.6,MEASURE 2.4,no,Monitored while the system runs.
+M36,B.6.2.6,MEASURE 2.4,no,Monitored while the system runs.
+M37,B.6.2.6,MANAGE 4.1,no,Shows how often people step in while the system runs.
+M53,B.6.2.6,MEASURE 2.4,no,"Monitored while the system runs, to catch a change in what it refuses."
+M65,B.6.2.6,MANAGE 4.3,no,Shows how quickly faults found in operation are corrected.
+M66,B.6.2.6,MEASURE 2.4,no,"Monitored while the system runs, to warn before it slows down."
+E03,B.6.2.6,MANAGE 4.1,no,Shows which configuration was active at any time in operation.
+E04,B.6.2.6,MANAGE 4.1,no,"Shows what changed in the system's instructions while in operation, and why."
+E09,B.6.2.6,MANAGE 4.1,no,The plan that monitoring in operation follows.
+E03,B.6.2.7,MEASURE 2.5,no,Documents the configuration each version ran with.
+E06,B.6.2.7,MEASURE 2.1,no,The file is the technical documentation of a system.
+M42,B.6.2.8,own reading,yes,Measures the share of outputs that can be traced through the logs. The crosswalk reaches this clause through other subcategories.
+E01,B.6.2.8,own reading,yes,A log of the context the model was given is one kind of event log. The crosswalk reaches this clause through other subcategories.
+E02,B.6.2.8,own reading,yes,A log of which knowledge base version was used is one kind of event log. The crosswalk reaches this clause through other subcategories.
+M29,B.7.4,MAP 2.3,no,Shows how much of the data has quality rules applied to it.
+M51,B.7.4,MAP 2.3,no,Shows how much of the knowledge base is out of date.
+M30,B.7.5,MAP 2.3,no,Shows whether the origin and description of the data are filled in.
+M31,B.7.5,MAP 2.3,no,Shows how much of the data can be traced to where it came from.
+M32,B.8.2,MEASURE 2.9,yes,"Shows whether explanations hold up, which bears on what users can be told. It does not show that they were told."
+M38,B.8.3,MEASURE 3.3,yes,Its feedback channel is a way for users to report problems. Ratings alone are weak evidence of that.
+M64,B.8.3,MEASURE 3.3,no,Shows whether people affected use the way to contest a decision.
+M58,B.8.4,own reading,yes,Measures whether incident reports were made on time. The crosswalk reaches this clause through other subcategories.
+E10,B.8.4,GOVERN 4.3,no,"Records what was reported, to whom and by which deadline."
+M58,B.8.5,MANAGE 4.3,no,Shows whether authorities and others who had to be told were told in time.
+M35,B.10.3,MANAGE 3.1,no,Shows whether a service bought from a supplier is available as agreed.

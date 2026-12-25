@@ -61,6 +61,14 @@ EU_TIERS = {"high_risk", "gpai", "gpai_systemic_risk", "transparency", "all_ai_s
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
 
+# ISO/IEC 42001 crosswalk. The standard is paid, so links rest on clause headings: each goes through
+# a NIST subcategory that a public crosswalk (S113) maps to the clause, or is marked as this toolkit's
+# own reading, which is always uncertain.
+EXPECTED_ISO_CLAUSES = 70
+ISO_CLAUSE_COLUMNS = ["clause", "heading", "part", "heading_from", "nist_subcategories"]
+ISO_LINK_COLUMNS = ["item_id", "clause", "route", "uncertain", "rationale"]
+OWN_READING = "own reading"
+
 GOALS = {"Technical Quality", "Governance & Risk", "Business Value"}
 TIERS = {"Foundational", "Intermediate", "Advanced"}
 # NIST AI RMF 1.0 trustworthiness characteristics (§3), plus environmental impact
@@ -705,6 +713,50 @@ def r32_eu_ai_act_crosswalk(d):
             yield f"{where}: rationale is blank"
 
 
+
+def r33_iso_42001_crosswalk(d):
+    """Every ISO/IEC 42001 link names a real item and clause, and its route holds: the item is linked to that
+    NIST subcategory in this toolkit, and the public crosswalk maps the subcategory to the clause."""
+    if d["ich"] != ISO_CLAUSE_COLUMNS or d["ixh"] != ISO_LINK_COLUMNS:
+        yield f"iso-42001 headers are {d['ich']} and {d['ixh']}"
+        return
+    if len(d["ic"]) != EXPECTED_ISO_CLAUSES:
+        yield f"iso-42001-clauses.csv has {len(d['ic'])} rows, expected {EXPECTED_ISO_CLAUSES}"
+    if not d["ix"]:
+        yield "iso-42001-crosswalk.csv has no links"
+    subs, nist = {}, {r.get("subcategory_id") for r in d["n"]}
+    for i, r in enumerate(d["ic"], 2):
+        if r["clause"] in subs or not r["heading"].strip():
+            yield f"iso-42001-clauses line {i}: {r['clause']!r} is repeated or has no heading"
+        subs[r["clause"]] = set(_parts(r["nist_subcategories"]))
+        if subs[r["clause"]] - nist:
+            yield f"iso-42001-clauses line {i}: {sorted(subs[r['clause']] - nist)} not in nist-ai-rmf.csv"
+    own = {(r.get("metric_id"), r.get("subcategory_id")) for r in d["x"]} | {(r.get("record_id"), r.get("subcategory_id")) for r in d["ex"]}
+    items = {r.get("id") for r in d["m"]} | {r.get("id") for r in d["er"]}
+    seen = set()
+    for i, r in enumerate(d["ix"], 2):
+        where, item, clause, route = f"iso-42001-crosswalk line {i}", r["item_id"], r["clause"], r["route"]
+        if item not in items:
+            yield f"{where}: {item!r} is not a metric or an evidence record"
+        if clause not in subs:
+            yield f"{where}: {clause!r} is not in iso-42001-clauses.csv"
+        elif route == OWN_READING:
+            if r["uncertain"] != "yes":
+                yield f"{where}: an own reading must be marked uncertain"
+        else:
+            if route not in subs[clause]:
+                yield f"{where}: the public crosswalk does not map {route!r} to {clause}"
+            if (item, route) not in own:
+                yield f"{where}: {item} is not linked to {route!r} in this toolkit"
+        if r["uncertain"] not in ("yes", "no"):
+            yield f"{where}: uncertain {r['uncertain']!r} is not yes or no"
+        if not r["rationale"].strip():
+            yield f"{where}: rationale is blank"
+        if (item, clause) in seen:
+            yield f"{where}: {item} is linked to {clause} twice"
+        seen.add((item, clause))
+
+
 RULES = {f.__name__.split("_")[0]: f for f in (
     r01_headers, r02_row_counts, r03_row_width, r04_ids, r05_unique_names, r06_required_fields,
     r07_area_known, r08_goal_and_tier, r09_areas_used_or_known_gaps, r10_toolkit_use_cases, r11_clean_whitespace,
@@ -712,7 +764,7 @@ RULES = {f.__name__.split("_")[0]: f for f in (
     r17_quotes_verbatim, r18_characteristics, r19_measurement_methods, r20_characteristic_matches_crosswalk,
     r21_metric_audit, r22_sources_registry, r23_business_questions, r24_scorecard_template, r25_atlas_example,
     r26_profile_tables, r27_profile_crosswalk, r28_wording_only_primary,
-    r29_evidence_records, r30_evidence_record_links, r31_eu_application_dates, r32_eu_ai_act_crosswalk,
+    r29_evidence_records, r30_evidence_record_links, r31_eu_application_dates, r32_eu_ai_act_crosswalk, r33_iso_42001_crosswalk,
 )}
 
 
@@ -736,6 +788,8 @@ def check(root, disabled=()):
     d["exh"], d["ex"] = read(root / "crosswalk/evidence-records-crosswalk.csv")
     d["edh"], d["ed"] = read(root / "data/eu-ai-act-application-dates.csv")
     d["euh"], d["eu"] = read(root / "crosswalk/eu-ai-act-crosswalk.csv")
+    d["ich"], d["ic"] = read(root / "data/iso-42001-clauses.csv")
+    d["ixh"], d["ix"] = read(root / "crosswalk/iso-42001-crosswalk.csv")
     d["eu_acts"] = {k: _xhtml_text((root / v).read_text(encoding="utf-8")) for k, v in EU_ACTS.items()}
     consolidated = (root / EU_CONSOLIDATED).read_text(encoding="utf-8")
     d["eu_consolidated"], d["eu_articles"] = _xhtml_text(consolidated), _eu_articles(consolidated)

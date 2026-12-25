@@ -97,3 +97,11 @@ The [data quality dimensions](../data-quality/) and [Trust Tiers](../data-qualit
 - **S73**, Article 10 of the EU AI Act, from EUR-Lex. The whole Act is now kept here, [above](#eu-ai-act).
 - **S79** and **S80**, from the Databricks and Google pages linked in the registry.
 - **S76**, ISO/IEC 25012, only from ISO's public page for the standard. The standard itself was not read.
+
+## Sources for the ISO/IEC standards page
+
+The [ISO/IEC standards page](../crosswalk/iso-iec-standards.md) cites S76 and S112 to S117. ISO's standards are sold, so nothing from them is kept here beyond clause numbers and headings, and none of them was read in full.
+
+- **S112**, ISO/IEC 42001:2023, from its public scope and the contents page that the German standards body DIN publishes, read on December 24, 2026.
+- **S113**, the crosswalk by Microsoft that NIST lists, read in full from NIST's site on the same day. It is cited, not copied, because it states no license.
+- **S114**, ISO's open data file of December 9, 2026, for the scope, edition and status of every ISO/IEC standard the page names, including S76 and S115 to S117.

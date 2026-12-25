@@ -144,6 +144,7 @@ Logs, registers and documents that give evidence without being metrics. A subcat
 
 - [NIST Generative AI Profile crosswalk](nist-genai-profile-crosswalk.md): the same metrics mapped to the Profile's 212 suggested actions and 12 risks
 - [EU AI Act crosswalk](eu-ai-act-crosswalk.md): the metrics and evidence records mapped to the duties of the EU AI Act
+- [ISO/IEC standards](iso-iec-standards.md): the metrics and evidence records linked to the clauses of ISO/IEC 42001 through this crosswalk, and the status of the quality models
 - [`../data/`](../data/): the metrics and the framework text this crosswalk joins
 - [`../sources/`](../sources/): the NIST AI RMF 1.0 PDF, its citation and how its text was checked
 - From the [Applied AI Concepts](https://luispsalas.github.io/applied-ai-concepts/) wiki: [Evaluation](https://luispsalas.github.io/applied-ai-concepts/concepts/evaluation.html) · [Observability](https://luispsalas.github.io/applied-ai-concepts/concepts/observability.html)
