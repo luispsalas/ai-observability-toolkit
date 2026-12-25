@@ -5,7 +5,7 @@
 **Metrics and observability for AI systems, worked through real use cases: what to watch, how to read it, and what to do when no single score says whether the answer was right.**
 
 > [!NOTE]
-> **Work in progress.** 7 of 14 items are available today. The other 7 are listed below with their status, so you can see where the toolkit is going. Each available item stands on its own.
+> **Work in progress.** 11 of 16 items are available today. The other 5 are listed below with their status, so you can see where the toolkit is going. Each available item stands on its own.
 
 ## At a glance
 
@@ -31,6 +31,7 @@ Status: **available** · **next** (the next batch being built) · **planned**. N
 | [**ISO/IEC standards**](crosswalk/iso-iec-standards.md) | Links the metrics and records to the clauses of ISO/IEC 42001, the standard for AI management systems, by heading only, because the standard is sold and was not read. It also says where the ISO/IEC quality models for AI and data stand, and why they are not mapped yet | **available** |
 | [**Data quality dimensions for AI**](data-quality/) | Starts from the six classic dimensions (accuracy, completeness, uniqueness, consistency, timeliness, validity), shows what each becomes when the system's output is generated and which metrics give evidence for it, and adds the one AI needs: whether the data represents the people the system is used on | **available** |
 | [**Data trust score and Trust Tiers**](data-quality/trust-tiers.md) | A design for deciding every day whether a dataset is fit to feed reporting and AI: a score from five signals, tiers with hard conditions, an agreed escalation path when trust drops, a daily exception view and a leadership risk-indicator view, with a [worked example on synthetic data](data-quality/example/). Not yet run on real data | **available** (design) |
+| [**Governance metrics for a data catalog**](data-quality/governance-metrics/) | Eight metrics that show how well a data catalog is governed, each with its formula and its trap, and a [page with a calculator](https://luispsalas.github.io/ai-observability-toolkit/data-quality/governance-metrics/) that turns them into one readiness tier per table. Worked on synthetic data, with the snapshots and the script to run it again | **available** |
 | [**Metrics and business goals**](business-goals/) | Starts from the questions the people who fund a system ask, links each to the metrics that answer it, and turns them into a scorecard with an owner, a target and a review cadence per metric, with a labeled fictional example | **available** |
 | Improving what can't be graded | How to make an AI system better when its output has no exact score, using the way a professional editor improves a book as the model | planned |
 
@@ -76,7 +77,7 @@ data/       metrics.csv (65 metrics), evidence-records.csv (10 records), areas.c
             nist-genai-profile-risks.csv (12 risks), nist-genai-profile-actions.csv (212 suggested actions), eu-ai-act-application-dates.csv,
             iso-42001-clauses.csv (70 clause headings)
 business-goals/  questions to metrics to scorecard: a README, the generated scorecard template and the Atlas example
-data-quality/  data quality dimensions for AI, the Trust Tiers design and its synthetic worked example
+data-quality/  data quality dimensions for AI, the Trust Tiers design and its synthetic worked example, and governance metrics for a data catalog (a web page, its script and five snapshots)
 crosswalk/  the NIST AI RMF crosswalk (README), the NIST Generative AI Profile crosswalk, the EU AI Act crosswalk and the ISO/IEC standards page: for each, one CSV of links and a page with findings; plus the links from evidence records to the NIST framework
 sources/    the NIST AI RMF 1.0, its Playbook, the Generative AI Profile and the EU AI Act with its 2026 amendment, with citations and how their text was checked, and the registry of every source cited
 use-cases/  privacy-gate: the page, the gate's code and two sets of synthetic requests; ai-search: the page, with an invented worked example

@@ -2,7 +2,7 @@
 
 A way to decide, every day, whether a dataset is fit to feed reporting and AI, to explain that decision in one sentence, and to act when it changes. Each dataset gets a score from a few signals, the score and a set of hard conditions place it in a tier, a drop in tier starts an agreed escalation, and two views report the result: a daily list of exceptions for the people who fix data, and a short risk-indicator report for leadership.
 
-A [worked example on synthetic data](example/) shows the design running for a month in a reporting context.
+A [worked example on synthetic data](example/) shows the design running for a month in a reporting context. An adapted version, with classification added and freshness left out, scores a demonstration data catalog in [governance metrics](governance-metrics/).
 
 ## What this does not do (read first)
 

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance metrics for a data catalog | AI Observability Toolkit</title>
+<meta name="description" content="Eight metrics for a governed data catalog, each with its formula and its trap, and a calculator that turns them into one readiness tier per table.">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#fbfbfa;--panel:#fff;--ink:#1d2329;--soft:#59636e;--line:#d9dee3;--link:#0b5cad;--bar:#4a7fb5;--track:#e8ecef;
+ --t1:#1a7f4b;--t2:#8a6100;--t3:#b3361e;--t0:#59636e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1419;--panel:#171d24;--ink:#e6eaee;--soft:#a0abb6;--line:#2d3640;--link:#7db8f5;--bar:#6fa5dc;--track:#262f38;--t1:#5cc98e;--t2:#e0b04a;--t3:#f08a72;--t0:#a0abb6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1419;--panel:#171d24;--ink:#e6eaee;--soft:#a0abb6;--line:#2d3640;--link:#7db8f5;--bar:#6fa5dc;--track:#262f38;--t1:#5cc98e;--t2:#e0b04a;--t3:#f08a72;--t0:#a0abb6;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,header,footer{max-width:900px;margin:0 auto;padding:0 20px}
+header{padding-top:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+a{color:var(--link)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:34px 0 12px;text-wrap:balance}
+h2{font-size:25px;line-height:1.25;margin:52px 0 12px}
+h3{font-size:18px;margin:0 0 4px}
+.lede{font-size:19px;color:var(--soft);margin:0 0 8px}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--link)}
+button[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.metric{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 26px}
+.metric p{margin:0 0 8px}
+.metric .q{color:var(--soft);font-size:16px}
+.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;background:var(--track);border-radius:5px;padding:7px 10px;overflow-wrap:anywhere}
+.ex{font-size:15.5px;color:var(--soft)}
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;min-height:52px}
+.row select{max-width:100%;padding:7px;background:var(--bg);border:1px solid var(--line);border-radius:7px;min-width:0}
+.row input[type=number]{width:78px;flex:none;padding:7px;background:var(--bg);border:1px solid var(--line);border-radius:7px}
+.row input[type=checkbox]{width:22px;height:22px;flex:none}
+.tier{font-size:30px;font-weight:700;line-height:1.2}
+.tier.t1{color:var(--t1)}.tier.t2{color:var(--t2)}.tier.t3{color:var(--t3)}.tier.t0{color:var(--t0)}
+.score{font-size:18px;margin:2px 0 6px}
+.why{margin:0 0 16px;min-height:3.2em}
+.sig{display:grid;grid-template-columns:118px 1fr 82px;gap:10px;align-items:center;font-size:15px;margin:6px 0}
+.sig .track{height:12px;background:var(--track);border-radius:3px;overflow:hidden}
+.sig .fill{height:100%;background:var(--bar)}
+.sig .n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+li{margin:7px 0}
+footer{margin-top:60px;padding-bottom:50px;color:var(--soft);font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+code{font-size:.92em;overflow-wrap:anywhere}
+@media (max-width:680px){.metric,.cols{grid-template-columns:minmax(0,1fr)}.calc{padding:16px}.sig{grid-template-columns:100px 1fr 74px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><a href="https://github.com/luispsalas/ai-observability-toolkit">AI Observability Toolkit</a>
+  <button id="theme" type="button">Dark theme</button></div>
+  <h1>Governance metrics for a data catalog</h1>
+  <p class="lede">Eight measures of how well a catalog is governed, and a way to turn them into one answer per table: can someone rely on it today, and if not, why not?</p>
+</header>
+<main>
+
+<h2 id="limits">What this does not do (read first)</h2>
+<ul>
+  <li><strong>The data is synthetic.</strong> The examples come from a demonstration platform with 10 tables and views. They show how the measures behave, not how a real organization is doing.</li>
+  <li><strong>The faults were planted.</strong> Three were added on purpose and then removed, to see whether the measures react.</li>
+  <li><strong>The readiness score is the author's own design.</strong> Its weights and thresholds have not been tested on real incidents, and it is not an industry standard.</li>
+  <li><strong>Most of these metrics count whether something exists.</strong> They do not say that a label is right or that a description is any good.</li>
+</ul>
+
+<h2 id="metrics">Eight metrics</h2>
+<p>Each one is counted per table and then added up for the catalog, so a wide table weighs more than a narrow one. "Clean" is the platform with no planted faults, and "with faults" is the moment when all three were in place.</p>
+
+<section class="metric"><div><h3>Classification coverage</h3><p class="q">Do we know which data is sensitive?</p></div><div>
+<p class="f">columns with a sensitivity label ÷ all columns</p>
+<p><strong>Trap:</strong> full coverage with wrong labels looks perfect. Check a sample of the labels too, with <a href="https://github.com/luispsalas/ai-observability-toolkit/blob/main/data/metrics.csv">Data Classification Accuracy</a> (M26).</p>
+<p class="ex">Clean: 108 of 108. With faults: 107 of 108.</p></div></section>
+
+<section class="metric"><div><h3>Description coverage</h3><p class="q">Can people tell what a column means?</p></div><div>
+<p class="f">columns with a description ÷ all columns</p>
+<p><strong>Trap:</strong> a description counts even if nobody approved it. Where the catalog records an approver and a review date, count approved descriptions instead. This is one field of Metadata Completeness (M30).</p>
+<p class="ex">Clean: 108 of 108. With faults: 107 of 108.</p></div></section>
+
+<section class="metric"><div><h3>Owner assignment</h3><p class="q">Is there someone to call?</p></div><div>
+<p class="f">objects owned by the agreed group, or by a named exception ÷ all objects</p>
+<p><strong>Trap:</strong> exceptions that disappear into the total. Count a justified exception as compliant and show it by name.</p>
+<p class="ex">10 of 10, one of them a named exception. No fault was planted here.</p></div></section>
+
+<section class="metric"><div><h3>Control pass rate</h3><p class="q">Is the platform still in the state it was designed to be in?</p></div><div>
+<p class="f">checks that pass ÷ checks that ran</p>
+<p><strong>Trap:</strong> a check that did not run is not a pass, and a run that cannot see the catalog finds nothing wrong. Include at least one check that fails when the run is blind.</p>
+<p class="ex">Clean: 19 of 20. With faults: 17 of 20. The one failing check on the clean platform is real: a schema that is not in the design.</p></div></section>
+
+<section class="metric"><div><h3>Constraint presence</h3><p class="q">Are the rules we designed still in the database?</p></div><div>
+<p class="f">designed constraints found with their designed expression ÷ designed constraints</p>
+<p><strong>Trap:</strong> comparing names only. A rule weakened from "at least 5" to "at least 1" keeps its name. A constraint pass rate would be worse, because the database refuses rows that break the rule and the rate is always 100%.</p>
+<p class="ex">Clean: 11 of 11. With faults: 10 of 11. Related to Data Quality Rule Coverage (M29).</p></div></section>
+
+<section class="metric"><div><h3>Quarantine rate</h3><p class="q">How much incoming data is held back, and why?</p></div><div>
+<p class="f">rows held back ÷ rows that arrived, with the reason for each</p>
+<p><strong>Trap:</strong> setting a target. Zero can mean clean data or a rule that stopped working. Watch the trend and the reasons, and check that rows passed plus rows held back equals rows that arrived.</p>
+<p class="ex">Customers: 60 of 5,000 (1.2%). Orders: 435 of 20,000 (2.2%). No fault was planted here.</p></div></section>
+
+<section class="metric"><div><h3>Lineage coverage</h3><p class="q">Can a problem be traced to where it started?</p></div><div>
+<p class="f">tables with at least one recorded source ÷ tables</p>
+<p><strong>Trap:</strong> lineage kept as a history says a source was recorded once, not that it is still the source. The catalog's version is M31.</p>
+<p class="ex">9 of 9. No fault was planted here.</p></div></section>
+
+<section class="metric"><div><h3>Group size margin</h3><p class="q">How close is a published table to exposing a person?</p></div><div>
+<p class="f">smallest group in the table − smallest group allowed</p>
+<p><strong>Trap:</strong> reading 0 as comfortable. The rule here is that no group has fewer than 5 people (k-anonymity with k = 5). A margin of 0 complies, and the next update may have to hide a group.</p>
+<p class="ex">Three published tables: 0, 124 and 0.</p></div></section>
+
+<h2 id="calculator">From metrics to one answer</h2>
+<p>Five signals add up to a score out of 100. Hard conditions then set the tier. Choose a table, plant a fault and see what changes.</p>
+
+<div class="calc" id="calc">
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-p="clean">No faults</button>
+    <button type="button" data-p="desc">One description missing</button>
+    <button type="button" data-p="label">One label missing</button>
+    <button type="button" data-p="rule">One constraint dropped</button>
+    <button type="button" data-p="blind">The run could not see</button>
+  </div>
+  <div class="cols">
+    <div>
+      <div class="row"><label for="table">Table</label><select id="table"></select></div>
+      <div class="row"><label for="failing">Checks failing <span id="ofChecks"></span></label><input id="failing" type="number" min="0" value="0" inputmode="numeric"></div>
+      <div class="row"><label for="unclassified">Columns without a label <span id="ofCols1"></span></label><input id="unclassified" type="number" min="0" value="0" inputmode="numeric"></div>
+      <div class="row"><label for="undescribed">Columns without a description <span id="ofCols2"></span></label><input id="undescribed" type="number" min="0" value="0" inputmode="numeric"></div>
+      <div class="row"><label for="owned">Owned by the agreed group</label><input id="owned" type="checkbox" checked></div>
+      <div class="row"><label for="lineage">Source recorded</label><input id="lineage" type="checkbox" checked></div>
+      <div class="row"><label for="sees">The run could see what it checks</label><input id="sees" type="checkbox" checked></div>
+    </div>
+    <div>
+      <div aria-live="polite">
+        <div class="tier t3" id="tier">Tier 3: Not fit for decisions</div>
+        <div class="score" id="score">Score 99.1</div>
+        <p class="why" id="why">Because: columns without a label.</p>
+      </div>
+      <div id="signals"></div>
+    </div>
+  </div>
+  <noscript><p>The calculator needs JavaScript. The result shown is for one unlabeled column in <code>silver.customers</code>. The rules are written out below.</p></noscript>
+</div>
+
+<h3>The rules</h3>
+<div class="scroll"><table>
+<thead><tr><th>Signal</th><th>Value from 0 to 1</th><th>Weight</th></tr></thead>
+<tbody>
+<tr><td>Quality</td><td>Checks passing ÷ checks on the table. A missing or weakened constraint counts as failing</td><td>45</td></tr>
+<tr><td>Classification</td><td>Classification coverage of the table</td><td>15</td></tr>
+<tr><td>Definitions</td><td>Description coverage of the table</td><td>15</td></tr>
+<tr><td>Ownership</td><td>1 or 0</td><td>15</td></tr>
+<tr><td>Lineage</td><td>1 or 0</td><td>10</td></tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead><tr><th>Tier</th><th>Conditions</th></tr></thead>
+<tbody>
+<tr><td>Unrated</td><td>The run could not see what it checks, or no check covers the table</td></tr>
+<tr><td>Tier 3: Not fit for decisions</td><td>A check fails, the owner is missing, a column has no label, or the score is below 70</td></tr>
+<tr><td>Tier 2: Use with care</td><td>Nothing above applies, but a description or the source is missing, or the score is below 90</td></tr>
+<tr><td>Tier 1: Trusted</td><td>Score of 90 or more and every condition met</td></tr>
+</tbody></table></div>
+
+<h2 id="learned">What it shows</h2>
+<ul>
+  <li><strong>A high score can hide the problem that matters.</strong> With one of its 17 columns unlabeled, the customers table scores 99.1 and is still not fit for decisions. On this platform labels tell people what needs protecting, so one gap is enough.</li>
+  <li><strong>The score never decides a tier by itself.</strong> With these weights, a table with nothing blocking cannot score below 75, so the threshold of 70 never applies. The one of 90 adds nothing either, because a table below it already has a condition unmet. The conditions do all the work, and the score is only useful for comparing tables and following a trend. Anyone reusing the design should run this test on their own weights.</li>
+  <li><strong>A smaller total can hide a fault.</strong> The first version of the script counted only the constraints it found, so dropping one changed nothing. The designed list is now the denominator.</li>
+</ul>
+
+<h2 id="choices">Design choices</h2>
+<p>The score adapts the toolkit's <a href="https://github.com/luispsalas/ai-observability-toolkit/blob/main/data-quality/trust-tiers.md">Trust Tiers</a> design. It differs where this platform required it.</p>
+<div class="scroll"><table>
+<thead><tr><th>Choice</th><th>Reason</th><th>Rejected</th></tr></thead>
+<tbody>
+<tr><td>Freshness is left out</td><td>The data was loaded once, so any agreed delay would make every table stale. On a live platform it belongs in the score</td><td>Scoring it as zero, or marking every table Unrated</td></tr>
+<tr><td>Classification is added, and it blocks</td><td>An unlabeled column is one nobody has decided how to protect</td><td>Only lowering the score</td></tr>
+<tr><td>Ownership is 1 or 0</td><td>The catalog has a single owner field and no steward</td><td>Half a point for one role of two</td></tr>
+<tr><td>Catalog-wide checks stay out of table scores</td><td>An extra schema is not a defect in any table, and lowering them all would hide the ones at fault</td><td>Spreading the penalty</td></tr>
+<tr><td>A margin of 0 is a note</td><td>The rule is met today. The risk is that the next update has to hide a group</td><td>Lowering the tier</td></tr>
+</tbody></table></div>
+
+<h2 id="check">Check it yourself</h2>
+<p>The five snapshots and the scoring script are <a href="https://github.com/luispsalas/ai-observability-toolkit/tree/main/data-quality/governance-metrics">in the repository</a>. The script gives the same 25 results as the version used to check the <a href="https://luispsalas.github.io/portfolio/governance-metrics/">Power BI report</a> built on the same data. That write-up tells the story of the build. The platform is the <a href="https://github.com/luispsalas/governed-data-platform">Governed Data Platform</a>, a public demonstration on Databricks.</p>
+</main>
+<footer>Luis P. Salas, December 2026. AI-assisted: an AI coding agent wrote the page and the script. The metric definitions, weights and scope were approved by the author. Page and data: <a href="https://github.com/luispsalas/ai-observability-toolkit/blob/main/LICENSE-docs">CC BY 4.0</a>. Script: <a href="https://github.com/luispsalas/ai-observability-toolkit/blob/main/LICENSE">MIT</a>.</footer>
+
+<script id="rules">
+// The same rules as readiness.py. Each table: checks, columns, group size margin on the clean platform.
+const TABLES = {
+  "silver.customers": [3, 17, null], "silver.orders": [5, 9, null],
+  "gold.revenue_by_region_month": [3, 8, 0], "gold.customer_segment_profile": [3, 7, 124],
+  "gold.customer_profile_anonymized": [3, 5, 0]
+};
+const WEIGHTS = {Quality: 45, Classification: 15, Definitions: 15, Ownership: 15, Lineage: 10};
+function grade(s) {
+  if (!s.sees) return {score: null, tier: "Unrated", why: ["the run could not see what it checks"], value: null};
+  const value = {
+    Quality: (s.checks - s.failing) / s.checks,
+    Classification: (s.columns - s.unclassified) / s.columns,
+    Definitions: (s.columns - s.undescribed) / s.columns,
+    Ownership: s.owned ? 1 : 0, Lineage: s.lineage ? 1 : 0
+  };
+  let sum = 0;
+  for (const k in WEIGHTS) sum += WEIGHTS[k] * value[k];
+  const score = Math.round(sum * 10) / 10;
+  const blocking = [], short = [];
+  if (s.failing) blocking.push(`${s.failing} of ${s.checks} checks failing`);
+  if (!s.owned) blocking.push("no group owner");
+  if (s.unclassified) blocking.push("columns without a label");
+  if (s.undescribed) short.push("columns without a description");
+  if (!s.lineage) short.push("no lineage recorded");
+  let tier, why;
+  if (blocking.length || score < 70) { tier = "Tier 3"; why = blocking.length ? blocking : [`score ${score} below 70`]; }
+  else if (short.length || score < 90) { tier = "Tier 2"; why = short.length ? short : [`score ${score} below 90`]; }
+  else { tier = "Tier 1"; why = ["every condition met"]; }
+  if (s.margin === 0) why = why.concat("watch: smallest group is exactly at the limit");
+  return {score, tier, why, value};
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const NAMES = {"Tier 1": "Tier 1: Trusted", "Tier 2": "Tier 2: Use with care", "Tier 3": "Tier 3: Not fit for decisions", "Unrated": "Unrated"};
+for (const t in TABLES) $("table").add(new Option(t, t));
+$("signals").innerHTML = Object.keys(WEIGHTS).map(k => `<div class="sig"><span>${k}</span><span class="track"><span class="fill" id="b${k}" style="display:block"></span></span><span class="n" id="n${k}"></span></div>`).join("");
+const PRESETS = {
+  clean: {table: "silver.customers"},
+  desc: {table: "gold.customer_segment_profile", undescribed: 1},
+  label: {table: "silver.customers", unclassified: 1},
+  rule: {table: "gold.revenue_by_region_month", failing: 1},
+  blind: {table: "silver.customers", sees: false}
+};
+function whole(id, max) {
+  const n = Math.min(max, Math.max(0, Math.floor(Number($(id).value)) || 0));
+  $(id).max = max;
+  return n;
+}
+function state() {
+  const [checks, columns, margin] = TABLES[$("table").value];
+  return {checks, columns, margin, failing: whole("failing", checks), unclassified: whole("unclassified", columns),
+    undescribed: whole("undescribed", columns), owned: $("owned").checked, lineage: $("lineage").checked, sees: $("sees").checked};
+}
+function draw() {
+  const s = state(), r = grade(s);
+  $("ofChecks").textContent = `(of ${s.checks})`;
+  $("ofCols1").textContent = $("ofCols2").textContent = `(of ${s.columns})`;
+  $("tier").textContent = NAMES[r.tier];
+  $("tier").className = "tier t" + (r.tier === "Unrated" ? 0 : r.tier.slice(-1));
+  $("score").textContent = r.score === null ? "No score" : `Score ${r.score}`;
+  $("why").textContent = `Because: ${r.why.join("; ")}.`;
+  for (const k in WEIGHTS) {
+    const v = r.value ? r.value[k] : 0;
+    $("b" + k).style.width = v * 100 + "%";
+    $("n" + k).textContent = r.value ? `${Math.round(v * WEIGHTS[k] * 10) / 10} of ${WEIGHTS[k]}` : "not scored";
+  }
+  document.querySelectorAll("[data-p]").forEach(b => {
+    const p = PRESETS[b.dataset.p];
+    b.setAttribute("aria-pressed", String(p.table === $("table").value && s.failing === (p.failing || 0) && s.unclassified === (p.unclassified || 0) &&
+      s.undescribed === (p.undescribed || 0) && s.owned && s.lineage && s.sees === (p.sees !== false)));
+  });
+}
+function preset(name) {
+  const p = PRESETS[name];
+  $("table").value = p.table;
+  for (const k of ["failing", "unclassified", "undescribed"]) $(k).value = p[k] || 0;
+  $("owned").checked = $("lineage").checked = true;
+  $("sees").checked = p.sees !== false;
+  draw();
+}
+$("calc").addEventListener("input", draw);
+$("calc").addEventListener("change", e => { if (e.target.type === "number") e.target.value = state()[e.target.id]; draw(); });
+document.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => preset(b.dataset.p)));
+$("table").addEventListener("change", () => { for (const k of ["failing", "unclassified", "undescribed"]) $(k).value = state()[k]; draw(); });
+const isDark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light")) === "dark";
+const label = () => $("theme").textContent = isDark() ? "Light theme" : "Dark theme";
+$("theme").addEventListener("click", () => { const t = isDark() ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("theme", t) } catch (e) {} label(); });
+label(); preset("label");
+</script>
+</body>
+</html>

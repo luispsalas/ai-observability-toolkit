@@ -1,0 +1,12 @@
+table,constraint,expression
+silver.customers,email_present,email IS NOT NULL AND email <> ''
+silver.customers,region_known,"region IN ('na', 'eu', 'latam')"
+silver.orders,amount_non_negative,amount >= 0
+silver.orders,status_known,"status IN ('completed', 'refunded', 'cancelled')"
+silver.orders,currency_known,"currency IN ('USD', 'CAD', 'EUR', 'MXN', 'BRL', 'COP')"
+silver.orders,order_date_plausible,order_date >= DATE'2015-01-01' AND order_date <= DATE'2035-01-01'
+gold.customer_segment_profile,k_anonymity_min_group,customers >= 5
+gold.customer_segment_profile,consent_rate_is_a_rate,consent_rate >= 0 AND consent_rate <= 1
+gold.revenue_by_region_month,k_anonymity_min_customers,customers_active >= 5
+gold.revenue_by_region_month,revenue_non_negative,revenue >= 0
+gold.customer_profile_anonymized,k_anonymity_min_group,people_in_group >= 5

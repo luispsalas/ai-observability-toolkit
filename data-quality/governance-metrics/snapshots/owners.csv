@@ -1,0 +1,51 @@
+snapshot,table_schema,table_name,table_type,table_owner,owner_ok,named_exception
+t0,bronze,customers,MANAGED,commerce_data_owners,1,0
+t0,bronze,orders,MANAGED,commerce_data_owners,1,0
+t0,gold,customer_profile_anonymized,MANAGED,commerce_data_owners,1,0
+t0,gold,customer_segment_profile,MANAGED,commerce_data_owners,1,0
+t0,gold,revenue_by_region_month,MANAGED,commerce_data_owners,1,0
+t0,governance,audit_log,VIEW,individual user,1,1
+t0,silver,customers,MANAGED,commerce_data_owners,1,0
+t0,silver,orders,MANAGED,commerce_data_owners,1,0
+t0,silver,quarantine_customers,MANAGED,commerce_data_owners,1,0
+t0,silver,quarantine_orders,MANAGED,commerce_data_owners,1,0
+t1,bronze,customers,MANAGED,commerce_data_owners,1,0
+t1,bronze,orders,MANAGED,commerce_data_owners,1,0
+t1,gold,customer_profile_anonymized,MANAGED,commerce_data_owners,1,0
+t1,gold,customer_segment_profile,MANAGED,commerce_data_owners,1,0
+t1,gold,revenue_by_region_month,MANAGED,commerce_data_owners,1,0
+t1,governance,audit_log,VIEW,individual user,1,1
+t1,silver,customers,MANAGED,commerce_data_owners,1,0
+t1,silver,orders,MANAGED,commerce_data_owners,1,0
+t1,silver,quarantine_customers,MANAGED,commerce_data_owners,1,0
+t1,silver,quarantine_orders,MANAGED,commerce_data_owners,1,0
+t2,bronze,customers,MANAGED,commerce_data_owners,1,0
+t2,bronze,orders,MANAGED,commerce_data_owners,1,0
+t2,gold,customer_profile_anonymized,MANAGED,commerce_data_owners,1,0
+t2,gold,customer_segment_profile,MANAGED,commerce_data_owners,1,0
+t2,gold,revenue_by_region_month,MANAGED,commerce_data_owners,1,0
+t2,governance,audit_log,VIEW,individual user,1,1
+t2,silver,customers,MANAGED,commerce_data_owners,1,0
+t2,silver,orders,MANAGED,commerce_data_owners,1,0
+t2,silver,quarantine_customers,MANAGED,commerce_data_owners,1,0
+t2,silver,quarantine_orders,MANAGED,commerce_data_owners,1,0
+t3,bronze,customers,MANAGED,commerce_data_owners,1,0
+t3,bronze,orders,MANAGED,commerce_data_owners,1,0
+t3,gold,customer_profile_anonymized,MANAGED,commerce_data_owners,1,0
+t3,gold,customer_segment_profile,MANAGED,commerce_data_owners,1,0
+t3,gold,revenue_by_region_month,MANAGED,commerce_data_owners,1,0
+t3,governance,audit_log,VIEW,individual user,1,1
+t3,silver,customers,MANAGED,commerce_data_owners,1,0
+t3,silver,orders,MANAGED,commerce_data_owners,1,0
+t3,silver,quarantine_customers,MANAGED,commerce_data_owners,1,0
+t3,silver,quarantine_orders,MANAGED,commerce_data_owners,1,0
+t4,bronze,customers,MANAGED,commerce_data_owners,1,0
+t4,bronze,orders,MANAGED,commerce_data_owners,1,0
+t4,gold,customer_profile_anonymized,MANAGED,commerce_data_owners,1,0
+t4,gold,customer_segment_profile,MANAGED,commerce_data_owners,1,0
+t4,gold,revenue_by_region_month,MANAGED,commerce_data_owners,1,0
+t4,governance,audit_log,VIEW,individual user,1,1
+t4,silver,customers,MANAGED,commerce_data_owners,1,0
+t4,silver,orders,MANAGED,commerce_data_owners,1,0
+t4,silver,quarantine_customers,MANAGED,commerce_data_owners,1,0
+t4,silver,quarantine_orders,MANAGED,commerce_data_owners,1,0
