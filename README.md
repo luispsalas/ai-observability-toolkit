@@ -5,7 +5,7 @@
 **Metrics and observability for AI systems, worked through real use cases: what to watch, how to read it, and what to do when no single score says whether the answer was right.**
 
 > [!NOTE]
-> **Work in progress.** 13 of 16 items are available today. The other 3 are listed below with their status, so you can see where the toolkit is going. Each available item stands on its own.
+> **Work in progress.** 14 of 16 items are available today. The other 2 are listed below with their status, so you can see where the toolkit is going. Each available item stands on its own.
 
 ## At a glance
 
@@ -62,7 +62,7 @@ Traditional data quality and software testing assume that the same input gives t
 python3 tools/test_check_data.py
 ```
 
-This proves the checker works: each of its 33 rules must catch a planted error, and miss it when switched off. It should end with `ALL PASSED`. Then check the data and the crosswalks:
+This proves the checker works: each of its 34 rules must catch a planted error, and miss it when switched off. It should end with `ALL PASSED`. Then check the data and the crosswalks:
 
 ```bash
 python3 tools/check_data.py
@@ -82,7 +82,7 @@ improving/  how to improve output that has no exact score: the method and its ev
 crosswalk/  the NIST AI RMF crosswalk (README), the NIST Generative AI Profile crosswalk, the EU AI Act crosswalk and the ISO/IEC standards page: for each, one CSV of links and a page with findings; plus the links from evidence records to the NIST framework
 sources/    the NIST AI RMF 1.0, its Playbook, the Generative AI Profile and the EU AI Act with its 2026 amendment, with citations and how their text was checked, and the registry of every source cited
 use-cases/  privacy-gate: the page, the gate's code and two sets of synthetic requests; ai-search: the page, with an invented worked example; prompt-evaluation: the page, 1,135 answers and the script that counts them
-tools/      check_data.py (33 rules) and its tests, the two NIST extractors, the summary and scorecard generators, the Trust Tiers example generator, the comparison tool's tests (needs Node.js)
+tools/      check_data.py (34 rules) and its tests, the two NIST extractors, the summary and scorecard generators, the Trust Tiers example generator, the comparison tool's tests (needs Node.js)
 assets/     the banner
 ```
 

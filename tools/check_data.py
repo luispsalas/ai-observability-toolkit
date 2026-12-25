@@ -757,6 +757,18 @@ def r33_iso_42001_crosswalk(d):
         seen.add((item, clause))
 
 
+def r34_readme_item_count(d):
+    """The README's "N of M items are available today" agrees with the status column of its item tables."""
+    said = re.search(r"(\d+) of (\d+) items are available today\. The other (\d+) ", d["readme"])
+    if not said:
+        yield "README.md does not state how many items are available"
+        return
+    status = re.findall(r"\| (\*\*available\*\*(?: \([^)|]*\))?|\**next\**|\**planned\**) \|$", d["readme"], re.M)
+    ready = sum("available" in s for s in status)
+    if tuple(map(int, said.groups())) != (ready, len(status), len(status) - ready):
+        yield f"README.md says {said.group(0).strip()!r}, but its tables list {ready} available of {len(status)}"
+
+
 RULES = {f.__name__.split("_")[0]: f for f in (
     r01_headers, r02_row_counts, r03_row_width, r04_ids, r05_unique_names, r06_required_fields,
     r07_area_known, r08_goal_and_tier, r09_areas_used_or_known_gaps, r10_toolkit_use_cases, r11_clean_whitespace,
@@ -765,6 +777,7 @@ RULES = {f.__name__.split("_")[0]: f for f in (
     r21_metric_audit, r22_sources_registry, r23_business_questions, r24_scorecard_template, r25_atlas_example,
     r26_profile_tables, r27_profile_crosswalk, r28_wording_only_primary,
     r29_evidence_records, r30_evidence_record_links, r31_eu_application_dates, r32_eu_ai_act_crosswalk, r33_iso_42001_crosswalk,
+    r34_readme_item_count,
 )}
 
 
@@ -790,6 +803,7 @@ def check(root, disabled=()):
     d["euh"], d["eu"] = read(root / "crosswalk/eu-ai-act-crosswalk.csv")
     d["ich"], d["ic"] = read(root / "data/iso-42001-clauses.csv")
     d["ixh"], d["ix"] = read(root / "crosswalk/iso-42001-crosswalk.csv")
+    d["readme"] = (root / "README.md").read_text(encoding="utf-8")
     d["eu_acts"] = {k: _xhtml_text((root / v).read_text(encoding="utf-8")) for k, v in EU_ACTS.items()}
     consolidated = (root / EU_CONSOLIDATED).read_text(encoding="utf-8")
     d["eu_consolidated"], d["eu_articles"] = _xhtml_text(consolidated), _eu_articles(consolidated)

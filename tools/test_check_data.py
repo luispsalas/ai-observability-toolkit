@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_data  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ["data/metrics.csv", "data/areas.csv", "data/nist-ai-rmf.csv", "crosswalk/nist-ai-rmf-crosswalk.csv",
+FILES = ["README.md", "data/metrics.csv", "data/areas.csv", "data/nist-ai-rmf.csv", "crosswalk/nist-ai-rmf-crosswalk.csv",
          "sources/NIST-AI-RMF-Playbook.json", "sources/NIST.AI.100-1.txt",
          "data/metric-audit.csv", "sources/sources.csv", "data/business-questions.csv",
          "business-goals/scorecard-template.csv", "business-goals/atlas-example.csv",
@@ -35,6 +35,14 @@ def edit_rows(name, change):
         change(rows)
         with open(path, "w", newline="", encoding="utf-8") as f:
             csv.writer(f, lineterminator="\n").writerows(rows)
+    return apply
+
+
+def edit_text(name, old, new):
+    def apply(d):
+        text = (d / name).read_text(encoding="utf-8")
+        assert text.count(old) >= 1, (name, old)
+        (d / name).write_text(text.replace(old, new, 1), encoding="utf-8")
     return apply
 
 
@@ -140,6 +148,7 @@ FAULTS = {
              lambda r: [x.__setitem__(1, "Art. 13(1)") for x in r if x[0] == "M42" and x[1] == "Art. 12(1)"])),
     "r33": ("a link routed through a subcategory the public crosswalk does not map to that clause", edit_rows("iso-42001-crosswalk.csv",
              lambda r: [x.__setitem__(2, "MEASURE 2.3") for x in r if x[0] == "M18" and x[1] == "9.1"])),
+    "r34": ("a planned item marked available without updating the README's count", edit_text("README.md", "| planned |", "| **available** |")),
     "r16": ("a metric's only link deleted", edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M11"]])),
 }
 
