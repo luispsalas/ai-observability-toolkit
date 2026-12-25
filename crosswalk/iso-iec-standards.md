@@ -75,7 +75,7 @@ Ids are from the [source registry](../sources/sources.csv).
 
 <!-- GENERATED: do not edit by hand -->
 
-83 links from 44 metrics and 10 evidence records to 29 of 70 clauses. 18 are marked uncertain, 9 of them because they are this toolkit's own reading.
+84 links from 45 metrics and 10 evidence records to 29 of 70 clauses. 18 are marked uncertain, 9 of them because they are this toolkit's own reading.
 
 ### Requirements (clauses 4 to 10): 13 of 32 with an item
 
@@ -140,7 +140,7 @@ A question mark means the link is uncertain.
 | B.6.1.3 | Processes for responsible design and development of AI systems | none |
 | B.6.2.2 | AI system requirements and specification | none |
 | B.6.2.3 | Documentation of AI system design and development | none |
-| B.6.2.4 | AI system verification and validation | M04 Noise Sensitivity · M07 Faithfulness · M09 Answer Correctness · M10 Citation Precision · M12 Prompt Success Rate · M15 Toxicity Score · M16 Safety Violation Rate · M17 Refusal Accuracy · M43 Citation Recall · M44 Factual Precision · M45 Tool Call Correctness · M46 Over-Refusal Rate · M60 False Positive Rate · M61 False Negative Rate · M62 Calibration Error |
+| B.6.2.4 | AI system verification and validation | M04 Noise Sensitivity · M07 Faithfulness · M09 Answer Correctness · M10 Citation Precision · M12 Prompt Success Rate · M15 Toxicity Score · M16 Safety Violation Rate · M17 Refusal Accuracy · M43 Citation Recall · M44 Factual Precision · M45 Tool Call Correctness · M46 Over-Refusal Rate · M60 False Positive Rate · M61 False Negative Rate · M62 Calibration Error · M68 Repeat Answer Agreement |
 | B.6.2.5 | AI system deployment | none |
 | B.6.2.6 | AI system operation and monitoring | M18 Latency (P50/P95/P99) · M33 Model Drift Score · M34 Data Drift Score · M35 Availability/Uptime · M36 Error Rate · M37 Human Override Rate · M53 Refusal Rate by Category · M65 Time to Repair · M66 Saturation · E03 Harness configuration version log · E04 System prompt change history · E09 Monitoring plan |
 | B.6.2.7 | AI system technical documentation | E03 Harness configuration version log · E06 Technical documentation file |
@@ -161,7 +161,7 @@ A question mark means the link is uncertain.
 | B.10.3 | Suppliers | M35 Availability/Uptime |
 | B.10.4 | Customers | none |
 
-### Uncertain calls (18 of 83 links)
+### Uncertain calls (18 of 84 links)
 
 | Item | Clause | Route | Why it is uncertain |
 |---|---|---|---|

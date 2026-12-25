@@ -140,3 +140,7 @@ S138,Art or Artifice? Large Language Models and the False Promise of Creativity,
 S139,Comparative judgement as a research tool: A meta-analysis of application and reliability,George Kinnear et al.,2025,doi:10.3758/s13428-025-02744-w,https://doi.org/10.3758/s13428-025-02744-w,paper
 S140,Critiquing the rationales for using comparative judgement: a call for clarity,Kate Tremain Kelly et al.,2022,doi:10.1080/0969594X.2022.2147901,https://doi.org/10.1080/0969594X.2022.2147901,paper
 S141,Editorial Service Definitions,Editorial Freelancers Association,2026,"the-efa.org, dated 2026-08-20 (read 2026-12-25)",https://www.the-efa.org/editorial-services-definitions/,documentation
+S142,"Non-Determinism of ""Deterministic"" LLM System Settings in Hosted Environments",Berk Atıl et al.,2025,ACL Anthology 2025.eval4nlp-1.12,https://aclanthology.org/2025.eval4nlp-1.12/,paper
+S143,The reusable holdout: Preserving validity in adaptive data analysis,Cynthia Dwork et al.,2015,doi:10.1126/science.aaa9375; read as arXiv:1506.02629,https://doi.org/10.1126/science.aaa9375,paper
+S144,Command line reference,promptfoo/promptfoo,2026,site/docs/usage/command-line.md at commit 45837ad (2026-12-14),https://github.com/promptfoo/promptfoo/blob/45837ad2be85df7f4755600c30192460101f0bc9/site/docs/usage/command-line.md,documentation
+S145,Prompt Portfolio,Luis Salas,2026,github:luispsalas/prompt-portfolio at commit ffd81f0,https://github.com/luispsalas/prompt-portfolio/tree/ffd81f0,documentation

@@ -122,3 +122,13 @@ The [page on improving ungraded output](../improving/) cites S06 and S132 to S14
 
 - **S132** to **S140**, the research papers, and **S06**: the abstract, and the passages behind each figure in the full text. None was read from start to end. S139 was read from its copy at PubMed Central and S140 from University College London's repository, because the publishers' pages refused automated access.
 - **S141**, the Editorial Freelancers Association's page of service definitions: the four kinds of editing.
+
+## Sources for the prompt evaluation use case
+
+The [prompt evaluation page](../use-cases/prompt-evaluation/) cites S08, S142, S143 and S145, and its metric, Repeat Answer Agreement (M68), cites S02, S142 and S144. They were read on December 25, 2026.
+
+- **S142**, on answers that change between identical runs: the abstract and the section that defines the measure, in the version published by the Association for Computational Linguistics.
+- **S143**, on reusing a test set: the published record and, for the passages behind the claim, the abstract and introduction of the authors' longer paper on arXiv, *Generalization in Adaptive Data Analysis and Holdout Reuse*.
+- **S08**: the sections on repeated answers and on comparing two models.
+- **S144**, promptfoo's command line reference: the options for repeating a test and turning the cache off.
+- **S145**, the Prompt Portfolio, at the commit linked in the registry: the results of three of its entries, read in full.

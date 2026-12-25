@@ -82,3 +82,4 @@ M58,B.8.4,own reading,yes,Measures whether incident reports were made on time. T
 E10,B.8.4,GOVERN 4.3,no,"Records what was reported, to whom and by which deadline."
 M58,B.8.5,MANAGE 4.3,no,Shows whether authorities and others who had to be told were told in time.
 M35,B.10.3,MANAGE 3.1,no,Shows whether a service bought from a supplier is available as agreed.
+M68,B.6.2.4,MEASURE 2.5,no,Tests whether repeated runs give the same answer.

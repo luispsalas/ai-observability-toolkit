@@ -1,6 +1,6 @@
 # NIST Generative AI Profile crosswalk
 
-The toolkit's 66 metrics mapped onto the 212 actions that the Generative AI Profile (NIST AI 600-1) suggests for managing twelve risks of generative AI. The Profile is the companion to the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST) for generative systems. This crosswalk shows which of those risks a metric can give evidence on, and which ones no metric in the catalog touches.
+The toolkit's 67 metrics mapped onto the 212 actions that the Generative AI Profile (NIST AI 600-1) suggests for managing twelve risks of generative AI. The Profile is the companion to the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST) for generative systems. This crosswalk shows which of those risks a metric can give evidence on, and which ones no metric in the catalog touches.
 
 **Files:** [`nist-genai-profile-crosswalk.csv`](nist-genai-profile-crosswalk.csv) (94 links, one row per metric and action) · [`../data/nist-genai-profile-actions.csv`](../data/nist-genai-profile-actions.csv) (the 212 suggested actions, verbatim, each with its risk tags) · [`../data/nist-genai-profile-risks.csv`](../data/nist-genai-profile-risks.csv) (the 12 risks and NIST's definitions) · [`../data/metrics.csv`](../data/metrics.csv) (the metrics) · [the Profile itself](../sources/)
 
@@ -49,7 +49,7 @@ To find the metrics for a risk, filter the CSV by `risk_ids`. To find what a met
 
 **Content provenance is the Profile's largest theme and the catalog's blind spot.** Information integrity is the most tagged risk, on 73 actions, and 36 actions mention provenance: watermarks, content authentication, tracing where generated content came from. The catalog's lineage, metadata and audit trail metrics cover the provenance of data and decisions. No card is written for whether generated content can be traced or authenticated. The Profile asks by name for the false positive and false negative rates of the tools that authenticate it, and the general error rates (M60 and M61) can be computed for a watermark detector, which covers that one part.
 
-**The Profile says nothing a retrieval or agent metric can attach to.** 29 of the 66 metrics have no link, and 11 of them are the retrieval, memory and agent metrics. The Profile names retrieval-augmented generation in 9 actions, as something to document or to re-assess risk after, and none asks for a measure of retrieval quality. Autonomous agents appear once, in a list of security threats. For those metrics the AI RMF crosswalk remains the only mapping, under performance (MEASURE 2.3). The other 18 are three quality metrics (noise sensitivity, answer relevance and prompt success rate), the two that measure how current the system's knowledge is, training coverage, seven on latency, capacity, cost, adoption and business results, which a document about risks does not address, and five added in December 2026: the two error rates, calibration, comparison with a baseline, and appeals. The error rates come closest, since the Profile asks for them by name for tools that authenticate content, which is one use of a general metric.
+**The Profile says nothing a retrieval or agent metric can attach to.** 30 of the 67 metrics have no link, and 11 of them are the retrieval, memory and agent metrics. The Profile names retrieval-augmented generation in 9 actions, as something to document or to re-assess risk after, and none asks for a measure of retrieval quality. Autonomous agents appear once, in a list of security threats. For those metrics the AI RMF crosswalk remains the only mapping, under performance (MEASURE 2.3). The other 18 are three quality metrics (noise sensitivity, answer relevance and prompt success rate), the two that measure how current the system's knowledge is, training coverage, seven on latency, capacity, cost, adoption and business results, which a document about risks does not address, and five added in December 2026: the two error rates, calibration, comparison with a baseline, and appeals. The error rates come closest, since the Profile asks for them by name for tools that authenticate content, which is one use of a general metric.
 
 **The Profile widens where content safety metrics count.** In the AI RMF crosswalk, toxicity, policy violations and refusals are linked to safety (MEASURE 2.6) and little else. The Profile also asks for them when comparing outputs with the organization's guidelines (MANAGE 2.2), when checking that content filters work (MANAGE 3.2) and, for hateful content, under fairness (MEASURE 2.11). The table of new pairs below lists every such case. They were not added to the AI RMF crosswalk, which maps metrics to the framework's own wording.
 
@@ -213,13 +213,13 @@ Each action sits under an AI RMF subcategory. These metrics are linked to an act
 | M54 Review Cadence Compliance | MANAGE 4.2 | MG-4.2-001 |
 | M67 Sensitivity Label Coverage | MEASURE 2.6 | MS-2.6-002 |
 
-### Metrics with no link (29 of 66)
+### Metrics with no link (30 of 67)
 
 | Area | Metrics |
 |---|---|
 | Data & Input | M01 Context Precision · M02 Context Recall · M03 Context Relevance · M05 MRR (Mean Reciprocal Rank) · M06 NDCG · M25 Memory Retrieval Accuracy · M51 Stale Entry Rate · M52 Corpus Freshness |
 | AI Model | M04 Noise Sensitivity · M62 Calibration Error |
-| Task & Output | M08 Answer Relevance · M12 Prompt Success Rate · M21 Tool Call Success Rate · M22 Agent Task Completion Rate · M23 Agent Handoff Success Rate · M24 Planning Accuracy · M45 Tool Call Correctness · M60 False Positive Rate · M61 False Negative Rate · M63 Improvement over a Baseline |
+| Task & Output | M08 Answer Relevance · M12 Prompt Success Rate · M21 Tool Call Success Rate · M22 Agent Task Completion Rate · M23 Agent Handoff Success Rate · M24 Planning Accuracy · M45 Tool Call Correctness · M60 False Positive Rate · M61 False Negative Rate · M63 Improvement over a Baseline · M68 Repeat Answer Agreement |
 | Runtime Operations | M18 Latency (P50/P95/P99) · M20 Cost per Request · M40 Time to First Token (TTFT) · M56 Time per Output Token (TPOT) · M66 Saturation |
 | Application Context | M39 Business Outcome Lift · M41 Adoption Rate · M57 AI Literacy Training Coverage · M64 Appeal Rate |
 
