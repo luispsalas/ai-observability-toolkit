@@ -1,0 +1,6 @@
+tty: true
+driver: {kind: modern_ebpf}
+falco:
+  json_output: true
+  priority: debug
+  metrics: {enabled: true, interval: 15s, output_rule: true}

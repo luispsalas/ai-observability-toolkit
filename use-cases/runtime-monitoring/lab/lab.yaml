@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: collector, labels: {app: collector}}
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+  - name: collector
+    image: python:3.13-slim
+    command: ["python3","-c"]
+    args:
+    - |
+      from http.server import *
+      class H(BaseHTTPRequestHandler):
+          def do_GET(s):
+              b = open('/bin/echo','rb').read() if s.path=='/tool' else b'ok'
+              s.send_response(200); s.end_headers(); s.wfile.write(b)
+          def do_POST(s):
+              s.rfile.read(int(s.headers.get('Content-Length',0))); s.send_response(200); s.end_headers()
+          def log_message(s,*a): pass
+      HTTPServer(('',80),H).serve_forever()
+---
+apiVersion: v1
+kind: Service
+metadata: {name: collector}
+spec: {selector: {app: collector}, ports: [{port: 80}]}

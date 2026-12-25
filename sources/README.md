@@ -142,3 +142,13 @@ The audit rows of M69 to M72 cite S62 and S146 to S154. They were read on Decemb
 - **S151**, NIST's guide to security measures: the sections on implementation and efficiency measures.
 - **S152**, Google's chapter on incident reviews: the passages on follow-up actions.
 - **S148**, Microsoft's page on detecting protected material: what the text and code filters flag.
+
+## Sources for the runtime monitoring use case
+
+The [runtime monitoring page](../use-cases/runtime-monitoring/) cites S155 to S159. They were read on December 25, 2026.
+
+- **S155**, Falco's published rules: the list of rules in each of the three sets, and the description and condition of those that bear on the agent's actions.
+- **S156**, Prometheus's advice on alerting: the section on monitoring the monitoring.
+- **S157**, MITRE's entry on disabling security tools: the description.
+- **S158**, the report of the fault that stopped Falco from starting, with the Linux change it names.
+- **S159**, the Loghub-3.0 preprint: the abstract only.

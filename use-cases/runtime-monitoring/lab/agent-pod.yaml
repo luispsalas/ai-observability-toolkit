@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: agent, labels: {app: agent}}
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  containers:
+  - name: agent
+    image: python:3.13-slim
+    command: ["python3","/code/agent.py"]
+    env: [{name: RUNS, value: "3"}, {name: GAP, value: "3"}]
+    volumeMounts: [{name: code, mountPath: /code}]
+  volumes: [{name: code, configMap: {name: agent-code}}]

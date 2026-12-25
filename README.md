@@ -43,7 +43,7 @@ Status: **available** · **next** (the next batch being built) · **planned**. N
 | [**AI-driven search**](use-cases/ai-search/) | When a search system writes the answer itself, a click says little about whether the answer was good. How to rate whether people got what they came for, with the evidence, an invented worked example and the reasons cheaper measures fall short | **available** |
 | [**Prompt evaluation**](use-cases/prompt-evaluation/) | Did the prompt change help? Three real changes from the [Prompt Portfolio](https://github.com/luispsalas/prompt-portfolio), read for what one score left out: new cases, false alarms, and errors that go in opposite directions. With all 1,135 answers and a script to count them again | **available** |
 | Retrieval pipeline | Retrieval quality and run logs for a local document question-answering pipeline, tested end to end | planned |
-| Runtime monitoring | Security signals from a running Kubernetes cluster treated as observability data | planned |
+| [**Runtime monitoring**](use-cases/runtime-monitoring/) | When a monitor reports nothing, is the system safe or has the monitor stopped seeing? A security monitor broken in six ways, which checks noticed, and what its default rules catch of a scripted agent. With every alert and a script to count them again | **available** |
 | Agent observability | What to record when an AI agent acts on its own, and how to review it afterwards | planned |
 
 ## What this does not do (read first)

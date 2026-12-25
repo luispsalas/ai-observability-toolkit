@@ -153,3 +153,8 @@ S151,"Measurement Guide for Information Security, Volume 1: Identifying and Sele
 S152,"Postmortem Culture: Learning from Failure (The Site Reliability Workbook, chapter 10)",Google,2018,sre.google,https://sre.google/workbook/postmortem-culture/,documentation
 S153,AI models collapse when trained on recursively generated data,Ilia Shumailov et al.,2024,doi:10.1038/s41586-024-07566-y (corrected March 2025),https://doi.org/10.1038/s41586-024-07566-y,paper
 S154,Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data,Matthias Gerstgrasser et al.,2024,arXiv:2404.01413,https://arxiv.org/abs/2404.01413,paper
+S155,"Falco default, incubating and sandbox rules",The Falco Project,2026,"github.com/falcosecurity/rules, main branch, read 2026-12-25",https://github.com/falcosecurity/rules,documentation
+S156,Alerting (Prometheus best practices): Metamonitoring,Prometheus,2026,"prometheus.io, read 2026-12-25",https://prometheus.io/docs/practices/alerting/,documentation
+S157,Disable or Modify Tools (technique T1685),MITRE ATT&CK,2026,"attack.mitre.org, read 2026-12-25",https://attack.mitre.org/techniques/T1685/,documentation
+S158,modern_bpf: signal_deliver fails verification on kernels exposing siginfo as scalar (issue 3118),The Falco Project,2026,github.com/falcosecurity/libs/issues/3118,https://github.com/falcosecurity/libs/issues/3118,documentation
+S159,Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems,Shihao Weng et al.,2026,arXiv:2612.27806,https://arxiv.org/abs/2612.27806,preprint

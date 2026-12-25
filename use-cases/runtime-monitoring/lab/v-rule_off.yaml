@@ -1,0 +1,8 @@
+customRules:
+  lab_rules.yaml: |-
+    - rule: Web content modified in container
+      desc: Serving content should be read-only at runtime, so a write suggests tampering.
+      condition: open_write and container and fd.name startswith /usr/share/nginx/html/
+      output: Web content modified | file=%fd.name process=%proc.name pod=%k8s.pod.name
+      priority: WARNING
+      enabled: false

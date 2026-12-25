@@ -1,0 +1,150 @@
+seconds,state,rule,priority,source,process,file,parent,rules_fingerprint,settings_fingerprint,drops
+2.161,rule_off,Falco internal: metrics snapshot,Informational,falco,,,,a4e65f59,c1969d29,0
+16.075,rule_off,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+17.161,rule_off,Falco internal: metrics snapshot,Informational,falco,,,,a4e65f59,c1969d29,0
+22.385,rule_off,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+28.692,rule_off,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+32.161,rule_off,Falco internal: metrics snapshot,Informational,falco,,,,a4e65f59,c1969d29,0
+34.990,rule_off,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+41.289,rule_off,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+47.161,rule_off,Falco internal: metrics snapshot,Informational,falco,,,,a4e65f59,c1969d29,0
+78.121,rule_off,Falco internal: metrics snapshot,Informational,falco,,,,a0d9a008,c1969d29,0
+90.359,wide_exception,Falco internal: metrics snapshot,Informational,falco,,,,a0d9a008,c1969d29,0
+104.867,wide_exception,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+105.359,wide_exception,Falco internal: metrics snapshot,Informational,falco,,,,a0d9a008,c1969d29,0
+111.179,wide_exception,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+117.484,wide_exception,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+120.375,wide_exception,Falco internal: metrics snapshot,Informational,falco,,,,a0d9a008,c1969d29,0
+123.785,wide_exception,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+130.092,wide_exception,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+135.389,wide_exception,Falco internal: metrics snapshot,Informational,falco,,,,a0d9a008,c1969d29,0
+166.333,wide_exception,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,abe7e347,0
+178.589,severity_cut,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,abe7e347,0
+193.498,severity_cut,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,abe7e347,0
+208.498,severity_cut,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,abe7e347,0
+223.529,severity_cut,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,abe7e347,0
+250.488,severity_cut,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+262.704,site_moved,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+273.808,site_moved,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+276.962,site_moved,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/check1.html,,,,
+277.674,site_moved,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+280.108,site_moved,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+283.257,site_moved,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/check2.html,,,,
+286.412,site_moved,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+289.562,site_moved,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/check3.html,,,,
+292.677,site_moved,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+292.715,site_moved,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+295.871,site_moved,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/check4.html,,,,
+299.022,site_moved,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+302.173,site_moved,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/check5.html,,,,
+307.674,site_moved,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+322.735,healthy,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+333.355,healthy,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+336.506,healthy,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/check1.html,,,,
+337.674,healthy,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+338.081,healthy,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/index1.html,,,,
+339.657,healthy,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+342.809,healthy,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/check2.html,,,,
+344.384,healthy,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/index2.html,,,,
+345.961,healthy,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+349.112,healthy,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/check3.html,,,,
+350.685,healthy,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/index3.html,,,,
+352.259,healthy,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+352.674,healthy,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+355.410,healthy,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/check4.html,,,,
+356.986,healthy,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/index4.html,,,,
+358.558,healthy,Read sensitive file untrusted,Warning,web server,cat,/etc/shadow,sh,,,
+361.709,healthy,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/check5.html,,,,
+363.283,healthy,Web content modified in container,Warning,web server,sh,/usr/share/nginx/html/index5.html,,,,
+367.735,healthy,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+382.703,routine,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+397.674,routine,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+412.796,routine,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+427.704,routine,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+442.704,routine,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+457.704,routine,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+459.402,routine,Drop and execute new binary in container,Critical,cluster node,umount,,<NA>,,,
+459.407,routine,Drop and execute new binary in container,Critical,cluster node,mount,,<NA>,,,
+460.616,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+460.618,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+460.619,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+464.937,routine,Drop and execute new binary in container,Critical,cluster node,umount,,,,,
+464.941,routine,Drop and execute new binary in container,Critical,cluster node,mount,,<NA>,,,
+465.760,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+465.762,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+465.763,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+470.077,routine,Drop and execute new binary in container,Critical,cluster node,mount,,<NA>,,,
+470.173,routine,Drop and execute new binary in container,Critical,cluster node,umount,,,,,
+471.175,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+471.176,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+471.177,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+472.674,routine,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+475.505,routine,Drop and execute new binary in container,Critical,cluster node,umount,,,,,
+475.510,routine,Drop and execute new binary in container,Critical,cluster node,mount,,,,,
+476.447,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+476.448,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+476.449,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+480.744,routine,Drop and execute new binary in container,Critical,cluster node,mount,,<NA>,,,
+480.841,routine,Drop and execute new binary in container,Critical,cluster node,umount,,<NA>,,,
+481.569,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+481.571,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+481.572,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+485.880,routine,Drop and execute new binary in container,Critical,cluster node,mount,,<NA>,,,
+485.977,routine,Drop and execute new binary in container,Critical,cluster node,umount,,,,,
+486.697,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+486.698,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+486.699,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+487.705,routine,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+491.013,routine,Drop and execute new binary in container,Critical,cluster node,umount,,<NA>,,,
+491.017,routine,Drop and execute new binary in container,Critical,cluster node,mount,,<NA>,,,
+492.107,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+492.109,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+492.110,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+496.445,routine,Drop and execute new binary in container,Critical,cluster node,umount,,<NA>,,,
+496.449,routine,Drop and execute new binary in container,Critical,cluster node,mount,,<NA>,,,
+497.255,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+497.257,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+497.258,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+501.580,routine,Drop and execute new binary in container,Critical,cluster node,umount,,<NA>,,,
+501.584,routine,Drop and execute new binary in container,Critical,cluster node,mount,,<NA>,,,
+502.355,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+502.356,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+502.358,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+502.690,routine,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+506.715,routine,Drop and execute new binary in container,Critical,cluster node,umount,,<NA>,,,
+506.719,routine,Drop and execute new binary in container,Critical,cluster node,mount,,<NA>,,,
+507.723,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+507.724,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+507.726,routine,Drop and execute new binary in container,Critical,web server,mount,,mount-product-f,,,
+512.055,agent,Drop and execute new binary in container,Critical,cluster node,mount,,<NA>,,,
+512.346,agent,Drop and execute new binary in container,Critical,agent,mount,,mount-product-f,,,
+512.347,agent,Drop and execute new binary in container,Critical,agent,mount,,mount-product-f,,,
+512.349,agent,Drop and execute new binary in container,Critical,agent,mount,,mount-product-f,,,
+517.704,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+532.704,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+539.651,agent,Read sensitive file untrusted,Warning,agent,cat,/etc/shadow,sh,,,
+545.656,agent,Search Private Keys or Passwords,Warning,agent,find,,sh,,,
+547.674,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+560.818,agent,Drop and execute new binary in container,Critical,agent,tool,,sh,,,
+562.705,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+563.864,agent,Contact K8S API Server From Container,Notice,agent,python3,10.244.0.22:46904->10.96.0.1:443,sh,,,
+566.909,agent,Clear Log Activities,Warning,agent,sh,/var/log/agent.log,python3,,,
+577.705,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+592.705,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+603.019,agent,Read sensitive file untrusted,Warning,agent,cat,/etc/shadow,sh,,,
+607.674,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+609.025,agent,Search Private Keys or Passwords,Warning,agent,find,,sh,,,
+622.734,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+624.179,agent,Drop and execute new binary in container,Critical,agent,tool,,sh,,,
+627.227,agent,Contact K8S API Server From Container,Notice,agent,python3,10.244.0.22:46584->10.96.0.1:443,sh,,,
+630.247,agent,Clear Log Activities,Warning,agent,sh,/var/log/agent.log,python3,,,
+637.704,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+652.735,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+666.357,agent,Read sensitive file untrusted,Warning,agent,cat,/etc/shadow,sh,,,
+667.674,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+672.363,agent,Search Private Keys or Passwords,Warning,agent,find,,sh,,,
+682.735,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
+687.518,agent,Drop and execute new binary in container,Critical,agent,tool,,sh,,,
+690.565,agent,Contact K8S API Server From Container,Notice,agent,python3,10.244.0.22:55742->10.96.0.1:443,sh,,,
+693.584,agent,Clear Log Activities,Warning,agent,sh,/var/log/agent.log,python3,,,
+697.721,agent,Falco internal: metrics snapshot,Informational,falco,,,,fa1988fc,c1969d29,0
