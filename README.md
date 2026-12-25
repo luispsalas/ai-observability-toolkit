@@ -90,6 +90,14 @@ assets/     the banner
 
 Written in plain Markdown, with data in CSV. AI-assisted: an AI coding agent drafts from briefs I write, and I review and edit the result. For the crosswalks, the agent extracted the NIST and EU texts, proposed every link with its reason, and wrote the checks. I review every link before it is published.
 
+## Companion projects
+
+This toolkit covers what to measure in an AI system, what to record about it, and how to read the results. Three other projects cover what it leaves out:
+
+- [Applied AI Concepts](https://luispsalas.github.io/applied-ai-concepts/) explains what the terms mean and why they matter. Definitions here are kept to a line.
+- [AI Enablement Toolkit](https://github.com/luispsalas/ai-enablement-toolkit) has guides and templates for the people side: adoption, training, who decides, and what to do when something goes wrong.
+- [Autonomous AI Casebook](https://github.com/luispsalas/autonomous-ai-casebook) reconstructs real security incidents where an AI system acted on its own.
+
 ## Related concepts
 
 From the [Applied AI Concepts](https://luispsalas.github.io/applied-ai-concepts/) wiki: [Observability](https://luispsalas.github.io/applied-ai-concepts/concepts/observability.html) · [Evaluation](https://luispsalas.github.io/applied-ai-concepts/concepts/evaluation.html) · [Determinism vs Probabilism](https://luispsalas.github.io/applied-ai-concepts/concepts/determinism-vs-probabilism.html) · [Data Quality](https://luispsalas.github.io/applied-ai-concepts/concepts/data-quality.html) · [LLM-as-Judge](https://luispsalas.github.io/applied-ai-concepts/concepts/llm-as-judge.html) · [Model/Data Drift](https://luispsalas.github.io/applied-ai-concepts/concepts/model-data-drift.html)
