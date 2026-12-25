@@ -2,12 +2,12 @@
 
 The toolkit's 67 metrics mapped onto the 72 subcategories of the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST). It shows where each metric can serve as evidence for the framework, and where the framework asks for something no metric in the catalog provides.
 
-**Files:** [`nist-ai-rmf-crosswalk.csv`](nist-ai-rmf-crosswalk.csv) (124 links, one row per metric and subcategory) · [`../data/nist-ai-rmf.csv`](../data/nist-ai-rmf.csv) (the framework's 19 categories and 72 subcategories, verbatim) · [`../data/metrics.csv`](../data/metrics.csv) (the metrics) · [`evidence-records-crosswalk.csv`](evidence-records-crosswalk.csv) (8 links from the toolkit's 5 [evidence records](../data/README.md#evidence-records) to subcategories) · [the framework itself](../sources/)
+**Files:** [`nist-ai-rmf-crosswalk.csv`](nist-ai-rmf-crosswalk.csv) (one row per metric and subcategory) · [`../data/nist-ai-rmf.csv`](../data/nist-ai-rmf.csv) (the framework's 19 categories and 72 subcategories, verbatim) · [`../data/metrics.csv`](../data/metrics.csv) (the metrics) · [`evidence-records-crosswalk.csv`](evidence-records-crosswalk.csv) (links from the toolkit's [evidence records](../data/README.md#evidence-records) to subcategories) · [the framework itself](../sources/)
 
 ## What this does not do (read first)
 
 - **It is not a compliance assessment.** A metric linked to a subcategory can supply evidence for it. Collecting that evidence does not by itself meet the subcategory, which usually also asks for a process, a decision or documentation.
-- **It is one person's mapping, checked against NIST's own guidance.** Every link is a judgment written with its reason. The links that were in doubt were checked against the NIST AI RMF Playbook and, for content safety, against the Generative AI Profile. 39 links now quote the NIST passage they rest on. 3 of the 105 links remain uncertain and are listed at the end. No independent reviewer has checked them yet.
+- **It is one person's mapping, checked against NIST's own guidance.** Every link is a judgment written with its reason. The links that were in doubt were checked against the NIST AI RMF Playbook and, for content safety, against the Generative AI Profile. About a third of the links quote the NIST passage they rest on. Those that remain uncertain are marked and [listed at the end](#summary-tables). No independent reviewer has checked them yet.
 - **It covers AI RMF 1.0 only.** NIST states that version 1.0 "is being revised as part of the White House AI Action Plan" (checked October 12, 2026). The Generative AI Profile (NIST AI 600-1) has [its own crosswalk](nist-genai-profile-crosswalk.md), which maps the metrics to the Profile's suggested actions and risks. The Playbook was used to check links, not mapped as a separate document.
 - **It maps the catalog as it stands.** The metrics are being re-audited against current research ([`../data/metric-audit.csv`](../data/metric-audit.csv)), and until a metric has been audited, a gap here can be a gap in this catalog rather than in measurement practice.
 
@@ -30,7 +30,7 @@ To find the evidence for a subcategory, filter the CSV by `subcategory_id`. To f
 1. The framework text was extracted from the PDF of NIST AI 100-1 and checked against a second, independent extraction ([details](../sources/)). Every subcategory is quoted verbatim in `data/nist-ai-rmf.csv`, so each link can be read against the exact words it maps to.
 2. Each metric was read against every subcategory in the MEASURE function, then against the rest of the framework. A link was recorded only where the metric's output is something the subcategory's activity would use.
 3. The links in doubt, and the whole crosswalk, were then read against the [NIST AI RMF Playbook](../sources/), NIST's companion guidance with suggested actions for every subcategory. That review changed 12 links, removed 1 and added 5. Where the Playbook names what a metric measures, the link quotes it.
-4. Three links to safety (MEASURE 2.6) had been left uncertain until the Generative AI Profile was mapped. They were settled on November 9, 2026 and now quote the Profile action they rest on.
+4. Three links to safety (MEASURE 2.6) had been left uncertain until the Generative AI Profile was mapped. They were settled on November 9, 2026 and now quote the Profile action they rest on. On December 25, 2026 the author reviewed them again: the toxicity score (M15) became supporting, with a quote about reviewing outputs in place of one about people exposed to harmful material during training.
 5. Four fairness metrics were added on November 14, 2026. Each is linked to MEASURE 2.11 and quotes the NIST guidance that names what it measures.
 6. Five metrics and five evidence records were added on November 14, 2026 from the governance signals of the [Applied AI Concepts](https://luispsalas.github.io/applied-ai-concepts/notes/governance-and-observability.html) wiki. Two of the metrics count whether a governance activity happens, and they are the first to link to GOVERN. An evidence record is a log or register, which has no calculation, so its links sit in a separate file and each one quotes the NIST passage it rests on.
 7. Three metrics and five evidence records were added on December 24, 2026. The records and two of the metrics came from duties in the [EU AI Act](eu-ai-act-crosswalk.md) that had nothing in the toolkit to link to, and were then read against the NIST framework like the rest.
@@ -59,9 +59,9 @@ So "metrics reach 30 of 72 subcategories" is a map of where metrics belong, not 
 
 **Environmental impact (MEASURE 2.12) has one metric, for use and not for training.** NIST asks for indicators of energy and water consumption and emissions, and its subcategory names model training. Energy per request (M59) measures what it takes to run a system, with water and emissions derived from it. A team that uses a hosted model depends on what the provider publishes. Token consumption stays as an uncertain, supporting link.
 
-**Content safety was settled with the Generative AI Profile.** The framework defines safety as not endangering human life, health, property or the environment, which left it open whether toxicity, policy violations and refusals belong under MEASURE 2.6. The Profile answers it: under that subcategory it asks to verify that systems properly handle inappropriate, malicious or illegal requests, and to assess the health and wellbeing of people exposed to offensive or violent content. The three links stay, each quoting the Profile action it rests on. The Profile also places hateful content under fairness (MEASURE 2.11), which is recorded in [its own crosswalk](nist-genai-profile-crosswalk.md) and not added here.
+**Content safety was settled with the Generative AI Profile.** The framework defines safety as not endangering human life, health, property or the environment, which left it open whether toxicity, policy violations and refusals belong under MEASURE 2.6. The Profile answers it: under that subcategory it asks to verify that systems properly handle inappropriate, malicious or illegal requests, and to review outputs for safety. Policy violations and refusals are direct evidence for the first. The toxicity score supports the second, because it is one input to that review. Each link quotes the Profile action it rests on. The Profile also places hateful content under fairness (MEASURE 2.11), which is recorded in [its own crosswalk](nist-genai-profile-crosswalk.md) and not added here.
 
-**Every metric links somewhere.** All 67 have at least one link, and 56 provide primary evidence for at least one subcategory. The other 11 only support.
+**Every metric links somewhere.** All 67 have at least one link, and 55 provide primary evidence for at least one subcategory. The other 12 only support.
 
 ## Summary tables
 
@@ -110,7 +110,7 @@ Each subcategory is shown as its id, marked **bold** where at least one metric i
 | MEASURE 2.3 | 24 | 21 |
 | MEASURE 2.5 | 17 | 7 |
 | MEASURE 2.4 | 13 | 11 |
-| MEASURE 2.6 | 8 | 3 |
+| MEASURE 2.6 | 8 | 2 |
 | MEASURE 2.8 | 6 | 1 |
 
 ### Uncertain calls (3 of 126 links)

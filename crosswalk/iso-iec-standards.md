@@ -2,7 +2,7 @@
 
 Two families of international standards bear on this toolkit. ISO/IEC 42001 says what an organization needs in place to manage AI responsibly, and it can be certified against. The quality model standards give a shared vocabulary for how good a system or its data is. This page maps the toolkit's metrics and evidence records to ISO/IEC 42001, and says where the quality models stand and why they are not mapped yet.
 
-**Files:** [`iso-42001-crosswalk.csv`](iso-42001-crosswalk.csv) (83 links, one row per item and clause) · [`../data/iso-42001-clauses.csv`](../data/iso-42001-clauses.csv) (70 clause numbers and headings, each with the NIST subcategories a public crosswalk ties it to) · [`../data/metrics.csv`](../data/metrics.csv) and [`../data/evidence-records.csv`](../data/evidence-records.csv) (the items linked)
+**Files:** [`iso-42001-crosswalk.csv`](iso-42001-crosswalk.csv) (one row per item and clause) · [`../data/iso-42001-clauses.csv`](../data/iso-42001-clauses.csv) (70 clause numbers and headings, each with the NIST subcategories a public crosswalk ties it to) · [`../data/metrics.csv`](../data/metrics.csv) and [`../data/evidence-records.csv`](../data/evidence-records.csv) (the items linked)
 
 It sits beside the [NIST AI RMF crosswalk](README.md), the [NIST Generative AI Profile crosswalk](nist-genai-profile-crosswalk.md) and the [EU AI Act crosswalk](eu-ai-act-crosswalk.md). Those three rest on texts anyone can read. This one does not, and the next section says what that costs.
 
@@ -12,7 +12,7 @@ It sits beside the [NIST AI RMF crosswalk](README.md), the [NIST Generative AI P
 - **It does not prepare anyone for certification.** An auditor works from the full text. Use this page to see which metrics and records you may already have for each clause, then check every one against your own copy of the standard.
 - **A certificate covers the management system, not the AI.** ISO/IEC 42006, the standard for the bodies that certify, covers certification of an organization's AI management system. Whether a given model is accurate, safe or fair is a separate question, and it is the one most metrics here measure.
 - **The public crosswalk has limits of its own.** Microsoft wrote it in 2023 against the final draft of ISO/IEC 42001, before publication. NIST lists it and states that listing "does not imply NIST endorsement". The numbers of clauses 4 to 10 were checked against the published contents page and all match. The Annex B numbers could not be checked, because the contents page does not list them.
-- **It is one person's mapping.** 18 of the 83 links are marked uncertain, and no independent reviewer or auditor has checked any of them.
+- **It is one person's mapping.** The uncertain ones are marked and listed in the tables below, and no independent reviewer or auditor has checked any of them.
 
 ## ISO/IEC 42001: how to read the links
 

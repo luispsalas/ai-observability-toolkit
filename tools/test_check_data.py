@@ -130,7 +130,7 @@ FAULTS = {
     "r27": ("a link naming a risk NIST does not tag on that action", edit_rows("nist-genai-profile-crosswalk.csv",
              lambda r: [x.__setitem__(4, "R05") for x in r if x[0] == "M10" and x[1] == "MS-2.5-003"])),
     "r28": ("a primary link that names none of its action's risks, no longer marked uncertain", edit_rows("nist-genai-profile-crosswalk.csv",
-             lambda r: [x.__setitem__(3, "no") for x in r if x[0] == "M16" and x[1] == "MS-2.8-001"])),
+             lambda r: [x.__setitem__(3, "no") for x in r if x[0] == "M37" and x[1] == "MS-4.2-004"])),
     "r29": ("an evidence record that feeds a metric that does not exist", set_cell("evidence-records.csv", 1, "feeds_metrics", "M42;M99")),
     "r30": ("one word changed inside a NIST quote on an evidence record's link", edit_rows("evidence-records-crosswalk.csv",
              lambda r: [x.__setitem__(4, x[4].replace("histories", "records")) for x in r if x[0] == "E01"])),
