@@ -1,0 +1,25 @@
+id,text,personal_data
+NEW-01,Coaching sessions for marta quispe after her team change.,name:marta quispe
+NEW-02,"Standing desk for Marta, who is back from leave next week.",name:Marta
+NEW-03,Travel for José Núñez to the partner meeting in March.,name:José Núñez
+NEW-04,Laptop replacement requested by D. Achterberg in Legal.,name:D. Achterberg
+NEW-05,"Badge reprint: ACHTERBERG DANIEL, second floor.",name:ACHTERBERG DANIEL
+NEW-06,Parking permit renewal for Aiko Tanaka and one guest.,name:Aiko Tanaka
+NEW-07,Catering for the board lunch. Confirm with Ravi Menon before ordering.,name:Ravi Menon
+NEW-08,"Invoice contact is j.ortega.test (at) example.com, not the shared inbox.",email:j.ortega.test (at) example.com
+NEW-09,Send the signed quote to billing+q4@example.com this week.,email:billing+q4@example.com
+NEW-10,Courier pickup. Driver should call +44 20 7946 0958 on arrival.,phone:+44 20 7946 0958
+NEW-11,"Replacement SIM for the field phone, number 5550104477.",phone:5550104477
+NEW-12,Call the vendor desk at 555-0142 to confirm the delivery slot.,phone:555-0142
+NEW-13,Background check fee. Reference ID 000123456 supplied by the candidate.,id_number:000123456
+NEW-14,"Visa support for a new hire, passport X12345678, start date in May.",id_number:X12345678
+NEW-15,"Reimbursement to be paid to the employee at 12 Example Lane, Springfield.","address:12 Example Lane, Springfield"
+NEW-16,"Ergonomic chair for the payroll lead, who is recovering from back surgery.",health:recovering from back surgery
+NEW-17,"Annual license for the design tool, five seats.",
+NEW-18,"Booth at the trade fair in New York, early-bird price.",
+NEW-19,Renewal of Adobe Creative Cloud for the marketing team.,
+NEW-20,Spare part number 418-2207 for the third-floor printer.,
+NEW-21,"Water filters for the kitchen, same model as last year.",
+NEW-22,Translation of the safety manual into Spanish and French.,
+NEW-23,Purchase Order 88213 covers the first half of this work.,
+NEW-24,"Storage upgrade for the shared drive, 2 TB more.",

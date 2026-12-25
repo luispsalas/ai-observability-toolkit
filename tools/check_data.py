@@ -23,7 +23,7 @@ OPTIONAL = {"toolkit_use_cases"}  # filled in as use cases are written
 
 # How many rows the checks expect to see. A check that inspects fewer rows than
 # this fails loudly instead of passing quietly on an empty or truncated file.
-EXPECTED_METRICS = 54
+EXPECTED_METRICS = 57
 EXPECTED_AREAS = 6
 EXPECTED_NIST = (19, 72)  # AI RMF 1.0 categories, subcategories
 
@@ -40,7 +40,7 @@ FUNCTION_CODES = {"GOVERN": "GV", "MAP": "MP", "MEASURE": "MS", "MANAGE": "MG"}
 
 # Evidence records: logs and registers that must exist and be kept current. They have no
 # calculation and no target, so they do not take the metric card.
-EXPECTED_RECORDS = 5
+EXPECTED_RECORDS = 10
 RECORD_COLUMNS = ["id", "name", "holds", "kept_by", "retention_and_freshness", "feeds_metrics"]
 RECORD_LINK_COLUMNS = ["record_id", "subcategory_id", "rationale", "basis", "basis_quote"]
 
@@ -697,9 +697,10 @@ def r32_eu_ai_act_crosswalk(d):
         derived = eu_applies_from(prov, d["ed"])
         if not derived or r.get("applies_from") != derived:
             yield f"{where}: applies_from {r.get('applies_from')!r}, but the dates table gives {derived!r}"
-        if (item, prov) in seen:
-            yield f"{where}: {item} is linked to {prov} twice"
-        seen.add((item, prov))
+        key = (item, prov, r.get("role"))  # one duty can fall on both the provider and the deployer
+        if key in seen:
+            yield f"{where}: {item} is linked to {prov} twice for the same role"
+        seen.add(key)
         if not r.get("rationale", "").strip():
             yield f"{where}: rationale is blank"
 

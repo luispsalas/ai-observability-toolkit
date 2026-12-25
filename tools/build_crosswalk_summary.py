@@ -77,7 +77,7 @@ def main():
     order = {r["subcategory_id"]: i for i, r in enumerate(nist)}
     reached = {l["subcategory_id"] for l in record_links}
     out += ["", f"### Evidence records ({len(records)} records, {len(reached)} subcategories)", "",
-            "Logs and registers that give evidence without being metrics. A subcategory marked ~~struck~~ has no metric, so the record is the only evidence the toolkit offers for it.", "",
+            "Logs, registers and documents that give evidence without being metrics. A subcategory marked ~~struck~~ has no metric, so the record is the only evidence the toolkit offers for it.", "",
             "| Record | What it holds | Subcategories | Metrics computed from it |", "|---|---|---|---|"]
     for r in records:
         subs = sorted({l["subcategory_id"] for l in record_links if l["record_id"] == r["id"]}, key=order.get)
@@ -208,7 +208,7 @@ def eu_act(metrics):
     out = [START, "", f"{len(links)} links from {len({i for i in items if i.startswith('M')})} metrics and {len({i for i in items if i.startswith('E')})} evidence records "
            f"to {len({l['provision'] for l in links})} provisions in {len(by_art)} articles. "
            f"By role: {roles['provider']} provider, {roles['deployer']} deployer. "
-           f"By risk tier: {tiers['high_risk']} high-risk, {tiers['gpai']} general-purpose AI model, {tiers['gpai_systemic_risk']} general-purpose AI model with systemic risk.", "",
+           f"By risk tier: {tiers['high_risk']} high-risk, {tiers['all_ai_systems']} every AI system, {tiers['gpai']} general-purpose AI model, {tiers['gpai_systemic_risk']} general-purpose AI model with systemic risk.", "",
            "### Coverage by article", "",
            "Article titles are taken from the consolidated text. An item in **bold** is primary evidence for at least one provision of the article.", "",
            "| Article | Title | Applies from | Role | Provisions | Items linked |", "|---|---|---|---|---|---|"]

@@ -24,10 +24,10 @@ Status: **available** · **next** (the next batch being built) · **planned**. N
 
 | Item | What it does | Status |
 |---|---|---|
-| [**Metric catalog data**](data/) | The toolkit's 54 metrics as one data file, each placed in an area of the AI system, tagged with the trustworthiness characteristic it gives evidence for, as defined by NIST (the US National Institute of Standards and Technology), and with how it is measured. Beside them, 5 evidence records: the logs and registers a system has to keep, which are not metrics | **available** |
+| [**Metric catalog data**](data/) | The toolkit's 57 metrics as one data file, each placed in an area of the AI system, tagged with the trustworthiness characteristic it gives evidence for, as defined by NIST (the US National Institute of Standards and Technology), and with how it is measured. Beside them, 10 evidence records: the logs, registers and documents a system has to keep, which are not metrics | **available** |
 | [**NIST AI RMF crosswalk**](crosswalk/) | Maps the metrics to NIST's AI Risk Management Framework (AI RMF 1.0) and its four functions (Govern, Map, Measure, Manage) and shows where the framework asks for evidence no metric provides | **available** |
 | [**NIST Generative AI Profile crosswalk**](crosswalk/nist-genai-profile-crosswalk.md) | Maps the metrics to the 212 actions NIST's Generative AI Profile (AI 600-1) suggests for twelve risks of generative systems, such as confabulation and harmful content, and shows which of those risks no metric speaks to | **available** |
-| [**EU AI Act crosswalk**](crosswalk/eu-ai-act-crosswalk.md) | Maps the metrics, and the records a system has to keep, to the duties of the European Union's AI Act as amended in 2026, by role (provider or deployer) and risk tier, quoting each provision from the official text. It records when each duty applies, and shows which duties call for a record or a metric the toolkit does not have yet | **available** |
+| [**EU AI Act crosswalk**](crosswalk/eu-ai-act-crosswalk.md) | Maps the metrics, and the records a system has to keep, to the duties of the European Union's AI Act as amended in 2026, by role (provider or deployer) and risk tier, quoting each provision from the official text. It records when each duty applies, and shows which duties call for a metric the toolkit does not have yet | **available** |
 | [**Data quality dimensions for AI**](data-quality/) | Starts from the six classic dimensions (accuracy, completeness, uniqueness, consistency, timeliness, validity), shows what each becomes when the system's output is generated and which metrics give evidence for it, and adds the one AI needs: whether the data represents the people the system is used on | **available** |
 | [**Data trust score and Trust Tiers**](data-quality/trust-tiers.md) | A design for deciding every day whether a dataset is fit to feed reporting and AI: a score from five signals, tiers with hard conditions, an agreed escalation path when trust drops, a daily exception view and a leadership risk-indicator view, with a [worked example on synthetic data](data-quality/example/). Not yet run on real data | **available** (design) |
 | [**Metrics and business goals**](business-goals/) | Starts from the questions the people who fund a system ask, links each to the metrics that answer it, and turns them into a scorecard with an owner, a target and a review cadence per metric, with a labeled fictional example | **available** |
@@ -37,7 +37,7 @@ Status: **available** · **next** (the next batch being built) · **planned**. N
 
 | Item | What it does | Status |
 |---|---|---|
-| Privacy gate | Rules or an AI model as the check that keeps personal data out of a workflow: what each can prove to an auditor, and what each misses | planned |
+| [**Privacy gate**](use-cases/privacy-gate/) | Fixed rules or an AI model as the check that keeps personal data out of a workflow: what each can prove to an auditor. The rules are scored on the requests they were written for and on new ones, with the code and both sets of requests to run it again | **available** |
 | AI-driven search | When a search system writes the answer itself, clicks stop measuring relevance. Information need satisfaction as the replacement, and how to rate it | planned |
 | Prompt evaluation | What the [Prompt Portfolio](https://github.com/luispsalas/prompt-portfolio) measures when it tests a prompt on a fixed set, read as observability practice | planned |
 | Retrieval pipeline | Retrieval quality and run logs for a local document question-answering pipeline, tested end to end | planned |
@@ -46,9 +46,9 @@ Status: **available** · **next** (the next batch being built) · **planned**. N
 
 ## What this does not do (read first)
 
-- **It is not a compliance checklist, and it is not legal advice.** The crosswalks show where metrics can supply evidence. Metrics reach 29 of the NIST framework's 72 subcategories and 51 of the Generative AI Profile's 212 suggested actions, and meeting either takes policies, roles and documentation as well. The EU AI Act crosswalk links items to 27 provisions of the Act and gives no verdict on whether any system complies.
+- **It is not a compliance checklist, and it is not legal advice.** The crosswalks show where metrics can supply evidence. Metrics reach 30 of the NIST framework's 72 subcategories and 52 of the Generative AI Profile's 212 suggested actions, and meeting either takes policies, roles and documentation as well. The EU AI Act crosswalk links items to 40 provisions of the Act and gives no verdict on whether any system complies.
 - **The use cases are small.** Most run on a lab built for this purpose, not on a production system, and each will say so with its sample size.
-- **The metrics were checked against research and tools as of October and November 2026.** All 54 have an audit result with its sources ([`data/metric-audit.csv`](data/metric-audit.csv)). Tools in this area change quickly, so each row's date matters. Beyond NIST's AI RMF 1.0, its Generative AI Profile and the EU AI Act, alignment with other standards is still planned.
+- **The metrics were checked against research and tools as of October to December 2026.** All 57 have an audit result with its sources ([`data/metric-audit.csv`](data/metric-audit.csv)). Tools in this area change quickly, so each row's date matters. Beyond NIST's AI RMF 1.0, its Generative AI Profile and the EU AI Act, alignment with other standards is still planned.
 
 ## Why it matters
 
@@ -71,12 +71,13 @@ Python 3, standard library only. The data is plain CSV, so it opens in any sprea
 ## Repository map
 
 ```
-data/       metrics.csv (54 metrics), evidence-records.csv (5 records), areas.csv (6 areas), business-questions.csv (17 questions), metric-audit.csv, nist-ai-rmf.csv (72 subcategories),
+data/       metrics.csv (57 metrics), evidence-records.csv (10 records), areas.csv (6 areas), business-questions.csv (17 questions), metric-audit.csv, nist-ai-rmf.csv (72 subcategories),
             nist-genai-profile-risks.csv (12 risks), nist-genai-profile-actions.csv (212 suggested actions), eu-ai-act-application-dates.csv
 business-goals/  questions to metrics to scorecard: a README, the generated scorecard template and the Atlas example
 data-quality/  data quality dimensions for AI, the Trust Tiers design and its synthetic worked example
 crosswalk/  the NIST AI RMF crosswalk (README), the NIST Generative AI Profile crosswalk and the EU AI Act crosswalk: for each, one CSV of links and a page with findings; plus the links from evidence records to the NIST framework
 sources/    the NIST AI RMF 1.0, its Playbook, the Generative AI Profile and the EU AI Act with its 2026 amendment, with citations and how their text was checked, and the registry of every source cited
+use-cases/  privacy-gate: the page, the gate's code and two sets of synthetic requests
 tools/      check_data.py (32 rules) and its tests, the two NIST extractors, the summary and scorecard generators, the Trust Tiers example generator
 assets/     the banner
 ```
@@ -91,4 +92,4 @@ From the [Applied AI Concepts](https://luispsalas.github.io/applied-ai-concepts/
 
 ## License
 
-Code (`tools/`): [MIT](LICENSE). Documents, data and examples: [CC BY 4.0](LICENSE-docs). © 2026 Luis P. Salas.
+Code (`tools/` and the scripts in `use-cases/`): [MIT](LICENSE). Documents, data and examples: [CC BY 4.0](LICENSE-docs). © 2026 Luis P. Salas.
