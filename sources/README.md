@@ -88,6 +88,19 @@ Primary documents this toolkit quotes or maps against, kept here so every claim 
 
 **Reuse.** The EUR-Lex legal notice allows legal documents published in EUR-Lex to be reused under Commission Decision 2011/833/EU. It licenses consolidated texts under Creative Commons Attribution 4.0 (CC BY 4.0), with an acknowledgment of the source and an indication of any changes. The source is EUR-Lex and the Publications Office of the European Union, and the files here are kept unchanged.
 
+## Code of Practice and GDPR
+
+| | |
+|---|---|
+| **Files** | The Code's [Transparency](eu-gpai-code-transparency.pdf) (S163), [Copyright](eu-gpai-code-copyright.pdf) (S164) and [Safety and Security](eu-gpai-code-safety.pdf) (S165) chapters and its [Model Documentation Form](eu-gpai-code-model-documentation-form.docx) (S166), each with a `.txt` copy of its text for searching · [`eu-gdpr-2016-679.xhtml`](eu-gdpr-2016-679.xhtml) (the GDPR as published, S167) · [`eu-gdpr-consolidated-2016-05-04.xhtml`](eu-gdpr-consolidated-2016-05-04.xhtml) (its consolidated text) |
+| **Downloaded from** | The Code: the European Commission's [Code of Practice page](https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai). The GDPR: the Publications Office of the EU, CELEX 32016R0679 and 02016R0679-20160504. All on December 25, 2026 |
+| **SHA-256** | Transparency `407e3a0a66327847a4bddb811fe619c8a588892ec451d23435d06485c20a4cf8` · Copyright `cdb3c117e8e51282ab61fad8af9d5cd1acaf1773a5eadce178c3d10498ca864a` · Safety and Security `d879f9b54c6068aae57ebaead9d90ddaa46f2503312b9185367a724fa8da2f4a` · form `c9319ab941744155040e4ceeddbf189efb69d6c4f063453d208eac8e2f691a6f` · GDPR `962539af03738bf552319ff4ce42d69e5f95a576307c4dfed7bf87e81b646b9d` · consolidated `a681ff22f32f125749af6e96947224369efc132edb8a95b12637e357df1056de` |
+| **Used by** | The [Code of Practice and GDPR links](../crosswalk/eu-code-and-gdpr-crosswalk.md). `tools/check_data.py` searches the text files to confirm quotations |
+
+**Status of these versions.** The Code was published on July 10, 2025, and the Commission's page, last updated on December 7, 2026, still offers that text. The Commission and the AI Board have confirmed it as an adequate voluntary tool for showing compliance. On December 25, 2026 the Publications Office listed one consolidated version of the GDPR, dated May 4, 2016. A proposal to amend the GDPR (S168) was still being negotiated.
+
+**Reuse.** The Commission's [legal notice](https://digital-strategy.ec.europa.eu/en/pages/legal-notice) licenses content the EU owns on that website under Creative Commons Attribution 4.0 (CC BY 4.0) unless otherwise indicated, and the Code's files carry no other notice. Credit: *Code of Practice for General-Purpose AI Models*, European Union. The PDF, Word and GDPR files are unchanged. The `.txt` files hold only the extracted text. The GDPR is reused on the same terms as [the AI Act](#eu-ai-act).
+
 ## Sources for the data quality pages
 
 The [data quality dimensions](../data-quality/) and [Trust Tiers](../data-quality/trust-tiers.md) pages cite S73 to S80, S130 and S131. Their texts are not kept here, because most of them are not published under terms that allow a copy. Every quotation on those pages was checked word for word against a copy read on November 11, 2026, except where a later date is given:

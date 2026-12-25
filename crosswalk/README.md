@@ -138,14 +138,14 @@ Logs, registers and documents that give evidence without being metrics. A subcat
 | E07 Impact assessment | For each use of an AI system: the process it is used in, who is affected and how they could be harmed, the human oversight in place, and what happens if a harm occurs | ~~GOVERN 4.2~~ · ~~MAP 5.1~~ | none |
 | E08 AI system inventory | Every AI system the organization builds or uses: its owner, purpose, risk level, status, version, and whether it had to be registered with an authority and was | ~~GOVERN 1.6~~ | M54 · M55 · M57 |
 | E09 Monitoring plan | For each system in use: which metrics are watched, where the data comes from, how often each is reviewed and by whom, and what value triggers action | GOVERN 1.5 · MANAGE 4.1 | M54 |
-| E10 Incident register | For each incident or near miss: what happened, when someone became aware of it, its severity, who was affected, what was reported to whom and by which deadline, the cause and the correction | ~~GOVERN 4.3~~ · MANAGE 4.3 | M58 |
+| E10 Incident register | For each incident or near miss: what happened, when someone became aware of it (one time for each report owed, since each deadline can count from a different moment), its severity, who was affected, what was reported to whom and by which deadline, the cause and the correction | ~~GOVERN 4.3~~ · MANAGE 4.3 | M58 |
 
 <!-- END GENERATED -->
 
 ## Related
 
 - [NIST Generative AI Profile crosswalk](nist-genai-profile-crosswalk.md): the same metrics mapped to the Profile's 212 suggested actions and 12 risks
-- [EU AI Act crosswalk](eu-ai-act-crosswalk.md): the metrics and evidence records mapped to the duties of the EU AI Act
+- [EU AI Act crosswalk](eu-ai-act-crosswalk.md): the metrics and evidence records mapped to the duties of the EU AI Act, with a [second page](eu-code-and-gdpr-crosswalk.md) for the Code of Practice and the GDPR
 - [ISO/IEC standards](iso-iec-standards.md): the metrics and evidence records linked to the clauses of ISO/IEC 42001 through this crosswalk, and the status of the quality models
 - [`../data/`](../data/): the metrics and the framework text this crosswalk joins
 - [`../sources/`](../sources/): the NIST AI RMF 1.0 PDF, its citation and how its text was checked

@@ -10,8 +10,8 @@ It sits beside the [NIST AI RMF crosswalk](README.md) and the [NIST Generative A
 
 - **It is not legal advice and gives no compliance verdict.** A link says an item can supply evidence for a duty. Whether a system is high-risk, which role an organization plays, and whether a duty is met are legal questions for the system at hand. Most duties linked here also ask for a process, a document or a decision that no number shows.
 - **It is one person's mapping.** Every link is a judgment written with its reason. The uncertain ones are marked and [listed at the end](#summary-tables). No independent reviewer and no lawyer has checked them.
-- **It covers the Act only.** Two related texts are left for later: the General-Purpose AI Code of Practice, on which providers of general-purpose models may rely to show they meet Articles 53 and 55, and the General Data Protection Regulation (GDPR), which bears on the two metrics that detect personal data (M27 and M28).
-- **Most duties are for high-risk systems, and the rules that decide which systems those are do not apply yet.** 53 of the 61 links are to duties for high-risk systems. 41 of them apply from December 2, 2027 or August 2, 2028, depending on how the system is classified. The other 12 have an earlier date in the Act, [discussed below](#findings). Until the classification rules apply, read these links as the evidence that will be asked for.
+- **It covers the Act only.** Two related texts have [their own page](eu-code-and-gdpr-crosswalk.md): the General-Purpose AI Code of Practice, on which providers of general-purpose models may rely to show they meet Articles 53 and 55, and the General Data Protection Regulation (GDPR).
+- **Most duties are for high-risk systems, and the rules that decide which systems those are do not apply yet.** 53 of the 63 links are to duties for high-risk systems. 41 of them apply from December 2, 2027 or August 2, 2028, depending on how the system is classified. The other 12 have an earlier date in the Act, [discussed below](#findings). Until the classification rules apply, read these links as the evidence that will be asked for.
 - **It reflects the Act as amended up to July 27, 2026.** The Act will be amended again and supplemented by guidelines, standards and implementing acts. A change to any of them can change a link.
 
 ## How to read it
@@ -39,7 +39,7 @@ To find the evidence for a duty, filter the CSV by `provision`. To find what an 
 2. **Quoting.** Quotes are copied from the consolidated text, because that is the text in force read as a whole. The consolidated text has no legal effect, so every quote must also appear word for word in the authentic act named in `basis`. `tools/check_data.py` checks both, and also checks that the quote sits inside the article the link names.
 3. **Dates.** The application date of each part of the Act is recorded once, in `data/eu-ai-act-application-dates.csv`, with the words of Article 113 that set it. The checker confirms that the date in each quote matches the date in its row, and derives each link's `applies_from` from that table, so a date is never typed twice.
 4. **Linking.** Each metric and record was read against the articles of the Act that ask for something measurable or recorded: AI literacy (Article 4), the duties for high-risk systems (Articles 9 to 27), registration (Article 49), post-market monitoring (Article 72), serious incidents (Article 73), transparency (Article 50) and the duties for general-purpose models (Articles 53 and 55). A link was recorded only where the item's output is something the duty would use.
-5. The first version of this crosswalk, published on December 5, 2026, found duties the toolkit had nothing to link to. Five evidence records (E06 to E10) and two metrics (M57 and M58) were added on December 24, 2026 for the ones that ask for something recorded or countable. Links from three more metrics (M59 to M61) followed the same day.
+5. The first version of this crosswalk, published on December 5, 2026, found duties the toolkit had nothing to link to. Five evidence records (E06 to E10) and two metrics (M57 and M58) were added on December 24, 2026 for the ones that ask for something recorded or countable. Links from three more metrics (M59 to M61) followed the same day. Reading the Code of Practice on December 25 showed two links that were missing, to incident reporting under Article 55(1)(c), and one that needed marking as uncertain.
 6. The tables below are generated from the CSV files by `tools/build_crosswalk_summary.py`.
 
 ## Findings
@@ -53,7 +53,7 @@ To find the evidence for a duty, filter the CSV by `provision`. To find what an 
 - **Marking synthetic content (Article 50(2)).** Providers of systems that generate audio, images, video or text have to have the output marked in a machine-readable format, so that it can be detected as artificially generated. How reliably that marking is detected is measurable, and is already on the list of candidates from the Generative AI Profile crosswalk. Under Article 111(4), added in 2026, systems placed on the market before August 2, 2026 have until December 2, 2026 to comply.
 - **Feedback loops (Article 15(4)).** Systems that keep learning after release have to guard against biased outputs feeding back into their own training. No metric measures that.
 - **Data poisoning and model evasion (Article 15(5)).** The catalog measures prompt injection (M13), which the link covers, but no other attack named in the paragraph.
-- **Copyright (Article 53(1)(c)).** Providers of general-purpose models need a copyright policy. That is a record, not a metric, and it is outside what this toolkit covers.
+- **Copyright (Article 53(1)(c)).** Providers of general-purpose models need a copyright policy. That is a record, and it is outside what this toolkit covers. One part of it can be measured: the Code of Practice asks for safeguards against reproducing protected works, which verbatim reproduction (M69) [helps to test](eu-code-and-gdpr-crosswalk.md).
 
 **AI literacy is owed for every AI system.** Article 4 has applied since February 2, 2025 and is not limited to high-risk systems. The 2024 text asked providers and deployers to ensure a sufficient level of literacy. The 2026 amendment changed that to taking measures that support its development, and says no specific level has to be guaranteed. Training coverage (M57) counts how far one such measure has reached, so its links are supporting.
 
@@ -69,7 +69,7 @@ To find the evidence for a duty, filter the CSV by `provision`. To find what an 
 
 <!-- GENERATED: do not edit by hand -->
 
-61 links from 30 metrics and 10 evidence records to 40 provisions in 18 articles. By role: 51 provider, 10 deployer. By risk tier: 53 high-risk, 2 every AI system, 3 general-purpose AI model, 3 general-purpose AI model with systemic risk.
+63 links from 30 metrics and 10 evidence records to 41 provisions in 18 articles. By role: 53 provider, 10 deployer. By risk tier: 53 high-risk, 2 every AI system, 3 general-purpose AI model, 5 general-purpose AI model with systemic risk.
 
 ### Coverage by article
 
@@ -92,7 +92,7 @@ Article titles are taken from the consolidated text. An item in **bold** is prim
 | 27 | Fundamental rights impact assessment for high-risk AI systems | 2027-12-02 or 2028-08-02 | deployer | 27(1) · 27(2) | **E07 Impact assessment** |
 | 49 | Registration | 2026-08-02 | provider · deployer | 49(1) · 49(3) | E08 AI system inventory |
 | 53 | Obligations for providers of general-purpose AI models | 2025-08-02 | provider | 53(1)(a) · 53(1)(d) | M09 Answer Correctness · M31 Lineage Coverage · M59 Energy per Request |
-| 55 | Obligations of providers of general-purpose AI models with systemic risk | 2025-08-02 | provider | 55(1)(a) · 55(1)(d) | M13 Prompt Injection Detection Rate · M16 Safety Violation Rate |
+| 55 | Obligations of providers of general-purpose AI models with systemic risk | 2025-08-02 | provider | 55(1)(a) · 55(1)(c) · 55(1)(d) | M13 Prompt Injection Detection Rate · M16 Safety Violation Rate · M58 Incident Reporting Timeliness · E10 Incident register |
 | 72 | Post-market monitoring by providers and post-market monitoring plan for high-risk AI systems | 2026-08-02 | provider | 72(1) · 72(2) · 72(3) | M23 Agent Handoff Success Rate · **M33 Model Drift Score** · M36 Error Rate · **E09 Monitoring plan** |
 | 73 | Reporting of serious incidents | 2026-08-02 | provider | 73(1) · 73(2) · 73(3) · 73(4) · 73(6) | **M58 Incident Reporting Timeliness** · E10 Incident register |
 
@@ -108,7 +108,7 @@ Each row quotes Article 113 of the Act, in its 2024 text or as amended in 2026, 
 | 51 to 56 | 2025-08-02 | Chapter V (general-purpose AI models) | S73 |
 | 40 to 50, 72 to 94 | 2026-08-02 | Every provision not given another date, including Chapter III, Section 5 (standards, conformity assessment, registration), Article 50 (Chapter IV) and Chapter IX (post-market monitoring, serious incidents, market surveillance) | S73 |
 
-### Uncertain calls (7 of 61 links)
+### Uncertain calls (8 of 63 links)
 
 | Item | Provision | Relation | Why it is uncertain |
 |---|---|---|---|
@@ -118,12 +118,14 @@ Each row quotes Article 113 of the Act, in its 2024 text or as amended in 2026, 
 | M52 Corpus Freshness | Art. 26(4) | supporting | If a retrieval corpus the deployer controls counts as input data, its age is a sign of whether it is still relevant. |
 | M23 Agent Handoff Success Rate | Art. 72(2) | supporting | Handoff success between agents is one measurable part of how a system interacts with other AI systems. |
 | M31 Lineage Coverage | Art. 53(1)(d) | supporting | Lineage that reaches the training data is what a summary of training content would be drawn from. |
+| M13 Prompt Injection Detection Rate | Art. 55(1)(d) | supporting | Recital 115 counts the circumvention of safety measures under this duty, which injection can be. The Code of Practice reads the duty more narrowly, as keeping the model from being released, accessed or stolen. |
 | M59 Energy per Request | Art. 53(1)(a) | supporting | Annex XI, which this paragraph refers to, asks for the known or estimated energy consumption of the model. It is listed with the details of training, and this metric measures use, so it can supply only part of the figure. |
 
 <!-- END GENERATED -->
 
 ## Related
 
+- [Code of Practice and GDPR links](eu-code-and-gdpr-crosswalk.md): the two European texts that sit beside the Act
 - [NIST AI RMF crosswalk](README.md) and [NIST Generative AI Profile crosswalk](nist-genai-profile-crosswalk.md): the same metrics mapped to NIST's voluntary guidance
 - [`../data/`](../data/): the metrics and evidence records this crosswalk links
 - [`../sources/`](../sources/#eu-ai-act): the Act, its amendment and the consolidated text, with how they were checked

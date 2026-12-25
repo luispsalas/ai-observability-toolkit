@@ -24,7 +24,11 @@ FILES = ["README.md", "data/metrics.csv", "data/areas.csv", "data/nist-ai-rmf.cs
          "data/eu-ai-act-application-dates.csv", "crosswalk/eu-ai-act-crosswalk.csv",
          "data/iso-42001-clauses.csv", "crosswalk/iso-42001-crosswalk.csv",
          "sources/eu-ai-act-2024-1689.xhtml", "sources/eu-digital-omnibus-2026-1744.xhtml",
-         "sources/eu-ai-act-consolidated-2026-07-27.xhtml"]
+         "sources/eu-ai-act-consolidated-2026-07-27.xhtml",
+         "crosswalk/eu-code-and-gdpr-crosswalk.csv", "sources/eu-gpai-code-transparency.txt",
+         "sources/eu-gpai-code-copyright.txt", "sources/eu-gpai-code-safety.txt",
+         "sources/eu-gpai-code-model-documentation-form.txt",
+         "sources/eu-gdpr-2016-679.xhtml", "sources/eu-gdpr-consolidated-2016-05-04.xhtml"]
 
 
 def edit_rows(name, change):
@@ -96,6 +100,7 @@ FAULTS = {
              edit_rows("nist-genai-profile-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              edit_rows("eu-ai-act-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              edit_rows("iso-42001-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
+             edit_rows("eu-code-and-gdpr-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              edit_rows("metric-audit.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == LAST]])(d),
              drop_metric_from_questions(LAST)(d),
              edit_rows("evidence-records.csv", lambda r: [x.__setitem__(5, ";".join(i for i in x[5].split(";") if i != LAST)) for x in r[1:]])(d),
@@ -106,6 +111,7 @@ FAULTS = {
              edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [x.__setitem__(0, "M01") for x in r if x[0] == "M13"])(d),
              edit_rows("nist-genai-profile-crosswalk.csv", lambda r: [x.__setitem__(0, "M01") for x in r if x[0] == "M13"])(d),
              edit_rows("eu-ai-act-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M13"]])(d),
+             edit_rows("eu-code-and-gdpr-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M13"]])(d),
              edit_rows("metric-audit.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M13"]])(d),
              drop_metric_from_questions("M13")(d))),
     "r05": ("a duplicated name", set_cell("metrics.csv", 3, "name", "context precision")),
@@ -148,6 +154,8 @@ FAULTS = {
              lambda r: [x.__setitem__(1, "Art. 13(1)") for x in r if x[0] == "M42" and x[1] == "Art. 12(1)"])),
     "r33": ("a link routed through a subcategory the public crosswalk does not map to that clause", edit_rows("iso-42001-crosswalk.csv",
              lambda r: [x.__setitem__(2, "MEASURE 2.3") for x in r if x[0] == "M18" and x[1] == "9.1"])),
+    "r35": ("a Code of Practice link moved to a measure that does not hold its quote", edit_rows("eu-code-and-gdpr-crosswalk.csv",
+             lambda r: [x.__setitem__(2, "Measure 9.2") for x in r if x[0] == "M58" and x[2] == "Measure 9.3"])),
     "r34": ("a planned item marked available without updating the README's count", edit_text("README.md", "| planned |", "| **available** |")),
     "r16": ("a metric's only link deleted", edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M11"]])),
 }

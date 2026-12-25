@@ -53,6 +53,15 @@ EU_ACTS = {
     "S89": "sources/eu-digital-omnibus-2026-1744.xhtml",
 }
 EU_CONSOLIDATED = "sources/eu-ai-act-consolidated-2026-07-27.xhtml"
+GPAI_CODE = {
+    "S163": "sources/eu-gpai-code-transparency.txt",
+    "S164": "sources/eu-gpai-code-copyright.txt",
+    "S165": "sources/eu-gpai-code-safety.txt",
+    "S166": "sources/eu-gpai-code-model-documentation-form.txt",
+}
+GDPR = "S167"
+GDPR_ACT, GDPR_CONSOLIDATED = "sources/eu-gdpr-2016-679.xhtml", "sources/eu-gdpr-consolidated-2016-05-04.xhtml"
+CODE_GDPR_COLUMNS = ["item_id", "source", "provision", "act_duty", "relation", "uncertain", "rationale", "basis_quote"]
 EU_DATE_COLUMNS = ["id", "articles", "applies_from", "scope", "basis", "basis_quote"]
 EU_LINK_COLUMNS = ["item_id", "provision", "role", "risk_tier", "applies_from", "relation", "uncertain",
                    "rationale", "basis", "basis_quote"]
@@ -299,6 +308,17 @@ def _eu_articles(raw):
     for k, m in enumerate(heads):
         end = heads[k + 1].start() if k + 1 < len(heads) else len(raw)
         out[m.group(1)] = _xhtml_text(raw[m.end():end])
+    return out
+
+
+def _code_sections(raw, form=False):
+    """Section name -> text. Chapters are cut at each Commitment, Measure and Appendix heading; the form at each field label."""
+    pattern = r"^[ \t]*([A-Z][^\n:]{4,80}):[ \t]*$" if form else r"^\f?((?:Commitment|Measure|Appendix) \d+(?:\.\d+)*)\b(?=[ \t]+[A-Z])"
+    heads = list(re.finditer(pattern, raw, re.M))
+    out = {}
+    for k, m in enumerate(heads):
+        end = heads[k + 1].start() if k + 1 < len(heads) else len(raw)
+        out.setdefault(("Form, " if form else "") + _ws(m.group(1)), _ws(raw[m.end():end]))
     return out
 
 
@@ -769,6 +789,46 @@ def r34_readme_item_count(d):
         yield f"README.md says {said.group(0).strip()!r}, but its tables list {ready} available of {len(status)}"
 
 
+def r35_eu_code_and_gdpr_crosswalk(d):
+    """Every Code of Practice and GDPR link names a real item and section, quotes that section word for word
+    (the GDPR in both the authentic act and the consolidated text), and a Code link names an article of the Act that is in force."""
+    if d["cgh"] != CODE_GDPR_COLUMNS:
+        yield f"eu-code-and-gdpr-crosswalk.csv header is {d['cgh']}, expected {CODE_GDPR_COLUMNS}"
+        return
+    if not d["cg"]:
+        yield "eu-code-and-gdpr-crosswalk.csv has no links"
+    items = {r.get("id") for r in d["m"]} | {r.get("id") for r in d["er"]}
+    seen = set()
+    for i, r in enumerate(d["cg"], 2):
+        where, src, prov, quote = f"eu-code-and-gdpr-crosswalk line {i}", r["source"], r["provision"], _ws(r["basis_quote"])
+        if r["item_id"] not in items:
+            yield f"{where}: {r['item_id']!r} is not a metric or an evidence record"
+        if src == GDPR:
+            m = re.fullmatch(r"Art\. (\d+)(\(\w+\))+", prov)
+            text = d["gdpr_articles"].get(m.group(1), "") if m else ""
+            if quote not in d["gdpr_act"]:
+                yield f"{where}: the quote is not word for word in the GDPR as published"
+            if r["act_duty"]:
+                yield f"{where}: a GDPR link names no duty of the AI Act"
+        else:
+            text = d["code"].get(src, {}).get(prov, "")
+            m = re.fullmatch(r"Art\. (\d+)(\(\w+\))+", r["act_duty"])
+            if not m or m.group(1) not in d["eu_articles"]:
+                yield f"{where}: act_duty {r['act_duty']!r} names no article of the Act in force"
+        if not text:
+            yield f"{where}: {prov!r} is not a section of {src}"
+        elif not quote or quote not in text:
+            yield f"{where}: the quote is not word for word in {prov} of {src}"
+        if r["relation"] not in ("primary", "supporting") or r["uncertain"] not in ("yes", "no"):
+            yield f"{where}: relation {r['relation']!r} or uncertain {r['uncertain']!r} is not allowed"
+        if not r["rationale"].strip():
+            yield f"{where}: rationale is blank"
+        key = (r["item_id"], src, prov)
+        if key in seen:
+            yield f"{where}: {r['item_id']} is linked to {prov} twice"
+        seen.add(key)
+
+
 RULES = {f.__name__.split("_")[0]: f for f in (
     r01_headers, r02_row_counts, r03_row_width, r04_ids, r05_unique_names, r06_required_fields,
     r07_area_known, r08_goal_and_tier, r09_areas_used_or_known_gaps, r10_toolkit_use_cases, r11_clean_whitespace,
@@ -777,7 +837,7 @@ RULES = {f.__name__.split("_")[0]: f for f in (
     r21_metric_audit, r22_sources_registry, r23_business_questions, r24_scorecard_template, r25_atlas_example,
     r26_profile_tables, r27_profile_crosswalk, r28_wording_only_primary,
     r29_evidence_records, r30_evidence_record_links, r31_eu_application_dates, r32_eu_ai_act_crosswalk, r33_iso_42001_crosswalk,
-    r34_readme_item_count,
+    r34_readme_item_count, r35_eu_code_and_gdpr_crosswalk,
 )}
 
 
@@ -803,6 +863,10 @@ def check(root, disabled=()):
     d["euh"], d["eu"] = read(root / "crosswalk/eu-ai-act-crosswalk.csv")
     d["ich"], d["ic"] = read(root / "data/iso-42001-clauses.csv")
     d["ixh"], d["ix"] = read(root / "crosswalk/iso-42001-crosswalk.csv")
+    d["cgh"], d["cg"] = read(root / "crosswalk/eu-code-and-gdpr-crosswalk.csv")
+    d["code"] = {k: _code_sections((root / v).read_text(encoding="utf-8"), form=k == "S166") for k, v in GPAI_CODE.items()}
+    d["gdpr_act"] = _xhtml_text((root / GDPR_ACT).read_text(encoding="utf-8"))
+    d["gdpr_articles"] = _eu_articles((root / GDPR_CONSOLIDATED).read_text(encoding="utf-8"))
     d["readme"] = (root / "README.md").read_text(encoding="utf-8")
     d["eu_acts"] = {k: _xhtml_text((root / v).read_text(encoding="utf-8")) for k, v in EU_ACTS.items()}
     consolidated = (root / EU_CONSOLIDATED).read_text(encoding="utf-8")

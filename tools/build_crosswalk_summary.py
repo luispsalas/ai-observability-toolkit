@@ -1,6 +1,7 @@
 """Generate the summary tables of the crosswalks from the CSV files:
 crosswalk/README.md (AI RMF 1.0), crosswalk/nist-genai-profile-crosswalk.md
-(Generative AI Profile, AI 600-1), crosswalk/eu-ai-act-crosswalk.md (EU AI Act) and
+(Generative AI Profile, AI 600-1), crosswalk/eu-ai-act-crosswalk.md (EU AI Act),
+crosswalk/eu-code-and-gdpr-crosswalk.md (Code of Practice and GDPR) and
 crosswalk/iso-iec-standards.md (ISO/IEC 42001).
 
 Rewrites only the text between the two GENERATED markers in each file, so the
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "crosswalk/README.md"
 PROFILE = ROOT / "crosswalk/nist-genai-profile-crosswalk.md"
 EU_PAGE = ROOT / "crosswalk/eu-ai-act-crosswalk.md"
+CODE_GDPR_PAGE = ROOT / "crosswalk/eu-code-and-gdpr-crosswalk.md"
 ISO_PAGE = ROOT / "crosswalk/iso-iec-standards.md"
 START, END = "<!-- GENERATED: do not edit by hand -->", "<!-- END GENERATED -->"
 FUNCTIONS = ["GOVERN", "MAP", "MEASURE", "MANAGE"]
@@ -91,6 +93,7 @@ def main():
     print(f"AI RMF summary written: {len(links)} links, {total['none']} subcategories with no metric, {len(unc)} uncertain calls")
     profile(metrics, nist, links)
     eu_act(metrics)
+    eu_code_and_gdpr(metrics)
     iso_42001(metrics)
 
 
@@ -237,6 +240,22 @@ def eu_act(metrics):
     write(EU_PAGE, out)
     print(f"EU AI Act summary written: {len(links)} links to {len(by_art)} articles, {len(unc)} uncertain calls")
 
+
+def eu_code_and_gdpr(metrics):
+    names = {**metrics, **{r["id"]: r["name"] for r in rows("data/evidence-records.csv")}}
+    links = rows("crosswalk/eu-code-and-gdpr-crosswalk.csv")
+    chapter = {"S163": "Transparency", "S164": "Copyright", "S165": "Safety and Security", "S166": "Transparency"}
+    code = [l for l in links if l["source"] != check_data.GDPR]
+    gdpr = [l for l in links if l["source"] == check_data.GDPR]
+    mark = lambda l: l["relation"] + (", uncertain" if l["uncertain"] == "yes" else "")
+    out = [START, "", f"### Code of Practice ({len(code)} links)", "",
+           "| Chapter | Section | Duty in the Act | Item | Relation | Why |", "|---|---|---|---|---|---|"]
+    out += [f"| {chapter[l['source']]} | {l['provision']} | {l['act_duty']} | {l['item_id']} {names[l['item_id']]} | {mark(l)} | {l['rationale']} |" for l in code]
+    out += ["", f"### GDPR ({len(gdpr)} links)", "", "| Provision | Item | Relation | Why |", "|---|---|---|---|"]
+    out += [f"| {l['provision']} | {l['item_id']} {names[l['item_id']]} | {mark(l)} | {l['rationale']} |" for l in gdpr]
+    out += ["", END]
+    write(CODE_GDPR_PAGE, out)
+    print(f"Code of Practice and GDPR summary written: {len(code)} and {len(gdpr)} links")
 
 
 def iso_42001(metrics):
