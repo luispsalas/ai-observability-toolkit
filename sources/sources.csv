@@ -116,3 +116,13 @@ S114,ISO Open Data: deliverables metadata,International Organization for Standar
 S115,ISO/IEC 42006:2025 Information technology: Artificial intelligence: Requirements for bodies providing audit and certification of artificial intelligence management systems,ISO/IEC JTC 1/SC 42,2025,ISO/IEC 42006:2025 (scope only),https://www.iso.org/standard/44546.html,standard
 S116,ISO/IEC 25059:2023 Software engineering: Systems and software Quality Requirements and Evaluation (SQuaRE): Quality model for AI systems,ISO/IEC JTC 1/SC 42,2023,ISO/IEC 25059:2023 (scope only),https://www.iso.org/standard/80655.html,standard
 S117,ISO/IEC 5259-2:2024 Artificial intelligence: Data quality for analytics and machine learning (ML): Part 2: Data quality measures,ISO/IEC JTC 1/SC 42,2024,ISO/IEC 5259-2:2024 (scope only),https://www.iso.org/standard/81860.html,standard
+S118,Accurately interpreting clickthrough data as implicit feedback,Thorsten Joachims et al.,2005,doi:10.1145/1076034.1076063,https://doi.org/10.1145/1076034.1076063,paper
+S119,Good abandonment in mobile and PC internet search,Jane Li et al.,2009,doi:10.1145/1571941.1571951,https://doi.org/10.1145/1571941.1571951,paper
+S120,Measuring User Success in Randomized Search Experiments: Interpreting Good Abandonment in Generative AI Search,Minha Hwang et al.,2026,arXiv:2611.01582,https://arxiv.org/abs/2611.01582,preprint
+S121,AI in Search Reduces Publisher Referrals Without Improving User Experience: Experimental Evidence,Stephanie T. Wang et al.,2026,arXiv:2608.18352,https://arxiv.org/abs/2608.18352,preprint
+S122,Generative AI search boosts perceived result quality regardless of the underlying information availability,Marianne Aubin Le Quéré et al.,2026,arXiv:2612.08402,https://arxiv.org/abs/2612.08402,preprint
+S123,Investigating Click Behaviors On Google Search Result Pages That Produce an AI Overview,Athena Chapekis et al.,2026,arXiv:2608.04831,https://arxiv.org/abs/2608.04831,preprint
+S124,Evaluating Verifiability in Generative Search Engines,Nelson F. Liu et al.,2023,"arXiv:2304.09848 (Findings of EMNLP 2023)",https://arxiv.org/abs/2304.09848,paper
+S125,General Guidelines (Search Quality Rater Guidelines),Google,2026,edition of 2026-12-10,https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf,documentation
+S126,Optimizing your website for generative AI features on Google Search,Google,2026,"developers.google.com, read 2026-12-24",https://developers.google.com/search/docs/fundamentals/ai-optimization-guide,documentation
+S127,Don't Use LLMs to Make Relevance Judgments,Ian Soboroff,2025,doi:10.54195/irrj.19625 (arXiv:2409.15133),https://arxiv.org/abs/2409.15133,paper

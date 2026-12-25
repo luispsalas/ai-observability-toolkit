@@ -7,7 +7,7 @@
 - **The audit reflects research and tools as of its date.** The metrics' structure, formulas, targets and wording were reviewed in October 2026, and each was then checked against current research and tools between October and December 2026. [`metric-audit.csv`](metric-audit.csv) records the result, sources and date for all 65 (plus M14, which was merged into M07 and retired). Tools in this area change quickly, so read each row's date. Beyond the AI Risk Management Framework (AI RMF 1.0) and the Generative AI Profile of the US National Institute of Standards and Technology (NIST), and the EU AI Act, alignment with other standards is still planned.
 - **Healthy targets are rules of thumb.** They suit a typical deployment and need to be set again for each system. Where no general number makes sense, the target says "Set per system" and gives the rule for setting it.
 - **32 of the 65 metrics rest on a judgment.** Their formulas count things ("supported claims ÷ total claims"), but deciding what counts is done by an AI judge or a human rater. The `measurement_method` column says which, so read those scores as judgments with their own error.
-- **The `toolkit_use_cases` column is mostly empty.** It fills in as the use cases are written. The first is the [privacy gate](../use-cases/privacy-gate/), which uses M27 and M28.
+- **The `toolkit_use_cases` column is mostly empty.** It fills in as the use cases are written. The [privacy gate](../use-cases/privacy-gate/) uses M27 and M28, and [AI-driven search](../use-cases/ai-search/) uses M08, M10, M38, M43 and M44.
 
 ## Files
 

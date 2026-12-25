@@ -39,7 +39,7 @@ Status: **available** · **next** (the next batch being built) · **planned**. N
 | Item | What it does | Status |
 |---|---|---|
 | [**Privacy gate**](use-cases/privacy-gate/) | Fixed rules or an AI model as the check that keeps personal data out of a workflow: what each can prove to an auditor. The rules are scored on the requests they were written for and on new ones, with the code and both sets of requests to run it again | **available** |
-| AI-driven search | When a search system writes the answer itself, clicks stop measuring relevance. Information need satisfaction as the replacement, and how to rate it | planned |
+| [**AI-driven search**](use-cases/ai-search/) | When a search system writes the answer itself, a click says little about whether the answer was good. How to rate whether people got what they came for, with the evidence, an invented worked example and the reasons cheaper measures fall short | **available** |
 | Prompt evaluation | What the [Prompt Portfolio](https://github.com/luispsalas/prompt-portfolio) measures when it tests a prompt on a fixed set, read as observability practice | planned |
 | Retrieval pipeline | Retrieval quality and run logs for a local document question-answering pipeline, tested end to end | planned |
 | Runtime monitoring | Security signals from a running Kubernetes cluster treated as observability data | planned |
@@ -79,7 +79,7 @@ business-goals/  questions to metrics to scorecard: a README, the generated scor
 data-quality/  data quality dimensions for AI, the Trust Tiers design and its synthetic worked example
 crosswalk/  the NIST AI RMF crosswalk (README), the NIST Generative AI Profile crosswalk, the EU AI Act crosswalk and the ISO/IEC standards page: for each, one CSV of links and a page with findings; plus the links from evidence records to the NIST framework
 sources/    the NIST AI RMF 1.0, its Playbook, the Generative AI Profile and the EU AI Act with its 2026 amendment, with citations and how their text was checked, and the registry of every source cited
-use-cases/  privacy-gate: the page, the gate's code and two sets of synthetic requests
+use-cases/  privacy-gate: the page, the gate's code and two sets of synthetic requests; ai-search: the page, with an invented worked example
 tools/      check_data.py (33 rules) and its tests, the two NIST extractors, the summary and scorecard generators, the Trust Tiers example generator
 assets/     the banner
 ```

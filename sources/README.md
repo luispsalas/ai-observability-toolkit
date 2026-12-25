@@ -105,3 +105,12 @@ The [ISO/IEC standards page](../crosswalk/iso-iec-standards.md) cites S76 and S1
 - **S112**, ISO/IEC 42001:2023, from its public scope and the contents page that the German standards body DIN publishes, read on December 24, 2026.
 - **S113**, the crosswalk by Microsoft that NIST lists, read in full from NIST's site on the same day. It is cited, not copied, because it states no license.
 - **S114**, ISO's open data file of December 9, 2026, for the scope, edition and status of every ISO/IEC standard the page names, including S76 and S115 to S117.
+
+## Sources for the AI-driven search use case
+
+The [AI-driven search page](../use-cases/ai-search/) cites S03, S20, S22 and S118 to S127. They were read on December 24, 2026.
+
+- **S118**, **S119**, **S123** and **S127**: the abstract only.
+- **S120**, **S121**, **S122** and **S124**: the abstract, and the passages behind each figure in the full text. None was read from start to end.
+- **S125**, Google's guidelines for its search raters: the sections on the purpose of rating and on the Needs Met scale, in the edition dated December 10, 2026. Google replaces the file at the same address, so a later edition may differ.
+- **S126**, Google's guide for website owners, which describes how its AI search features relate to its ranking systems.
