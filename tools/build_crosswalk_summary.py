@@ -214,7 +214,8 @@ def eu_act(metrics):
     out = [START, "", f"{len(links)} links from {len({i for i in items if i.startswith('M')})} metrics and {len({i for i in items if i.startswith('E')})} evidence records "
            f"to {len({l['provision'] for l in links})} provisions in {len(by_art)} articles. "
            f"By role: {roles['provider']} provider, {roles['deployer']} deployer. "
-           f"By risk tier: {tiers['high_risk']} high-risk, {tiers['all_ai_systems']} every AI system, {tiers['gpai']} general-purpose AI model, {tiers['gpai_systemic_risk']} general-purpose AI model with systemic risk.", "",
+           f"By risk tier: {tiers['high_risk']} high-risk, {tiers['all_ai_systems']} every AI system, {tiers['gpai']} general-purpose AI model, {tiers['gpai_systemic_risk']} general-purpose AI model with systemic risk, "
+           f"{tiers['transparency']} system that generates content.", "",
            "### Coverage by article", "",
            "Article titles are taken from the consolidated text. An item in **bold** is primary evidence for at least one provision of the article.", "",
            "| Article | Title | Applies from | Role | Provisions | Items linked |", "|---|---|---|---|---|---|"]
@@ -245,17 +246,21 @@ def eu_code_and_gdpr(metrics):
     names = {**metrics, **{r["id"]: r["name"] for r in rows("data/evidence-records.csv")}}
     links = rows("crosswalk/eu-code-and-gdpr-crosswalk.csv")
     chapter = {"S163": "Transparency", "S164": "Copyright", "S165": "Safety and Security", "S166": "Transparency"}
-    code = [l for l in links if l["source"] != check_data.GDPR]
+    marking = [l for l in links if l["source"] == check_data.MARKING_CODE[0]]
+    code = [l for l in links if l["source"] in chapter]
     gdpr = [l for l in links if l["source"] == check_data.GDPR]
     mark = lambda l: l["relation"] + (", uncertain" if l["uncertain"] == "yes" else "")
-    out = [START, "", f"### Code of Practice ({len(code)} links)", "",
+    out = [START, "", f"### General-Purpose AI Code of Practice ({len(code)} links)", "",
            "| Chapter | Section | Duty in the Act | Item | Relation | Why |", "|---|---|---|---|---|---|"]
     out += [f"| {chapter[l['source']]} | {l['provision']} | {l['act_duty']} | {l['item_id']} {names[l['item_id']]} | {mark(l)} | {l['rationale']} |" for l in code]
+    out += ["", f"### Code of Practice on marking AI-generated content ({len(marking)} links)", "",
+            "| Section | Duty in the Act | Item | Relation | Why |", "|---|---|---|---|---|"]
+    out += [f"| {l['provision']} | {l['act_duty']} | {l['item_id']} {names[l['item_id']]} | {mark(l)} | {l['rationale']} |" for l in marking]
     out += ["", f"### GDPR ({len(gdpr)} links)", "", "| Provision | Item | Relation | Why |", "|---|---|---|---|"]
     out += [f"| {l['provision']} | {l['item_id']} {names[l['item_id']]} | {mark(l)} | {l['rationale']} |" for l in gdpr]
     out += ["", END]
     write(CODE_GDPR_PAGE, out)
-    print(f"Code of Practice and GDPR summary written: {len(code)} and {len(gdpr)} links")
+    print(f"Code of Practice and GDPR summary written: {len(code)}, {len(marking)} and {len(gdpr)} links")
 
 
 def iso_42001(metrics):

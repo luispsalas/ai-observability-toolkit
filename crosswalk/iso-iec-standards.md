@@ -75,7 +75,7 @@ Ids are from the [source registry](../sources/sources.csv).
 
 <!-- GENERATED: do not edit by hand -->
 
-88 links from 48 metrics and 10 evidence records to 29 of 70 clauses. 19 are marked uncertain, 10 of them because they are this toolkit's own reading.
+90 links from 49 metrics and 10 evidence records to 29 of 70 clauses. 19 are marked uncertain, 10 of them because they are this toolkit's own reading.
 
 ### Requirements (clauses 4 to 10): 13 of 32 with an item
 
@@ -107,7 +107,7 @@ A question mark means the link is uncertain.
 | 8.2 | AI risk assessment | M54 Review Cadence Compliance · E09 Monitoring plan |
 | 8.3 | AI risk treatment | none |
 | 8.4 | AI system impact assessment | E07 Impact assessment? |
-| 9.1 | Monitoring, measurement, analysis and evaluation | M18 Latency (P50/P95/P99) · M33 Model Drift Score · M34 Data Drift Score · M35 Availability/Uptime · M36 Error Rate · M37 Human Override Rate · M38 User Satisfaction Score · M53 Refusal Rate by Category · M66 Saturation · E09 Monitoring plan? |
+| 9.1 | Monitoring, measurement, analysis and evaluation | M18 Latency (P50/P95/P99) · M33 Model Drift Score · M34 Data Drift Score · M35 Availability/Uptime · M36 Error Rate · M37 Human Override Rate · M38 User Satisfaction Score · M53 Refusal Rate by Category · M66 Saturation · E09 Monitoring plan? · M76 Feedback Data Share |
 | 9.2.1 | General (internal audit) | M54 Review Cadence Compliance? |
 | 9.2.2 | Internal audit programme | none |
 | 9.3.1 | General (management review) | none |
@@ -148,7 +148,7 @@ A question mark means the link is uncertain.
 | B.7.2 | Data for development and enhancement of AI system | none |
 | B.7.3 | Acquisition of data | none |
 | B.7.4 | Quality of data for AI systems | M29 Data Quality Rule Coverage · M51 Stale Entry Rate |
-| B.7.5 | Data provenance | M30 Metadata Completeness · M31 Lineage Coverage · M72 Synthetic Data Share |
+| B.7.5 | Data provenance | M30 Metadata Completeness · M31 Lineage Coverage · M72 Synthetic Data Share · M76 Feedback Data Share |
 | B.7.6 | Data preparation | none |
 | B.8.2 | System documentation and information for users | M32 Explainability Score? |
 | B.8.3 | External reporting | M38 User Satisfaction Score? · M64 Appeal Rate |
@@ -161,7 +161,7 @@ A question mark means the link is uncertain.
 | B.10.3 | Suppliers | M35 Availability/Uptime |
 | B.10.4 | Customers | none |
 
-### Uncertain calls (19 of 88 links)
+### Uncertain calls (19 of 90 links)
 
 | Item | Clause | Route | Why it is uncertain |
 |---|---|---|---|

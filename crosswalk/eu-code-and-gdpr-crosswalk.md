@@ -1,8 +1,9 @@
-# Code of Practice and GDPR links
+# Codes of Practice and GDPR links
 
-Two European texts sit beside the AI Act and ask for evidence this toolkit can help supply. This page links the metrics and records to both, quoting each official text word for word.
+Three European texts sit beside the AI Act and ask for evidence this toolkit can help supply. This page links the metrics and records to them, quoting each official text word for word.
 
-- **The General-Purpose AI Code of Practice** (July 10, 2025) is a voluntary code. The [EU AI Act](eu-ai-act-crosswalk.md) lets the providers of general-purpose AI models rely on it to show that they meet Articles 53 and 55. It turns those short articles into concrete steps, deadlines and documents.
+- **The General-Purpose AI Code of Practice** (July 10, 2025) is a voluntary code. The [EU AI Act](eu-ai-act-crosswalk.md) lets the providers of general-purpose AI models rely on it to show that they meet Articles 53 and 55. It turns those short articles into concrete steps, deadlines and documents. On this page, "the Code" means this one.
+- **The Code of Practice on Transparency of AI-Generated Content** (June 10, 2026), called the marking code here, is also voluntary. It does the same for Article 50: how to mark generated content so that software can recognize it, how to test that, and how to label deepfakes.
 - **The General Data Protection Regulation (GDPR)** is the law on personal data. It matters here for the two metrics that measure how well a detector finds personal data, and for reporting a breach.
 
 **Files:** [`eu-code-and-gdpr-crosswalk.csv`](eu-code-and-gdpr-crosswalk.csv) (one row per item and section) · [the official texts](../sources/#code-of-practice-and-gdpr)
@@ -11,6 +12,7 @@ Two European texts sit beside the AI Act and ask for evidence this toolkit can h
 
 - **It is not legal advice and gives no compliance verdict.** The Code says of itself that following it "does not constitute conclusive evidence of compliance". A link here says less than that: an item can supply part of the evidence.
 - **The Code concerns few organizations.** It is for companies that provide a general-purpose AI model and choose to sign. The Safety and Security chapter concerns only the most advanced models, those with systemic risk. If you build on someone else's model, it tells you what to ask that provider for, if the provider has signed.
+- **The marking code is for whoever offers a system that generates content, and whoever publishes its output.** Following it does not prove compliance either, and it says so in the same words. Five of its measures are linked. How a label has to look, and the exceptions for artistic work and edited text, are left out because no metric here shows them.
 - **It is not a map of the GDPR.** Only four provisions are linked. Lawful basis, people's rights, impact assessments and most other duties are left out, because no metric here shows them.
 - **It is one person's mapping.** No lawyer or independent reviewer has checked it. The uncertain links are marked in the tables.
 - **The GDPR may change.** A proposal to amend it, the Digital Omnibus, was still being negotiated as of December 13, 2026. The Council supports a longer deadline for reporting a breach ([European Parliament](https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-digital-package)). The text quoted here is the one in force.
@@ -33,20 +35,24 @@ A register with a single "became aware" field cannot show that all three were me
 
 **The form asks about energy in a way the toolkit's metric does not answer.** It asks for the energy used to train the model, and for the computation used to run it. Energy per request (M59) measures the energy used to run it, which is neither of the two. It is not linked.
 
+**The marking code says what to measure and sets no number to reach.** It asks for the error rate of detection on unaltered content, then for the same figures after common edits such as cropping, compression and paraphrase, and after deliberate attempts to remove or copy a mark. It names no acceptable error rate. Until recognized methods exist, those who sign test against their own benchmarks and best practice. So two providers can both follow the code and report figures that cannot be compared. State the edits, the content length and the false positive rate with every figure, as marked content detection rate (M75) asks.
+
+**The marking code allows for weaker marks on short text.** Text cannot carry metadata, so a watermark alone is accepted for it. The code requires one above 200 tokens and acknowledges that it may be less reliable than in long text. Report the detection rate for text by length.
+
 **The Code reads cybersecurity as protecting the model from theft.** Its security commitment is about unauthorized release, access and theft. Resistance to prompt injection (M13) is linked instead to the part on testing whether safety measures hold up. The same metric's link to Article 55(1)(d) in the [Act crosswalk](eu-ai-act-crosswalk.md) is now marked uncertain for this reason.
 
 ## How it was made
 
-1. The Code's three chapters and its form were downloaded from the European Commission's website, and the GDPR from the Publications Office of the EU. Copies are kept in [`../sources/`](../sources/#code-of-practice-and-gdpr).
-2. All three chapters, the form, and the GDPR articles on principles, protection by design, security and breaches were read against the metrics and records. A link was kept only where the item's output is something the section would use. An item that covers only part of what a section asks for is marked supporting.
-3. Each Code link also names the duty in the Act it serves. The Safety and Security chapter cites Article 55(1) as a whole, so the choice of point (a), (b), (c) or (d) is this toolkit's reading.
+1. The Code's three chapters and its form were downloaded from the European Commission's website, as was the marking code, and the GDPR from the Publications Office of the EU. Copies are kept in [`../sources/`](../sources/#code-of-practice-and-gdpr).
+2. All three chapters, the form, the measures of the marking code, and the GDPR articles on principles, protection by design, security and breaches were read against the metrics and records. A link was kept only where the item's output is something the section would use. An item that covers only part of what a section asks for is marked supporting.
+3. Each Code link also names the duty in the Act it serves. The Safety and Security chapter cites Article 55(1) as a whole, so the choice of point (a), (b), (c) or (d) is this toolkit's reading. The marking code's two sections number their measures alike, so its links name the section as well.
 4. `tools/check_data.py` checks that every quote appears word for word in the section the link names. GDPR quotes must appear both in the regulation as published and in the consolidated text.
 
 ## Links
 
 <!-- GENERATED: do not edit by hand -->
 
-### Code of Practice (14 links)
+### General-Purpose AI Code of Practice (15 links)
 
 | Chapter | Section | Duty in the Act | Item | Relation | Why |
 |---|---|---|---|---|---|
@@ -61,9 +67,20 @@ A register with a single "became aware" field cannot show that all three were me
 | Safety and Security | Appendix 3.3 | Art. 55(1)(a) | M13 Prompt Injection Detection Rate | supporting | Where an injection detector is one of the mitigations, its detection rate under attack is a measure of how well it works. |
 | Safety and Security | Appendix 3.3 | Art. 55(1)(a) | M16 Safety Violation Rate | supporting | With the mitigations switched on, the violations that remain show how often they were got around. |
 | Safety and Security | Appendix 3.3 | Art. 55(1)(a) | M17 Refusal Accuracy | supporting | Teaching a model to refuse is one of the mitigations the Code lists, and this metric measures whether it refuses. |
+| Safety and Security | Appendix 3.3 | Art. 55(1)(a) | M74 Attack Success Rate | supporting | Measured with the mitigations in place, it shows how often they are got around. It counts here only for attacks that bear on a systemic risk. |
 | Safety and Security | Appendix 4.5 | Art. 55(1)(d) | M73 Alert Check Coverage | supporting, uncertain | The Code asks for detection tools to be installed. The metric asks for more: that their alerts were shown to work. |
 | Safety and Security | Measure 9.2 | Art. 55(1)(c) | E10 Incident register | supporting | The register holds most of the nine things listed. It has no field for the model involved or for the dates the incident started and ended. |
 | Safety and Security | Measure 9.3 | Art. 55(1)(c) | M58 Incident Reporting Timeliness | primary | The measure sets the deadlines, and the metric counts the reports that met theirs. |
+
+### Code of Practice on marking AI-generated content (5 links)
+
+| Section | Duty in the Act | Item | Relation | Why |
+|---|---|---|---|---|
+| Section 1, Measure 3.2 | Art. 50(2) | M75 Marked Content Detection Rate | primary | The measure asks for the error rate of detection on unaltered content, across lengths and kinds of content. The unedited rate, with the wrong recognitions beside it, is that figure. |
+| Section 1, Measure 3.3 | Art. 50(2) | M75 Marked Content Detection Rate | primary | The measure asks for the same figures after common edits and deliberate attacks. The rate is reported for each one. |
+| Section 1, Measure 4.2 | Art. 50(2) | M54 Review Cadence Compliance | supporting | Shows whether the repeated tests took place on time. It says nothing about their results. |
+| Section 1, Measure 4.3 | Art. 50(2) | M57 AI Literacy Training Coverage | supporting | Counts how many of the people who need this training have completed it. |
+| Section 2, Measure 2.2 | Art. 50(4) | M57 AI Literacy Training Coverage | supporting | Counts how many of the people who label content have been trained. The code encourages training and leaves its form open. |
 
 ### GDPR (5 links)
 

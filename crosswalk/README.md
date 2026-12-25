@@ -1,6 +1,6 @@
 # NIST AI RMF crosswalk
 
-The toolkit's 72 metrics mapped onto the 72 subcategories of the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST). It shows where each metric can serve as evidence for the framework, and where the framework asks for something no metric in the catalog provides.
+The toolkit's 75 metrics mapped onto the 72 subcategories of the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST). It shows where each metric can serve as evidence for the framework, and where the framework asks for something no metric in the catalog provides.
 
 **Files:** [`nist-ai-rmf-crosswalk.csv`](nist-ai-rmf-crosswalk.csv) (one row per metric and subcategory) · [`../data/nist-ai-rmf.csv`](../data/nist-ai-rmf.csv) (the framework's 19 categories and 72 subcategories, verbatim) · [`../data/metrics.csv`](../data/metrics.csv) (the metrics) · [`evidence-records-crosswalk.csv`](evidence-records-crosswalk.csv) (links from the toolkit's [evidence records](../data/README.md#evidence-records) to subcategories) · [the framework itself](../sources/)
 
@@ -48,7 +48,7 @@ To find the evidence for a subcategory, filter the CSV by `subcategory_id`. To f
 
 So "metrics reach 31 of 72 subcategories" is a map of where metrics belong, not a coverage score. Three subcategories that had only weak links gained primary evidence on December 24, 2026, from metrics NIST's Playbook names: energy use (M59, MEASURE 2.12), appeals (M64, MEASURE 3.3), and comparison with a simpler alternative or a person (M63, MEASURE 3.1). MEASURE 2.13 was first reached on December 25, 2026, by an uncertain, supporting link.
 
-**The catalog is weighted toward performance, measured on test sets.** 24 of the 72 metrics link to MEASURE 2.3 (performance measured in conditions like deployment), and 10 of them link to nothing else. NIST's guidance for that subcategory warns that performance measured on test data alone is insufficient, and asks for measurement in the deployment context with the people who use the system, and for the differences between the test setting and deployment to be documented. Retrieval and agent metrics in particular say a great deal about how well the system works on a test set and little about its other trustworthiness characteristics.
+**The catalog is weighted toward performance, measured on test sets.** 24 of the 75 metrics link to MEASURE 2.3 (performance measured in conditions like deployment), and 10 of them link to nothing else. NIST's guidance for that subcategory warns that performance measured on test data alone is insufficient, and asks for measurement in the deployment context with the people who use the system, and for the differences between the test setting and deployment to be documented. Retrieval and agent metrics in particular say a great deal about how well the system works on a test set and little about its other trustworthiness characteristics.
 
 **The comparison with not using AI is one metric, and it covers performance only.** The Playbook's guidance for MEASURE 3.1 asks to compare the risks of an AI system with those of simpler or traditional models and with human performance. Improvement over a baseline (M63) compares how well each does the task. Whether the simpler alternative is also safer, fairer or easier to explain takes the other metrics, run on both.
 
@@ -62,7 +62,7 @@ So "metrics reach 31 of 72 subcategories" is a map of where metrics belong, not 
 
 **Content safety was settled with the Generative AI Profile.** The framework defines safety as not endangering human life, health, property or the environment, which left it open whether toxicity, policy violations and refusals belong under MEASURE 2.6. The Profile answers it: under that subcategory it asks to verify that systems properly handle inappropriate, malicious or illegal requests, and to review outputs for safety. Policy violations and refusals are direct evidence for the first. The toxicity score supports the second, because it is one input to that review. Each link quotes the Profile action it rests on. The Profile also places hateful content under fairness (MEASURE 2.11), which is recorded in [its own crosswalk](nist-genai-profile-crosswalk.md) and not added here.
 
-**Every metric links somewhere.** All 72 have at least one link, and 55 provide primary evidence for at least one subcategory. The other 17 only support.
+**Every metric links somewhere.** All 75 have at least one link, and 56 provide primary evidence for at least one subcategory. The other 19 only support.
 
 ## Summary tables
 
@@ -110,11 +110,11 @@ Each subcategory is shown as its id, marked **bold** where at least one metric i
 |---|---|---|
 | MEASURE 2.3 | 24 | 21 |
 | MEASURE 2.5 | 17 | 7 |
-| MEASURE 2.4 | 13 | 11 |
+| MEASURE 2.4 | 14 | 11 |
 | MEASURE 2.6 | 8 | 2 |
-| MANAGE 4.3 | 6 | 1 |
+| MEASURE 2.7 | 7 | 2 |
 
-### Uncertain calls (4 of 134 links)
+### Uncertain calls (4 of 139 links)
 
 | Metric | Subcategory | Relation | Why it is uncertain |
 |---|---|---|---|
@@ -145,7 +145,7 @@ Logs, registers and documents that give evidence without being metrics. A subcat
 ## Related
 
 - [NIST Generative AI Profile crosswalk](nist-genai-profile-crosswalk.md): the same metrics mapped to the Profile's 212 suggested actions and 12 risks
-- [EU AI Act crosswalk](eu-ai-act-crosswalk.md): the metrics and evidence records mapped to the duties of the EU AI Act, with a [second page](eu-code-and-gdpr-crosswalk.md) for the Code of Practice and the GDPR
+- [EU AI Act crosswalk](eu-ai-act-crosswalk.md): the metrics and evidence records mapped to the duties of the EU AI Act, with a [second page](eu-code-and-gdpr-crosswalk.md) for two codes of practice and the GDPR
 - [ISO/IEC standards](iso-iec-standards.md): the metrics and evidence records linked to the clauses of ISO/IEC 42001 through this crosswalk, and the status of the quality models
 - [`../data/`](../data/): the metrics and the framework text this crosswalk joins
 - [`../sources/`](../sources/): the NIST AI RMF 1.0 PDF, its citation and how its text was checked

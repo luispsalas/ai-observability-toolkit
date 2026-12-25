@@ -101,6 +101,19 @@ Primary documents this toolkit quotes or maps against, kept here so every claim 
 
 **Reuse.** The Commission's [legal notice](https://digital-strategy.ec.europa.eu/en/pages/legal-notice) licenses content the EU owns on that website under Creative Commons Attribution 4.0 (CC BY 4.0) unless otherwise indicated, and the Code's files carry no other notice. Credit: *Code of Practice for General-Purpose AI Models*, European Union. The PDF, Word and GDPR files are unchanged. The `.txt` files hold only the extracted text. The GDPR is reused on the same terms as [the AI Act](#eu-ai-act).
 
+## Code of Practice on marking AI-generated content
+
+| | |
+|---|---|
+| **Files** | [`eu-marking-code.pdf`](eu-marking-code.pdf) (S169, 38 pages) and [`eu-marking-code.txt`](eu-marking-code.txt), its text for searching (`pdftotext`) |
+| **Downloaded from** | The European Commission's [page on the code](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content), on December 25, 2026 |
+| **SHA-256** | PDF `7bd22c5a3c56eaefda27a5bf7a6118198ef2a9c9255241bd97abf7cdedf9bc28` |
+| **Used by** | The [Codes of Practice and GDPR links](../crosswalk/eu-code-and-gdpr-crosswalk.md). `tools/check_data.py` searches the text to confirm quotations |
+
+**Status of this version.** Published as final on June 10, 2026. The Commission's page says that the Commission and the AI Board have confirmed it as an adequate voluntary tool for showing compliance with Article 50.
+
+**Reuse.** On the same terms as the [other code](#code-of-practice-and-gdpr). Credit: *Code of Practice on Transparency of AI-Generated Content*, European Union.
+
 ## Sources for the data quality pages
 
 The [data quality dimensions](../data-quality/) and [Trust Tiers](../data-quality/trust-tiers.md) pages cite S73 to S80, S130 and S131. Their texts are not kept here, because most of them are not published under terms that allow a copy. Every quotation on those pages was checked word for word against a copy read on November 11, 2026, except where a later date is given:
@@ -167,3 +180,13 @@ The [runtime monitoring page](../use-cases/runtime-monitoring/) cites S155 to S1
 - **S159**, the Loghub-3.0 preprint, and **S161**, on exceptions in alert rules: the abstracts only.
 - **S160**, NIST's catalog of security controls: the statement and guidance of SI-4(9), SI-6 and CA-7, in release 5.2.0.
 - **S162**, the Prometheus Operator's page on its Watchdog alert, read in full.
+
+## Sources for the metrics taken from the EU AI Act
+
+The audit rows of M74 to M76 cite S47, S51, S73 and S169 to S178, and the [EU AI Act crosswalk](../crosswalk/eu-ai-act-crosswalk.md) cites S179. S169 to S179 were read on December 25, 2026.
+
+- **S169**, the code on marking content: the measures of both sections.
+- **S170**, NIST's taxonomy of attacks: the passages on poisoning, on testing defenses and on watermarking.
+- **S171** to **S174**, **S176** and **S177**, the research papers: the abstract, and the passages behind each figure in the full text. None was read from start to end. S171, S172 and S174 were read as preprints.
+- **S175** and **S178**, both preprints of 2026: the abstract and introduction.
+- **S179**, an opinion article on incident rates: most of the article.

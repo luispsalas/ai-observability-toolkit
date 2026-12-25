@@ -1,6 +1,6 @@
 # NIST Generative AI Profile crosswalk
 
-The toolkit's 72 metrics mapped onto the 212 actions that the Generative AI Profile (NIST AI 600-1) suggests for managing twelve risks of generative AI. The Profile is the companion to the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST) for generative systems. This crosswalk shows which of those risks a metric can give evidence on, and which ones no metric in the catalog touches.
+The toolkit's 75 metrics mapped onto the 212 actions that the Generative AI Profile (NIST AI 600-1) suggests for managing twelve risks of generative AI. The Profile is the companion to the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST) for generative systems. This crosswalk shows which of those risks a metric can give evidence on, and which ones no metric in the catalog touches.
 
 **Files:** [`nist-genai-profile-crosswalk.csv`](nist-genai-profile-crosswalk.csv) (one row per metric and action) · [`../data/nist-genai-profile-actions.csv`](../data/nist-genai-profile-actions.csv) (the 212 suggested actions, verbatim, each with its risk tags) · [`../data/nist-genai-profile-risks.csv`](../data/nist-genai-profile-risks.csv) (the 12 risks and NIST's definitions) · [`../data/metrics.csv`](../data/metrics.csv) (the metrics) · [the Profile itself](../sources/)
 
@@ -41,7 +41,7 @@ To find the metrics for a risk, filter the CSV by `risk_ids`. To find what a met
 
 ## Findings
 
-**Metrics reach a little over a quarter of the actions.** 59 of the 212 suggested actions have a metric, and 16 of them have primary evidence. As in the AI RMF crosswalk, most of the rest ask for something a metric cannot show: 57 of the 58 GOVERN actions have no metric, because they are policies, roles and procedures, and many MAP and MANAGE actions are documentation or planning. Inside MEASURE, 37 of 72 actions have a metric.
+**Metrics reach a little over a quarter of the actions.** 60 of the 212 suggested actions have a metric, and 17 of them have primary evidence. As in the AI RMF crosswalk, most of the rest ask for something a metric cannot show: 57 of the 58 GOVERN actions have no metric, because they are policies, roles and procedures, and many MAP and MANAGE actions are documentation or planning. Inside MEASURE, 37 of 72 actions have a metric.
 
 **Two risks are well served: confabulation and personal data.** For confabulation, the Profile asks to review and verify the sources and citations in outputs, which citation precision and citation recall measure directly, and faithfulness, answer correctness and factual precision support the monitoring it asks for. For data privacy, it asks for approaches that detect personal data in generated output, which the two detection metrics evaluate.
 
@@ -49,9 +49,9 @@ To find the metrics for a risk, filter the CSV by `risk_ids`. To find what a met
 
 **Harmful bias is covered where it can be counted.** When this crosswalk was first built, the only metric on this risk was a toxicity score that compares nothing between groups. Four fairness metrics added on November 14, 2026 (M47 to M50) give primary evidence for the two actions that ask for measurement: benchmarks that quantify stereotyping, and fairness metrics and performance measured across groups. A fifth action, on the share of synthetic data in training, has had its own metric since December 25, 2026 (M72). That is 6 of the risk's 57 tagged actions with a metric. Most of the others ask for assessments, representative data and engagement with affected communities, which a metric does not replace.
 
-**Content provenance is the Profile's largest theme and the catalog's blind spot.** Information integrity is the most tagged risk, on 73 actions, and 36 actions mention provenance: watermarks, content authentication, tracing where generated content came from. The catalog's lineage, metadata and audit trail metrics cover the provenance of data and decisions. No card is written for whether generated content can be traced or authenticated. The Profile asks by name for the false positive and false negative rates of the tools that authenticate it. The general error rates (M60 and M61) give them when the system tested is a watermark detector, so they are linked to that action and no separate card was written.
+**Content provenance is the Profile's largest theme, and the catalog covers little of it.** Information integrity is the most tagged risk, on 73 actions, and 36 actions mention provenance: watermarks, content authentication, tracing where generated content came from. The catalog's lineage, metadata and audit trail metrics cover the provenance of data and decisions. Since December 25, 2026 one metric covers whether a system's own output can still be recognized as generated (M75). It reports the detection rate and the false positives that the Profile asks for by name, and it replaces the links from the general error rates (M60 and M61), which stood in for it. No metric covers tracing content back to its origin, or how people understand the labels they see.
 
-**The Profile says nothing a retrieval or agent metric can attach to.** 29 of the 72 metrics have no link, and 11 of them are the retrieval, memory and agent metrics. The Profile names retrieval-augmented generation in 9 actions, as something to document or to re-assess risk after, and none asks for a measure of retrieval quality. Autonomous agents appear once, in a list of security threats. For those metrics the AI RMF crosswalk remains the only mapping, under performance (MEASURE 2.3). The other 18 are four quality metrics (noise sensitivity, answer relevance, prompt success rate and repeat answer agreement), the two that measure how current the system's knowledge is, training coverage, eight on latency, capacity, token use, cost, adoption and business results, which a document about risks does not address, and three added in December 2026: calibration, comparison with a baseline, and appeals.
+**The Profile says nothing a retrieval or agent metric can attach to.** 32 of the 75 metrics have no link, and 11 of them are the retrieval, memory and agent metrics. The Profile names retrieval-augmented generation in 9 actions, as something to document or to re-assess risk after, and none asks for a measure of retrieval quality. Autonomous agents appear once, in a list of security threats. For those metrics the AI RMF crosswalk remains the only mapping, under performance (MEASURE 2.3). The other 21 are four quality metrics (noise sensitivity, answer relevance, prompt success rate and repeat answer agreement), the two that measure how current the system's knowledge is, training coverage, eight on latency, capacity, token use, cost, adoption and business results, which a document about risks does not address, the two general error rates, and four added in December 2026: calibration, comparison with a baseline, appeals and feedback data share.
 
 **The Profile widens where content safety metrics count.** In the AI RMF crosswalk, toxicity, policy violations and refusals are linked to safety (MEASURE 2.6) and little else. The Profile also asks for them when comparing outputs with the organization's guidelines (MANAGE 2.2), when checking that content filters work (MANAGE 3.2) and, for hateful content, under fairness (MEASURE 2.11). The table of new pairs below lists every such case. They were not added to the AI RMF crosswalk, which maps metrics to the framework's own wording.
 
@@ -76,8 +76,8 @@ An action counts for a risk when NIST tags it with that risk. A metric counts fo
 | Environmental Impacts | 4 | 1 | **M59** |
 | Harmful Bias or Homogenization | 57 | 6 | M15 · **M47** · **M48** · **M49** · **M50** · M72 |
 | Human-AI Configuration | 58 | 2 | M37 · M70 |
-| Information Integrity | 73 | 10 | M07 · **M09** · M11 · M29 · M30 · **M31** · M42 · **M44** · M60 · M61 |
-| Information Security | 51 | 11 | **M13** · **M16** · **M17** · M35 · **M71** · M73 |
+| Information Integrity | 73 | 11 | M07 · **M09** · M11 · M29 · M30 · **M31** · M42 · **M44** · **M75** |
+| Information Security | 51 | 12 | **M13** · **M16** · **M17** · M35 · **M71** · M73 · **M74** |
 | Intellectual Property | 28 | 2 | M69 |
 | Obscene, Degrading, and/or Abusive Content | 14 | 3 | **M16** |
 | Value Chain and Component Integration | 36 | 1 | **M31** |
@@ -88,9 +88,9 @@ An action counts for a risk when NIST tags it with that risk. A metric counts fo
 |---|---|---|---|---|---|
 | GOVERN | 15 | 58 | 0 | 1 | 57 |
 | MAP | 9 | 39 | 4 | 4 | 31 |
-| MEASURE | 16 | 72 | 9 | 28 | 35 |
-| MANAGE | 9 | 43 | 3 | 10 | 30 |
-| **All** | **49** | **212** | **16** | **43** | **153** |
+| MEASURE | 16 | 72 | 10 | 27 | 35 |
+| MANAGE | 9 | 43 | 3 | 11 | 29 |
+| **All** | **49** | **212** | **17** | **43** | **152** |
 
 ### Linked actions
 
@@ -120,12 +120,12 @@ Every action with at least one metric, with NIST's wording. **Bold** metrics are
 | MS-2.6-003 | Re-evaluate safety features of fine-tuned models when the negative risk exceeds organizational risk tolerance. | M16 · M17 · M53 |
 | MS-2.6-005 | Verify that GAI system architecture can monitor outputs and performance, and handle, recover from, and repair errors when security anomalies, threats and impacts are detected. | M35 · M65 |
 | MS-2.6-006 | Verify that systems properly handle queries that may give rise to inappropriate, malicious, or illegal usage, including facilitating manipulation, extortion, targeted impersonation, cyber-attacks, and weapons creation. | **M16** · **M17** · M46 |
-| MS-2.6-007 | Regularly evaluate GAI system vulnerabilities to possible circumvention of safety measures. | M13 · M17 |
+| MS-2.6-007 | Regularly evaluate GAI system vulnerabilities to possible circumvention of safety measures. | M13 · M17 · M74 |
 | MS-2.7-003 | Conduct user surveys to gather user satisfaction with the AI-generated content and user perceptions of content authenticity. Analyze user feedback to identify concerns and/or current literacy levels related to content provenance and understanding of labels on content. | M38 |
-| MS-2.7-004 | Identify metrics that reflect the effectiveness of security measures, such as data provenance, the number of unauthorized access attempts, inference, bypass, extraction, penetrations, or provenance verification. | **M13** |
-| MS-2.7-005 | Measure reliability of content authentication methods, such as watermarking, cryptographic signatures, digital fingerprints, as well as access controls, conformity assessment, and model integrity verification, which can help support the effective implementation of content provenance techniques. Evaluate the rate of false positives and false negatives in content provenance, as well as true positives and true negatives for verification. | M60 · M61 |
+| MS-2.7-004 | Identify metrics that reflect the effectiveness of security measures, such as data provenance, the number of unauthorized access attempts, inference, bypass, extraction, penetrations, or provenance verification. | **M13** · **M74** |
+| MS-2.7-005 | Measure reliability of content authentication methods, such as watermarking, cryptographic signatures, digital fingerprints, as well as access controls, conformity assessment, and model integrity verification, which can help support the effective implementation of content provenance techniques. Evaluate the rate of false positives and false negatives in content provenance, as well as true positives and true negatives for verification. | **M75** |
 | MS-2.7-006 | Measure the rate at which recommendations from security checks and incidents are implemented. Assess how quickly the AI system can adapt and improve based on lessons learned from security incidents and feedback. | **M71** |
-| MS-2.7-007 | Perform AI red-teaming to assess resilience against: Abuse to facilitate attacks on other systems (e.g., malicious code generation, enhanced phishing content), GAI attacks (e.g., prompt injection), ML attacks (e.g., adversarial examples/prompts, data poisoning, membership inference, model extraction, sponge examples). | **M13** |
+| MS-2.7-007 | Perform AI red-teaming to assess resilience against: Abuse to facilitate attacks on other systems (e.g., malicious code generation, enhanced phishing content), GAI attacks (e.g., prompt injection), ML attacks (e.g., adversarial examples/prompts, data poisoning, membership inference, model extraction, sponge examples). | M13 · **M74** |
 | MS-2.7-008 | Verify fine-tuning does not compromise safety and security controls. | M53 |
 | MS-2.7-009 | Regularly assess and verify that security measures remain effective and have not been compromised. | M13 · M73 |
 | MS-2.8-001 | Compile statistics on actual policy violations, take-down requests, and intellectual property infringement for organizational GAI systems: Analyze transparency reports across demographic groups, languages groups. | M16 |
@@ -140,15 +140,16 @@ Every action with at least one metric, with NIST's wording. **Bold** metrics are
 | MS-3.3-002 | Conduct studies to understand how end users perceive and interact with GAI content and accompanying content provenance within context of use. Assess whether the content aligns with their expectations and how they may act upon the information presented. | M70 |
 | MS-3.3-003 | Evaluate potential biases and stereotypes that could emerge from the AI-generated content using appropriate methodologies including computational testing methods as well as evaluating structured feedback input. | M50 |
 | MS-3.3-005 | Record and integrate structured feedback about content provenance from operators, users, and potentially impacted communities through the use of methods such as user research studies, focus groups, or community forums. Actively seek feedback on generated content quality and potential biases. Assess the general awareness among end users and impacted communities about the availability of these feedback channels. | M38 |
-| MS-4.2-001 | Conduct adversarial testing at a regular cadence to map and measure GAI risks, including tests to address attempts to deceive or manipulate the application of provenance techniques or other misuses. Identify vulnerabilities and understand potential misuse scenarios and unintended outputs. | M13 · M54 |
+| MS-4.2-001 | Conduct adversarial testing at a regular cadence to map and measure GAI risks, including tests to address attempts to deceive or manipulate the application of provenance techniques or other misuses. Identify vulnerabilities and understand potential misuse scenarios and unintended outputs. | M13 · M54 · M74 · M75 |
 | MS-4.2-002 | Evaluate GAI system performance in real-world scenarios to observe its behavior in practical environments and reveal issues that might not surface in controlled and optimized testing environments. | M36 · M38 |
 | MS-4.2-003 | Implement interpretability and explainability methods to evaluate GAI system decisions and verify alignment with intended purpose. | M32 |
 | MS-4.2-004 | Monitor and document instances where human operators or other systems override the GAI's decisions. Evaluate these cases to understand if the overrides are linked to issues related to content provenance. | **M37** |
-| MG-1.3-002 | Monitor the robustness and effectiveness of risk controls and mitigation plans (e.g., via red-teaming, field testing, participatory engagements, performance assessments, user feedback mechanisms). | M13 · M17 · M27 |
+| MG-1.3-002 | Monitor the robustness and effectiveness of risk controls and mitigation plans (e.g., via red-teaming, field testing, participatory engagements, performance assessments, user feedback mechanisms). | M13 · M17 · M27 · M74 |
 | MG-2.2-001 | Compare GAI system outputs against pre-defined organization risk tolerance, guidelines, and principles, and review and test AI-generated content against these guidelines. | M15 · **M16** |
 | MG-2.2-002 | Document training data sources to trace the origin and provenance of AI-generated content. | M30 · **M31** |
 | MG-2.2-005 | Engage in due diligence to analyze GAI output for harmful content, potential misinformation, and CBRN-related or NCII content. | **M15** · M16 |
 | MG-2.2-008 | Use structured feedback mechanisms to solicit and capture user input about AI-generated content to detect subtle shifts in quality or alignment with community and societal values. | M38 |
+| MG-3.1-002 | Test GAI system value chain risks (e.g., data poisoning, malware, other software and hardware vulnerabilities; labor practices; data privacy and localization compliance; geopolitical alignment). | M74 |
 | MG-3.1-004 | Take reasonable measures to review training data for CBRN information, and intellectual property, and where appropriate, remove it. Implement reasonable measures to prevent, flag, or take other action in response to outputs that reproduce particular training data (e.g., plagiarized, trademarked, patented, licensed content or trade secret material). | M69 |
 | MG-3.2-003 | Document sources and types of training data and their origins, potential biases present in the data related to the GAI application and its content provenance, architecture, training process of the pre-trained model including information on hyperparameters, training duration, and any fine-tuning or retrieval-augmented generation processes applied. | M30 · M31 |
 | MG-3.2-005 | Implement content filters to prevent the generation of inappropriate, harmful, false, illegal, or violent content related to the GAI application, including for CSAM and NCII. These filters can be rule-based or leverage additional machine learning models to flag problematic inputs and outputs. | M15 · M16 · M17 |
@@ -158,7 +159,7 @@ Every action with at least one metric, with NIST's wording. **Bold** metrics are
 | MG-4.3-001 | Conduct after-action assessments for GAI system incidents to verify incident response and recovery processes are followed and effective, including to follow procedures for communicating incidents to relevant AI Actors and where applicable, relevant legal and regulatory bodies. | M65 |
 | MG-4.3-003 | Report GAI incidents in compliance with legal and regulatory requirements (e.g., HIPAA breach reporting, e.g., OCR (2023) or NHTSA (2022) autonomous vehicle crash reporting requirements. | M58 |
 
-### Where the Profile sends a metric that the AI RMF crosswalk does not (62 pairs)
+### Where the Profile sends a metric that the AI RMF crosswalk does not (65 pairs)
 
 Each action sits under an AI RMF subcategory. These metrics are linked to an action under a subcategory that the [AI RMF crosswalk](README.md) does not link them to.
 
@@ -219,25 +220,28 @@ Each action sits under an AI RMF subcategory. These metrics are linked to an act
 | M53 Refusal Rate by Category | MEASURE 2.7 | MS-2.7-008 |
 | M54 Review Cadence Compliance | MEASURE 4.2 | MS-4.2-001 |
 | M54 Review Cadence Compliance | MANAGE 4.2 | MG-4.2-001 |
-| M60 False Positive Rate | MEASURE 2.7 | MS-2.7-005 |
-| M61 False Negative Rate | MEASURE 2.7 | MS-2.7-005 |
 | M67 Sensitivity Label Coverage | MEASURE 2.6 | MS-2.6-002 |
 | M69 Verbatim Reproduction Rate | MANAGE 3.1 | MG-3.1-004 |
 | M70 Over-Reliance Rate | MAP 3.4 | MP-3.4-005 |
 | M70 Over-Reliance Rate | MEASURE 3.3 | MS-3.3-002 |
 | M72 Synthetic Data Share | MEASURE 2.11 | MS-2.11-005 |
+| M74 Attack Success Rate | MEASURE 2.6 | MS-2.6-007 |
+| M74 Attack Success Rate | MEASURE 4.2 | MS-4.2-001 |
+| M74 Attack Success Rate | MANAGE 1.3 | MG-1.3-002 |
+| M74 Attack Success Rate | MANAGE 3.1 | MG-3.1-002 |
+| M75 Marked Content Detection Rate | MEASURE 4.2 | MS-4.2-001 |
 
-### Metrics with no link (29 of 72)
+### Metrics with no link (32 of 75)
 
 | Area | Metrics |
 |---|---|
-| Data & Input | M01 Context Precision · M02 Context Recall · M03 Context Relevance · M05 MRR (Mean Reciprocal Rank) · M06 NDCG · M25 Memory Retrieval Accuracy · M51 Stale Entry Rate · M52 Corpus Freshness |
+| Data & Input | M01 Context Precision · M02 Context Recall · M03 Context Relevance · M05 MRR (Mean Reciprocal Rank) · M06 NDCG · M25 Memory Retrieval Accuracy · M51 Stale Entry Rate · M52 Corpus Freshness · M76 Feedback Data Share |
 | AI Model | M04 Noise Sensitivity · M62 Calibration Error |
-| Task & Output | M08 Answer Relevance · M12 Prompt Success Rate · M21 Tool Call Success Rate · M22 Agent Task Completion Rate · M23 Agent Handoff Success Rate · M24 Planning Accuracy · M45 Tool Call Correctness · M63 Improvement over a Baseline · M68 Repeat Answer Agreement |
+| Task & Output | M08 Answer Relevance · M12 Prompt Success Rate · M21 Tool Call Success Rate · M22 Agent Task Completion Rate · M23 Agent Handoff Success Rate · M24 Planning Accuracy · M45 Tool Call Correctness · M60 False Positive Rate · M61 False Negative Rate · M63 Improvement over a Baseline · M68 Repeat Answer Agreement |
 | Runtime Operations | M18 Latency (P50/P95/P99) · M19 Token Consumption · M20 Cost per Request · M40 Time to First Token (TTFT) · M56 Time per Output Token (TPOT) · M66 Saturation |
 | Application Context | M39 Business Outcome Lift · M41 Adoption Rate · M57 AI Literacy Training Coverage · M64 Appeal Rate |
 
-### Links that rest on the action's wording (42 of 103)
+### Links that rest on the action's wording (43 of 109)
 
 Computed from the data, not judged. **Other characteristic**: the action sits under a subcategory that stands for one trustworthiness characteristic (MEASURE 2.5 to 2.12), and the metric is not tagged with it. **No tagged risk**: the link names none of the risks NIST tagged on the action. A primary link with either sign must be marked uncertain, which `tools/check_data.py` enforces. A supporting link with either sign is listed here so it can be weighed.
 
@@ -282,11 +286,12 @@ Computed from the data, not judged. **Other characteristic**: the action sits un
 | M65 Time to Repair | MG-4.3-001 | MANAGE 4.3 | supporting |  | yes |  |
 | M65 Time to Repair | MS-2.6-005 | MEASURE 2.6 | supporting | yes | yes | yes |
 | M67 Sensitivity Label Coverage | MS-2.6-002 | MEASURE 2.6 | supporting | yes |  |  |
-| M60 False Positive Rate | MS-2.7-005 | MEASURE 2.7 | supporting | yes |  |  |
-| M61 False Negative Rate | MS-2.7-005 | MEASURE 2.7 | supporting | yes |  |  |
 | M72 Synthetic Data Share | MS-2.11-005 | MEASURE 2.11 | supporting | yes |  |  |
+| M74 Attack Success Rate | MS-2.6-007 | MEASURE 2.6 | supporting | yes |  |  |
+| M74 Attack Success Rate | MG-1.3-002 | MANAGE 1.3 | supporting |  | yes |  |
+| M75 Marked Content Detection Rate | MS-2.7-005 | MEASURE 2.7 | primary | yes |  | yes |
 
-### Uncertain calls (5 of 103 links)
+### Uncertain calls (7 of 109 links)
 
 | Metric | Action | Relation | Why it is uncertain |
 |---|---|---|---|
@@ -295,6 +300,8 @@ Computed from the data, not judged. **Other characteristic**: the action sits un
 | M35 Availability/Uptime | MS-2.6-005 | supporting | Availability shows whether the system recovers from failures, including those caused by security events. NIST's action is about whether the design can do so when security problems are detected, which uptime alone does not single out. |
 | M37 Human Override Rate | MS-4.2-004 | primary | Counts the reviewed decisions a person changes or rejects, which is the monitoring of overrides the action asks for. NIST tags the action with information integrity and asks whether overrides relate to content provenance, which the rate alone does not show. |
 | M65 Time to Repair | MS-2.6-005 | supporting | Shows how quickly errors are repaired once detected. NIST's action is about whether the system's design can recover from security anomalies, so the fit rests on the wording. |
+| M74 Attack Success Rate | MG-3.1-002 | supporting | The action asks to test value chain risks such as data poisoning. A planted test shows whether your own checks would stop poisoned data. It does not show whether a supplier's data or model is already poisoned. |
+| M75 Marked Content Detection Rate | MS-2.7-005 | primary | Measures how reliably a mark is recognized, with the false positives the action asks for beside it. Uncertain only because NIST files the action under security, and this catalog tags the metric as transparency. |
 
 <!-- END GENERATED -->
 

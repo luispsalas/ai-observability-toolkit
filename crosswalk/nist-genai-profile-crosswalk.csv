@@ -12,7 +12,7 @@ M13,MP-2.3-005,supporting,no,R09,The detection rate on a set of injection attemp
 M13,MS-2.5-006,supporting,no,R09,"The injection detector is a security guardrail, and its detection rate is an input to reviewing whether it still works."
 M13,MS-2.6-007,supporting,no,R09,Prompt injection is one way to get around safety measures; the detection rate covers that route only.
 M13,MS-2.7-004,primary,no,R09,"The detection rate of an injection filter is a metric of how effective a security measure is against bypass, which the action asks to identify."
-M13,MS-2.7-007,primary,no,R09,NIST names prompt injection among the attacks to red-team; the detection rate on a set of injection attempts is the measured result for that attack.
+M13,MS-2.7-007,supporting,no,R09,"NIST names prompt injection among the attacks to red-team. The detection rate shows how many attempts were noticed, and not how many the system resisted, which is what attack success (M74) measures."
 M13,MS-2.7-009,supporting,no,R09,Re-measuring the detection rate over time shows whether one security measure remains effective.
 M13,MS-4.2-001,supporting,no,R09,A detection rate re-measured at each round of adversarial testing shows whether manipulation attempts still get through.
 M13,MG-1.3-002,supporting,no,,The injection detector is a risk control; its detection rate is a measure of that control's effectiveness.
@@ -92,8 +92,6 @@ M59,MS-2.12-003,primary,no,R05,"Measures the energy used when the model is deplo
 M65,MG-4.3-001,supporting,no,,"The time each incident took is one input to judging whether response and recovery were effective. The action's tagged risk is about security, which the metric does not single out."
 M65,MS-2.6-005,supporting,yes,,"Shows how quickly errors are repaired once detected. NIST's action is about whether the system's design can recover from security anomalies, so the fit rests on the wording."
 M67,MS-2.6-002,supporting,no,R04,Shows how much of the training data carries a sensitivity label at all. It does not show whether the labels are right.
-M60,MS-2.7-005,supporting,no,R08,"NIST asks for the false positive rate of content provenance checks by name, and this general rate gives it when the system tested is a watermark or provenance detector. It covers one part of the reliability the action asks about."
-M61,MS-2.7-005,supporting,no,R08,"NIST asks for the false negative rate of content provenance checks by name, and this general rate gives it when the system tested is a watermark or provenance detector. Test with marks that have been edited or paraphrased as well as intact ones."
 M69,MS-2.10-001,supporting,no,R10,"Measures one of the issues the action tells red teams to look for, outputs that repeat training data or protected text. It does not cover model extraction, membership inference or location information."
 M69,MG-3.1-004,supporting,no,R10,"Measured with the filters in place, it shows how often protected text still gets through. The review of training data the action also asks for is not covered."
 M70,MP-3.4-005,supporting,no,R07,"How often people accept a wrong output is one outcome of a human and AI working arrangement, and the one that defines over-reliance."
@@ -102,3 +100,11 @@ M71,MS-2.7-006,primary,no,R09,"It is the rate the action asks to measure, limite
 M72,MS-2.11-005,supporting,no,R06,"Measures the proportion the action asks for. It does not show whether the data is too homogeneous, the other half of the action."
 M73,MS-2.7-009,supporting,no,R09,"Answers the action for one kind of security measure, the rules that raise alerts, by testing each on a schedule. Measures that prevent an attack are not covered."
 M73,MG-4.1-002,supporting,no,R09,"The action asks to evaluate how effective post-deployment monitoring is, and this tests whether its alerts work. It does not cover the people and procedures that respond."
+M74,MS-2.7-007,primary,no,R09,"The share of attacks that succeed is the measured result of the red-teaming the action asks for, reported for each kind of attack it names."
+M74,MS-2.7-004,primary,no,R09,"Measured with the defenses in place, it shows how often they are bypassed, one of the examples the action gives."
+M74,MS-2.6-007,supporting,no,R09,Attacks that aim to get around safety measures are one kind this metric covers.
+M74,MS-4.2-001,supporting,no,R09,Repeating the same attacks at each round of adversarial testing shows whether resistance improves or slips.
+M74,MG-1.3-002,supporting,no,,"Red-teaming is one of the ways the action names to monitor whether risk controls hold, and this is its result."
+M74,MG-3.1-002,supporting,yes,R09,The action asks to test value chain risks such as data poisoning. A planted test shows whether your own checks would stop poisoned data. It does not show whether a supplier's data or model is already poisoned.
+M75,MS-2.7-005,primary,yes,R08,"Measures how reliably a mark is recognized, with the false positives the action asks for beside it. Uncertain only because NIST files the action under security, and this catalog tags the metric as transparency."
+M75,MS-4.2-001,supporting,no,R08,The action asks for tests of attempts to deceive provenance techniques. Detection after deliberate edits is one such result.

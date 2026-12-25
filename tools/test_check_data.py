@@ -27,7 +27,7 @@ FILES = ["README.md", "data/metrics.csv", "data/areas.csv", "data/nist-ai-rmf.cs
          "sources/eu-ai-act-consolidated-2026-07-27.xhtml",
          "crosswalk/eu-code-and-gdpr-crosswalk.csv", "sources/eu-gpai-code-transparency.txt",
          "sources/eu-gpai-code-copyright.txt", "sources/eu-gpai-code-safety.txt",
-         "sources/eu-gpai-code-model-documentation-form.txt",
+         "sources/eu-gpai-code-model-documentation-form.txt", "sources/eu-marking-code.txt",
          "sources/eu-gdpr-2016-679.xhtml", "sources/eu-gdpr-consolidated-2016-05-04.xhtml"]
 
 

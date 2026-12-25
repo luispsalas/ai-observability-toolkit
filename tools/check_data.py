@@ -23,7 +23,7 @@ OPTIONAL = {"toolkit_use_cases"}  # filled in as use cases are written
 
 # How many rows the checks expect to see. A check that inspects fewer rows than
 # this fails loudly instead of passing quietly on an empty or truncated file.
-EXPECTED_METRICS = 72
+EXPECTED_METRICS = 75
 EXPECTED_AREAS = 6
 EXPECTED_NIST = (19, 72)  # AI RMF 1.0 categories, subcategories
 
@@ -59,6 +59,7 @@ GPAI_CODE = {
     "S165": "sources/eu-gpai-code-safety.txt",
     "S166": "sources/eu-gpai-code-model-documentation-form.txt",
 }
+MARKING_CODE = ("S169", "sources/eu-marking-code.txt")
 GDPR = "S167"
 GDPR_ACT, GDPR_CONSOLIDATED = "sources/eu-gdpr-2016-679.xhtml", "sources/eu-gdpr-consolidated-2016-05-04.xhtml"
 CODE_GDPR_COLUMNS = ["item_id", "source", "provision", "act_duty", "relation", "uncertain", "rationale", "basis_quote"]
@@ -319,6 +320,22 @@ def _code_sections(raw, form=False):
     for k, m in enumerate(heads):
         end = heads[k + 1].start() if k + 1 < len(heads) else len(raw)
         out.setdefault(("Form, " if form else "") + _ws(m.group(1)), _ws(raw[m.end():end]))
+    return out
+
+
+def _marking_sections(raw):
+    """Section name -> text, for the code on marking content. Its two sections number their measures alike,
+    so each name carries its section. The table of contents, which repeats every heading, and the glossary are skipped."""
+    cuts = [raw.index("Section 1: Marking and detection of AI-generated"), raw.index("Section 2: Labelling deep fakes"), raw.index("\fAnnex\n")]
+    out = {}
+    for n in (1, 2):
+        part = raw[cuts[n - 1]:cuts[n]].split("Glossary\n")[0]
+        heads = list(re.finditer(r"^\f?((?:Commitment|Measure|Sub-measure) \d+(?:\.\d+)*)(?::|(?<=\.\d)\.(?= Making)) ", part, re.M))
+        for k, m in enumerate(heads):
+            name = f"Section {n}, {m.group(1)}"
+            if name in out:
+                raise ValueError(f"{name} appears twice in the code on marking content")
+            out[name] = _ws(part[m.end():heads[k + 1].start() if k + 1 < len(heads) else len(part)])
     return out
 
 
@@ -865,6 +882,7 @@ def check(root, disabled=()):
     d["ixh"], d["ix"] = read(root / "crosswalk/iso-42001-crosswalk.csv")
     d["cgh"], d["cg"] = read(root / "crosswalk/eu-code-and-gdpr-crosswalk.csv")
     d["code"] = {k: _code_sections((root / v).read_text(encoding="utf-8"), form=k == "S166") for k, v in GPAI_CODE.items()}
+    d["code"][MARKING_CODE[0]] = _marking_sections((root / MARKING_CODE[1]).read_text(encoding="utf-8"))
     d["gdpr_act"] = _xhtml_text((root / GDPR_ACT).read_text(encoding="utf-8"))
     d["gdpr_articles"] = _eu_articles((root / GDPR_CONSOLIDATED).read_text(encoding="utf-8"))
     d["readme"] = (root / "README.md").read_text(encoding="utf-8")

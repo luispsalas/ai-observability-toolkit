@@ -167,3 +167,14 @@ S165,Code of Practice for General-Purpose AI Models: Safety and Security Chapter
 S166,Model Documentation Form (Code of Practice for General-Purpose AI Models),European Commission,2025,"published 2025-07-10, read 2026-12-25",https://ec.europa.eu/newsroom/dae/redirection/document/118118,standard
 S167,Regulation (EU) 2016/679 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (General Data Protection Regulation),European Parliament and Council of the European Union,2016,CELEX:32016R0679,https://eur-lex.europa.eu/eli/reg/2016/679/oj,regulation
 S168,The Digital Omnibus Regulation Proposal (Legislative Train Schedule),European Parliament,2026,"procedure 2025/0360(COD), as of 2026-12-13, read 2026-12-25",https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-digital-package,documentation
+S169,Code of Practice on Transparency of AI-Generated Content,Kalina Bontcheva and Anja Bechmann (chairs),2026,"published 2026-06-10, read 2026-12-25",https://ec.europa.eu/newsroom/dae/redirection/document/129555,standard
+S170,Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations,Apostol Vassilev et al.,2025,NIST AI 100-2e2025; doi:10.6028/NIST.AI.100-2e2025,https://doi.org/10.6028/NIST.AI.100-2e2025,report
+S171,On Adaptive Attacks to Adversarial Example Defenses,Florian Tramer et al.,2020,arXiv:2002.08347,https://arxiv.org/abs/2002.08347,preprint
+S172,Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples,Alexandra Souly et al.,2025,arXiv:2510.07192,https://arxiv.org/abs/2510.07192,preprint
+S173,On the Reliability of Watermarks for Large Language Models,John Kirchenbauer et al.,2024,ICLR 2024; arXiv:2306.04634,https://arxiv.org/abs/2306.04634,paper
+S174,Can AI-Generated Text be Reliably Detected?,Vinu Sankar Sadasivan et al.,2025,arXiv:2303.11156v4,https://arxiv.org/abs/2303.11156,preprint
+S175,Who Gets Flagged? The Pluralistic Evaluation Gap in AI Content Watermarking,Alexander Nemecek et al.,2026,arXiv:2604.13776v3,https://arxiv.org/abs/2604.13776,preprint
+S176,Data Feedback Loops: Model-driven Amplification of Dataset Biases,"Rohan Taori, Tatsunori B. Hashimoto",2023,PMLR 202; arXiv:2209.03942,https://proceedings.mlr.press/v202/taori23a.html,paper
+S177,Runaway Feedback Loops in Predictive Policing,Danielle Ensign et al.,2018,PMLR 81:1-12; arXiv:1706.09847,https://proceedings.mlr.press/v81/ensign18a.html,paper
+S178,Retraining Seeks Stable Signals,Moritz Hardt,2026,arXiv:2607.15623,https://arxiv.org/abs/2607.15623,preprint
+S179,The Denominator Problem in AI Governance,Michael A. Santoro,2026,"Tech Policy Press, published 2026-04-24, read 2026-12-25",https://techpolicy.press/the-denominator-problem-in-ai-governance,report
