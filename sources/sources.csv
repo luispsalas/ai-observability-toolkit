@@ -95,3 +95,18 @@ S93,vLLM online serving benchmark (vllm/benchmarks/serve.py),vLLM project,2026,g
 S94,Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale,Banruo Liu et al.,2026,arXiv:2608.00101 (v2),https://arxiv.org/abs/2608.00101,preprint
 S95,HarnessTax: How Much Does the Harness Matter for Coding Agents?,Melissa Z. Pan et al.,2026,arXiv:2612.05657,https://arxiv.org/abs/2612.05657,preprint
 S96,Staying in the loop: Measuring human oversight of agent-mediated AI research,OpenAI,2026,"openai.com, 2026-12-18",https://openai.com/index/human-oversight-of-ai-research/,report
+S97,Measuring the environmental impact of delivering AI at Google Scale,Cooper Elsworth et al. (Google),2025,arXiv:2508.15734,https://arxiv.org/abs/2508.15734,preprint
+S98,"Energy use of AI inference, efficiency pathways, and test-time scaling",Felipe Oviedo et al.,2026,doi:10.1016/j.joule.2026.102430 (preprint arXiv:2509.20241),https://doi.org/10.1016/j.joule.2026.102430,paper
+S99,How much water and electricity does AI use?,OpenAI,2026,"openai.com, 2026-12-09",https://openai.com/index/how-much-water-and-electricity-does-ai-use/,report
+S100,Power Hungry Processing: Watts Driving the Cost of AI Deployment?,Alexandra Sasha Luccioni et al.,2024,doi:10.1145/3630106.3658542 (preprint arXiv:2311.16863),https://doi.org/10.1145/3630106.3658542,paper
+S101,"Software Carbon Intensity (SCI) Specification, version 1.1.0",Green Software Foundation,2026,sci.greensoftware.foundation (read 2026-12-24),https://sci.greensoftware.foundation/,standard
+S102,On Calibration of Modern Neural Networks,Chuan Guo et al.,2017,arXiv:1706.04599,https://arxiv.org/abs/1706.04599,preprint
+S103,Measuring Calibration in Deep Learning,Jeremy Nixon et al.,2019,"arXiv:1904.01685 (v2, 2020)",https://arxiv.org/abs/1904.01685,preprint
+S104,Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs,Miao Xiong et al.,2023,arXiv:2306.13063,https://arxiv.org/abs/2306.13063,preprint
+S105,The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets,"Takaya Saito, Marc Rehmsmeier",2015,doi:10.1371/journal.pone.0118432,https://doi.org/10.1371/journal.pone.0118432,paper
+S106,When combinations of humans and AI are useful: A systematic review and meta-analysis,Michelle Vaccaro et al.,2024,doi:10.1038/s41562-024-02024-1,https://doi.org/10.1038/s41562-024-02024-1,paper
+S107,A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models,Evangelia Christodoulou et al.,2019,doi:10.1016/j.jclinepi.2019.02.004,https://doi.org/10.1016/j.jclinepi.2019.02.004,paper
+S108,Regulation (EU) 2022/2065 on a Single Market For Digital Services (Digital Services Act),European Parliament and Council,2022,CELEX:32022R2065,https://eur-lex.europa.eu/eli/reg/2022/2065/oj,regulation
+S109,Medicare Advantage Insurers Made Nearly 53 Million Prior Authorization Determinations in 2024,Jeannie Fuglesten Biniek et al. (KFF),2026,"kff.org, 2026-01-28",https://www.kff.org/medicare/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/,report
+S110,Incident Metrics in SRE: Critically Evaluating MTTR and Friends,Štěpán Davidovič (Google),2021,sre.google/resources/practices-and-processes/incident-metrics-in-sre,https://sre.google/resources/practices-and-processes/incident-metrics-in-sre/,report
+S111,vLLM documentation: Metrics,vLLM project,2026,docs.vllm.ai/en/latest/design/metrics (read 2026-12-24),https://docs.vllm.ai/en/latest/design/metrics.html,documentation

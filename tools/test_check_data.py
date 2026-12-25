@@ -116,7 +116,7 @@ FAULTS = {
     # M32 has a primary AI RMF link under its characteristic and only supporting Profile links, so r28 stays silent.
     "r20": ("a characteristic that contradicts the crosswalk", edit_rows("metrics.csv",
              lambda r: [x.__setitem__(r[0].index("characteristic"), "valid_reliable") for x in r if x[0] == "M32"])),
-    "r21": ("an assessed row citing a source that is not registered", set_cell("metric-audit.csv", 7, "sources", "S03;S99")),
+    "r21": ("an assessed row citing a source that is not registered", set_cell("metric-audit.csv", 7, "sources", "S03;S999")),
     "r22": ("a source registered twice under one id", set_cell("sources.csv", 16, "id", "S15")),
     "r23": ("a question naming a metric that does not exist", set_cell("business-questions.csv", 1, "metric_ids", "M41;M38;M99")),
     "r24": ("a hand edit to the generated template", set_cell("scorecard-template.csv", 1, "card_target", "≥ 0.5")),

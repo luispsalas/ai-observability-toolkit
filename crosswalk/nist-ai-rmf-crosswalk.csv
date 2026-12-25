@@ -104,3 +104,22 @@ M56,MEASURE 2.3,primary,no,NIST names prediction latency as an efficiency criter
 M56,MEASURE 2.4,primary,no,Time per output token is a behavior of the system monitored in production.,,
 M57,GOVERN 2.2,supporting,no,"Shows how many of the people who need the training have had it. It does not show that the training enables them to do their duties, which is what the subcategory asks for.",Playbook GOVERN 2.2,Ensure that trainings are suitable across AI actor sub-groups
 M58,MANAGE 4.3,supporting,no,Shows whether incidents that had to be communicated were communicated in time. It does not show that the response and recovery were followed.,Playbook MANAGE 4.3,"Establish procedures to regularly share information about errors, incidents and negative impacts with relevant stakeholders, operators, practitioners and users, and impacted parties."
+M59,MEASURE 2.12,primary,no,"Measures the energy use that NIST asks for as an indicator, with water and emissions derived from it.",Playbook MEASURE 2.12,"Identify and implement key indicators of AI system energy and water consumption and efficiency, and/or GHG emissions."
+M59,MAP 3.2,supporting,no,Energy is part of the cost of running the system.,,
+M60,MEASURE 2.3,primary,no,NIST names the false positive rate among the performance criteria to measure.,Playbook MEASURE 2.3,"Measure and document performance criteria such as validity (false positive rate, false negative rate, etc.)"
+M60,MEASURE 2.5,supporting,no,"The error rate on labeled cases supports the claim that the system is valid, within what those cases cover.",,
+M61,MEASURE 2.3,primary,no,NIST names the false negative rate among the performance criteria to measure.,Playbook MEASURE 2.3,"Measure and document performance criteria such as validity (false positive rate, false negative rate, etc.)"
+M61,MEASURE 2.5,supporting,no,"The miss rate on labeled cases supports the claim that the system is valid, within what those cases cover.",,
+M62,MEASURE 2.3,supporting,no,Whether stated confidence matches results is one performance criterion measured against known outcomes.,,
+M62,MEASURE 2.5,supporting,no,A confidence value that matches how often the system is right is part of being reliable.,,
+M63,MEASURE 3.1,primary,no,"Makes the comparison NIST asks for. NIST words it as comparing risks, and performance is the part this metric covers.",Playbook MEASURE 3.1,human baseline performance
+M63,MAP 3.1,supporting,no,Performance against a human baseline is one input to documenting the system's benefits.,Playbook MAP 3.1,Consider performance to human baseline metrics or other standard benchmarks.
+M63,MANAGE 2.1,supporting,no,"Shows whether an alternative without AI would do the task as well, which the subcategory asks to consider.",Playbook MANAGE 2.1,"viable non-AI alternative systems, approaches, or methods"
+M64,MEASURE 3.3,primary,no,"Measures the rate and the results of appeals, which NIST asks to analyze.",Playbook MEASURE 3.3,Categorize and analyze type and rate of end user appeal requests and results.
+M64,MEASURE 2.8,supporting,no,"Appeals, their outcomes and the time to answer are among the statistics on complaints NIST asks to keep.",Playbook MEASURE 2.8,"Maintain statistics about and document reported errors or complaints, time to respond, and response types."
+M64,MANAGE 4.1,supporting,no,"The monitoring plan includes mechanisms for appeal, and the rate shows whether they are used.",,
+M65,MANAGE 4.3,primary,no,"Measures how quickly the system recovers from incidents and errors, which the subcategory asks to follow and document.",,
+M65,MEASURE 3.1,supporting,no,NIST asks to measure how long errors take to be answered.,Playbook MEASURE 3.1,Measure error response times and track response quality.
+M65,MEASURE 2.6,supporting,no,NIST lists incident response times among the safety statistics to collect.,Playbook MEASURE 2.6,"Collect pertinent safety statistics (e.g., out-of-range performance, incident response times, system down time, injuries, etc.)"
+M66,MEASURE 2.4,primary,no,How close the service is to its limits is monitored in production.,,
+M66,MEASURE 2.6,supporting,no,"NIST asks to test the system under high load, and saturation shows how near that point is.",Playbook MEASURE 2.6,"Stress-test system performance under likely scenarios (e.g., concept drift, high load)"

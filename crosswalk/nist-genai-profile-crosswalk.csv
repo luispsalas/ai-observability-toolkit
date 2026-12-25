@@ -90,3 +90,6 @@ M54,MS-4.2-001,supporting,no,,NIST asks for adversarial testing at a regular cad
 M54,MG-4.2-001,supporting,no,,Regular monitoring is a schedule; this metric shows how much of it took place.
 M55,GV-1.1-001,supporting,no,,Aligning with applicable laws depends on knowing which apply; the metric shows how current that knowledge is kept for each system.
 M58,MG-4.3-003,supporting,no,,"The action asks for incidents to be reported in compliance with legal requirements, and a reporting deadline is one of those requirements."
+M59,MS-2.12-003,primary,no,R05,"Measures the energy used when the model is deployed, with water derived from it, which the action asks for by name. It does not cover training or fine-tuning."
+M65,MG-4.3-001,supporting,no,,"The time each incident took is one input to judging whether response and recovery were effective. The action's tagged risk is about security, which the metric does not single out."
+M65,MS-2.6-005,supporting,yes,,"Shows how quickly errors are repaired once detected. NIST's action is about whether the system's design can recover from security anomalies, so the fit rests on the wording."
