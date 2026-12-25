@@ -32,7 +32,7 @@ The other crosswalks separate primary from supporting evidence. This one does no
 
 1. **Clauses.** The numbers and headings of clauses 4 to 10 come from the [published contents page](https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download) of ISO/IEC 42001:2023. Those of Annex B come from the crosswalk.
 2. **The public crosswalk.** Its 281 rows were read into a table by a script. Two were left out because the clause number and the heading beside it belong to different clauses (MAP 1.4 to B.2.2, and GOVERN 3.2 to B.3.2).
-3. **Linking.** Following the NIST route alone gives far too many pairs, since a clause such as B.5.4 is tied to 16 subcategories. A pair was kept only where the item clearly belongs under the clause's heading. Nine links were added where the heading fits and no route exists.
+3. **Linking.** Following the NIST route alone gives far too many pairs, since a clause such as B.5.4 is tied to 16 subcategories. A pair was kept only where the item clearly belongs under the clause's heading. Links with no route were added only where the heading fits, and each is marked as an own reading.
 4. **Checking.** `tools/check_data.py` fails if a route does not hold on both sides, or if an own reading is not marked uncertain. The tables below are generated from the CSV files by `tools/build_crosswalk_summary.py`.
 
 ## Findings
@@ -43,7 +43,7 @@ The other crosswalks separate primary from supporting evidence. This one does no
 
 **Two headings about data have no metric.** The public crosswalk ties acquiring data (B.7.3) and preparing it (B.7.6) to subcategories this toolkit links to, but no item measures either one. The catalog covers the quality and origin of data once it is in use.
 
-**The incident register reaches further than NIST's framework suggests.** Its fit with corrective action (10.2) is one of the clearest by heading, since the register records each cause and its correction. The public crosswalk ties that clause only to a subcategory no item here reaches, so the link is recorded as an own reading.
+**The incident register reaches further than NIST's framework suggests.** Its fit with corrective action (10.2) is one of the clearest by heading, since the register records each cause and its correction. The public crosswalk ties that clause only to a subcategory no item here reaches, so the link is recorded as an own reading. The share of recommended fixes completed on time (M71) is linked to the same clause in the same way.
 
 ## Quality models: where they stand
 
@@ -75,7 +75,7 @@ Ids are from the [source registry](../sources/sources.csv).
 
 <!-- GENERATED: do not edit by hand -->
 
-84 links from 45 metrics and 10 evidence records to 29 of 70 clauses. 18 are marked uncertain, 9 of them because they are this toolkit's own reading.
+87 links from 47 metrics and 10 evidence records to 29 of 70 clauses. 19 are marked uncertain, 10 of them because they are this toolkit's own reading.
 
 ### Requirements (clauses 4 to 10): 13 of 32 with an item
 
@@ -111,10 +111,10 @@ A question mark means the link is uncertain.
 | 9.2.1 | General (internal audit) | M54 Review Cadence Compliance? |
 | 9.2.2 | Internal audit programme | none |
 | 9.3.1 | General (management review) | none |
-| 9.3.2 | Management review inputs | M36 Error Rate · M58 Incident Reporting Timeliness · M65 Time to Repair · E10 Incident register |
+| 9.3.2 | Management review inputs | M36 Error Rate · M58 Incident Reporting Timeliness · M65 Time to Repair · E10 Incident register · M71 Corrective Action Completion |
 | 9.3.3 | Management review results | none |
 | 10.1 | Continual improvement | M38 User Satisfaction Score · M39 Business Outcome Lift? |
-| 10.2 | Nonconformity and corrective action | E10 Incident register? |
+| 10.2 | Nonconformity and corrective action | E10 Incident register? · M71 Corrective Action Completion? |
 
 ### Guidance on the controls (Annex B): 16 of 38 with an item
 
@@ -148,7 +148,7 @@ A question mark means the link is uncertain.
 | B.7.2 | Data for development and enhancement of AI system | none |
 | B.7.3 | Acquisition of data | none |
 | B.7.4 | Quality of data for AI systems | M29 Data Quality Rule Coverage · M51 Stale Entry Rate |
-| B.7.5 | Data provenance | M30 Metadata Completeness · M31 Lineage Coverage |
+| B.7.5 | Data provenance | M30 Metadata Completeness · M31 Lineage Coverage · M72 Synthetic Data Share |
 | B.7.6 | Data preparation | none |
 | B.8.2 | System documentation and information for users | M32 Explainability Score? |
 | B.8.3 | External reporting | M38 User Satisfaction Score? · M64 Appeal Rate |
@@ -161,7 +161,7 @@ A question mark means the link is uncertain.
 | B.10.3 | Suppliers | M35 Availability/Uptime |
 | B.10.4 | Customers | none |
 
-### Uncertain calls (18 of 84 links)
+### Uncertain calls (19 of 87 links)
 
 | Item | Clause | Route | Why it is uncertain |
 |---|---|---|---|
@@ -183,6 +183,7 @@ A question mark means the link is uncertain.
 | M32 Explainability Score | B.8.2 | MEASURE 2.9 | Shows whether explanations hold up, which bears on what users can be told. It does not show that they were told. |
 | M38 User Satisfaction Score | B.8.3 | MEASURE 3.3 | Its feedback channel is a way for users to report problems. Ratings alone are weak evidence of that. |
 | M58 Incident Reporting Timeliness | B.8.4 | own reading | Measures whether incident reports were made on time. The crosswalk reaches this clause through other subcategories. |
+| M71 Corrective Action Completion | 10.2 | own reading | Counts corrective actions carried out on time. The crosswalk links this clause to a subcategory (MANAGE 2.3) that no metric here reaches. |
 
 <!-- END GENERATED -->
 

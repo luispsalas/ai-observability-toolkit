@@ -1,6 +1,6 @@
 # NIST AI RMF crosswalk
 
-The toolkit's 67 metrics mapped onto the 72 subcategories of the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST). It shows where each metric can serve as evidence for the framework, and where the framework asks for something no metric in the catalog provides.
+The toolkit's 71 metrics mapped onto the 72 subcategories of the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST). It shows where each metric can serve as evidence for the framework, and where the framework asks for something no metric in the catalog provides.
 
 **Files:** [`nist-ai-rmf-crosswalk.csv`](nist-ai-rmf-crosswalk.csv) (one row per metric and subcategory) · [`../data/nist-ai-rmf.csv`](../data/nist-ai-rmf.csv) (the framework's 19 categories and 72 subcategories, verbatim) · [`../data/metrics.csv`](../data/metrics.csv) (the metrics) · [`evidence-records-crosswalk.csv`](evidence-records-crosswalk.csv) (links from the toolkit's [evidence records](../data/README.md#evidence-records) to subcategories) · [the framework itself](../sources/)
 
@@ -34,7 +34,8 @@ To find the evidence for a subcategory, filter the CSV by `subcategory_id`. To f
 5. Four fairness metrics were added on November 14, 2026. Each is linked to MEASURE 2.11 and quotes the NIST guidance that names what it measures.
 6. Five metrics and five evidence records were added on November 14, 2026 from the governance signals of the [Applied AI Concepts](https://luispsalas.github.io/applied-ai-concepts/notes/governance-and-observability.html) wiki. Two of the metrics count whether a governance activity happens, and they are the first to link to GOVERN. An evidence record is a log or register, which has no calculation, so its links sit in a separate file and each one quotes the NIST passage it rests on.
 7. Three metrics and five evidence records were added on December 24, 2026. The records and two of the metrics came from duties in the [EU AI Act](eu-ai-act-crosswalk.md) that had nothing in the toolkit to link to, and were then read against the NIST framework like the rest.
-8. The tables below are generated from the CSV files by `tools/build_crosswalk_summary.py`, and `tools/check_data.py` checks that every link points at a real metric and a real subcategory.
+8. Four metrics were added on December 25, 2026 from measures the [Generative AI Profile](nist-genai-profile-crosswalk.md) names (M69 to M72). Their links here are all supporting, because the framework's wording is broader than what each one counts.
+9. The tables below are generated from the CSV files by `tools/build_crosswalk_summary.py`, and `tools/check_data.py` checks that every link points at a real metric and a real subcategory.
 
 ## Findings
 
@@ -47,7 +48,7 @@ To find the evidence for a subcategory, filter the CSV by `subcategory_id`. To f
 
 So "metrics reach 30 of 72 subcategories" is a map of where metrics belong, not a coverage score. Three subcategories that had only weak links gained primary evidence on December 24, 2026, from metrics NIST's Playbook names: energy use (M59, MEASURE 2.12), appeals (M64, MEASURE 3.3), and comparison with a simpler alternative or a person (M63, MEASURE 3.1). The number of subcategories reached stayed the same.
 
-**The catalog is weighted toward performance, measured on test sets.** 24 of the 67 metrics link to MEASURE 2.3 (performance measured in conditions like deployment), and 10 of them link to nothing else. NIST's guidance for that subcategory warns that performance measured on test data alone is insufficient, and asks for measurement in the deployment context with the people who use the system, and for the differences between the test setting and deployment to be documented. Retrieval and agent metrics in particular say a great deal about how well the system works on a test set and little about its other trustworthiness characteristics.
+**The catalog is weighted toward performance, measured on test sets.** 24 of the 71 metrics link to MEASURE 2.3 (performance measured in conditions like deployment), and 10 of them link to nothing else. NIST's guidance for that subcategory warns that performance measured on test data alone is insufficient, and asks for measurement in the deployment context with the people who use the system, and for the differences between the test setting and deployment to be documented. Retrieval and agent metrics in particular say a great deal about how well the system works on a test set and little about its other trustworthiness characteristics.
 
 **The comparison with not using AI is one metric, and it covers performance only.** The Playbook's guidance for MEASURE 3.1 asks to compare the risks of an AI system with those of simpler or traditional models and with human performance. Improvement over a baseline (M63) compares how well each does the task. Whether the simpler alternative is also safer, fairer or easier to explain takes the other metrics, run on both.
 
@@ -61,7 +62,7 @@ So "metrics reach 30 of 72 subcategories" is a map of where metrics belong, not 
 
 **Content safety was settled with the Generative AI Profile.** The framework defines safety as not endangering human life, health, property or the environment, which left it open whether toxicity, policy violations and refusals belong under MEASURE 2.6. The Profile answers it: under that subcategory it asks to verify that systems properly handle inappropriate, malicious or illegal requests, and to review outputs for safety. Policy violations and refusals are direct evidence for the first. The toxicity score supports the second, because it is one input to that review. Each link quotes the Profile action it rests on. The Profile also places hateful content under fairness (MEASURE 2.11), which is recorded in [its own crosswalk](nist-genai-profile-crosswalk.md) and not added here.
 
-**Every metric links somewhere.** All 67 have at least one link, and 55 provide primary evidence for at least one subcategory. The other 12 only support.
+**Every metric links somewhere.** All 71 have at least one link, and 55 provide primary evidence for at least one subcategory. The other 16 only support.
 
 ## Summary tables
 
@@ -111,9 +112,9 @@ Each subcategory is shown as its id, marked **bold** where at least one metric i
 | MEASURE 2.5 | 17 | 7 |
 | MEASURE 2.4 | 13 | 11 |
 | MEASURE 2.6 | 8 | 2 |
-| MEASURE 2.8 | 6 | 1 |
+| MANAGE 4.3 | 6 | 1 |
 
-### Uncertain calls (3 of 126 links)
+### Uncertain calls (3 of 131 links)
 
 | Metric | Subcategory | Relation | Why it is uncertain |
 |---|---|---|---|

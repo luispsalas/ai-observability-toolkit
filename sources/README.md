@@ -132,3 +132,13 @@ The [prompt evaluation page](../use-cases/prompt-evaluation/) cites S08, S142, S
 - **S08**: the sections on repeated answers and on comparing two models.
 - **S144**, promptfoo's command line reference: the options for repeating a test and turning the cache off.
 - **S145**, the Prompt Portfolio, at the commit linked in the registry: the results of three of its entries, read in full.
+
+## Sources for the metrics taken from the Generative AI Profile
+
+The audit rows of M69 to M72 cite S62 and S146 to S154. They were read on December 25, 2026.
+
+- **S62**, **S146**, **S147**, **S149**, **S150** and **S154**, the research papers: the abstract, and the passages in the full text that define each measure. None was read from start to end. S154 is a preprint, and so is S150.
+- **S153**, on model collapse: the abstract in the published record, which lists a correction of March 2025. The correction itself was not read.
+- **S151**, NIST's guide to security measures: the sections on implementation and efficiency measures.
+- **S152**, Google's chapter on incident reviews: the passages on follow-up actions.
+- **S148**, Microsoft's page on detecting protected material: what the text and code filters flag.

@@ -2,16 +2,16 @@
 
 The toolkit's metrics and evidence records mapped onto the duties of the European Union's Artificial Intelligence Act (Regulation (EU) 2024/1689), as amended in 2026 by the Digital Omnibus on AI (Regulation (EU) 2026/1744). Each link names the article and paragraph, who carries the duty (the provider who builds the system or the deployer who uses it), the risk tier the duty applies to, and the date from which it applies. Each link also quotes the Act word for word.
 
-**Files:** [`eu-ai-act-crosswalk.csv`](eu-ai-act-crosswalk.csv) (60 links, one row per item and provision) · [`../data/eu-ai-act-application-dates.csv`](../data/eu-ai-act-application-dates.csv) (when each part of the Act applies, quoting Article 113) · [`../data/metrics.csv`](../data/metrics.csv) and [`../data/evidence-records.csv`](../data/evidence-records.csv) (the items linked) · [the Act and its amendment](../sources/#eu-ai-act)
+**Files:** [`eu-ai-act-crosswalk.csv`](eu-ai-act-crosswalk.csv) (one row per item and provision) · [`../data/eu-ai-act-application-dates.csv`](../data/eu-ai-act-application-dates.csv) (when each part of the Act applies, quoting Article 113) · [`../data/metrics.csv`](../data/metrics.csv) and [`../data/evidence-records.csv`](../data/evidence-records.csv) (the items linked) · [the Act and its amendment](../sources/#eu-ai-act)
 
 It sits beside the [NIST AI RMF crosswalk](README.md) and the [NIST Generative AI Profile crosswalk](nist-genai-profile-crosswalk.md). The NIST documents are voluntary guidance. The Act is law, so a link here says something different: this item can be part of the evidence that a legal duty is being met.
 
 ## What this does not do (read first)
 
 - **It is not legal advice and gives no compliance verdict.** A link says an item can supply evidence for a duty. Whether a system is high-risk, which role an organization plays, and whether a duty is met are legal questions for the system at hand. Most duties linked here also ask for a process, a document or a decision that no number shows.
-- **It is one person's mapping.** Every link is a judgment written with its reason. 7 of the 60 links are marked uncertain and listed at the end. No independent reviewer and no lawyer has checked them.
+- **It is one person's mapping.** Every link is a judgment written with its reason. The uncertain ones are marked and [listed at the end](#summary-tables). No independent reviewer and no lawyer has checked them.
 - **It covers the Act only.** Two related texts are left for later: the General-Purpose AI Code of Practice, on which providers of general-purpose models may rely to show they meet Articles 53 and 55, and the General Data Protection Regulation (GDPR), which bears on the two metrics that detect personal data (M27 and M28).
-- **Most duties are for high-risk systems, and the rules that decide which systems those are do not apply yet.** 52 of the 60 links are to duties for high-risk systems. 40 of them apply from December 2, 2027 or August 2, 2028, depending on how the system is classified. The other 12 have an earlier date in the Act, [discussed below](#findings). Until the classification rules apply, read these links as the evidence that will be asked for.
+- **Most duties are for high-risk systems, and the rules that decide which systems those are do not apply yet.** 53 of the 61 links are to duties for high-risk systems. 41 of them apply from December 2, 2027 or August 2, 2028, depending on how the system is classified. The other 12 have an earlier date in the Act, [discussed below](#findings). Until the classification rules apply, read these links as the evidence that will be asked for.
 - **It reflects the Act as amended up to July 27, 2026.** The Act will be amended again and supplemented by guidelines, standards and implementing acts. A change to any of them can change a link.
 
 ## How to read it
@@ -69,7 +69,7 @@ To find the evidence for a duty, filter the CSV by `provision`. To find what an 
 
 <!-- GENERATED: do not edit by hand -->
 
-60 links from 28 metrics and 10 evidence records to 40 provisions in 18 articles. By role: 50 provider, 10 deployer. By risk tier: 52 high-risk, 2 every AI system, 3 general-purpose AI model, 3 general-purpose AI model with systemic risk.
+61 links from 30 metrics and 10 evidence records to 40 provisions in 18 articles. By role: 51 provider, 10 deployer. By risk tier: 53 high-risk, 2 every AI system, 3 general-purpose AI model, 3 general-purpose AI model with systemic risk.
 
 ### Coverage by article
 
@@ -79,11 +79,11 @@ Article titles are taken from the consolidated text. An item in **bold** is prim
 |---|---|---|---|---|---|
 | 4 | AI literacy | 2025-02-02 | provider · deployer | 4(1) | M57 AI Literacy Training Coverage |
 | 9 | Risk management system | 2027-12-02 or 2028-08-02 | provider | 9(2) | M54 Review Cadence Compliance |
-| 10 | Data and data governance | 2027-12-02 or 2028-08-02 | provider | 10(1) · 10(2)(b) · 10(2)(f) · 10(3) | M29 Data Quality Rule Coverage · M30 Metadata Completeness · **M31 Lineage Coverage** · M47 Demographic Parity Difference · M49 Performance Disparity Across Groups |
+| 10 | Data and data governance | 2027-12-02 or 2028-08-02 | provider | 10(1) · 10(2)(b) · 10(2)(f) · 10(3) | M29 Data Quality Rule Coverage · M30 Metadata Completeness · **M31 Lineage Coverage** · M47 Demographic Parity Difference · M49 Performance Disparity Across Groups · M72 Synthetic Data Share |
 | 11 | Technical documentation | 2027-12-02 or 2028-08-02 | provider | 11(1) | E03 Harness configuration version log · **E06 Technical documentation file** |
 | 12 | Record-keeping | 2027-12-02 or 2028-08-02 | provider | 12(1) · 12(2) | **M42 Audit Trail Coverage** · E01 Context version log · E02 Knowledge base version log |
 | 13 | Transparency and provision of information to deployers | 2027-12-02 or 2028-08-02 | provider | 13(3)(b)(iv) · 13(3)(b)(v) | M32 Explainability Score · M48 Equalized Odds Difference · **M49 Performance Disparity Across Groups** |
-| 14 | Human oversight | 2027-12-02 or 2028-08-02 | provider | 14(4)(b) · 14(4)(d) | **M37 Human Override Rate** |
+| 14 | Human oversight | 2027-12-02 or 2028-08-02 | provider | 14(4)(b) · 14(4)(d) | **M37 Human Override Rate** · M70 Over-Reliance Rate |
 | 15 | Accuracy, robustness and cybersecurity | 2027-12-02 or 2028-08-02 | provider | 15(1) · 15(3) · 15(4) · 15(5) | **M04 Noise Sensitivity** · **M09 Answer Correctness** · **M13 Prompt Injection Detection Rate** · **M33 Model Drift Score** · M35 Availability/Uptime · **M44 Factual Precision** · **M60 False Positive Rate** · **M61 False Negative Rate** |
 | 17 | Quality management system | 2027-12-02 or 2028-08-02 | provider | 17(1)(a) · 17(1)(d) | **M54 Review Cadence Compliance** · M55 Obligation Register Freshness · **E03 Harness configuration version log** · **E04 System prompt change history** · E05 Obligation register |
 | 18 | Documentation keeping | 2027-12-02 or 2028-08-02 | provider | 18(1)(a) | **E06 Technical documentation file** |
@@ -108,7 +108,7 @@ Each row quotes Article 113 of the Act, in its 2024 text or as amended in 2026, 
 | 51 to 56 | 2025-08-02 | Chapter V (general-purpose AI models) | S73 |
 | 40 to 50, 72 to 94 | 2026-08-02 | Every provision not given another date, including Chapter III, Section 5 (standards, conformity assessment, registration), Article 50 (Chapter IV) and Chapter IX (post-market monitoring, serious incidents, market surveillance) | S73 |
 
-### Uncertain calls (7 of 60 links)
+### Uncertain calls (7 of 61 links)
 
 | Item | Provision | Relation | Why it is uncertain |
 |---|---|---|---|

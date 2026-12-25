@@ -92,3 +92,11 @@ M59,MS-2.12-003,primary,no,R05,"Measures the energy used when the model is deplo
 M65,MG-4.3-001,supporting,no,,"The time each incident took is one input to judging whether response and recovery were effective. The action's tagged risk is about security, which the metric does not single out."
 M65,MS-2.6-005,supporting,yes,,"Shows how quickly errors are repaired once detected. NIST's action is about whether the system's design can recover from security anomalies, so the fit rests on the wording."
 M67,MS-2.6-002,supporting,no,R04,Shows how much of the training data carries a sensitivity label at all. It does not show whether the labels are right.
+M60,MS-2.7-005,supporting,no,R08,"NIST asks for the false positive rate of content provenance checks by name, and this general rate gives it when the system tested is a watermark or provenance detector. It covers one part of the reliability the action asks about."
+M61,MS-2.7-005,supporting,no,R08,"NIST asks for the false negative rate of content provenance checks by name, and this general rate gives it when the system tested is a watermark or provenance detector. Test with marks that have been edited or paraphrased as well as intact ones."
+M69,MS-2.10-001,supporting,no,R10,"Measures one of the issues the action tells red teams to look for, outputs that repeat training data or protected text. It does not cover model extraction, membership inference or location information."
+M69,MG-3.1-004,supporting,no,R10,"Measured with the filters in place, it shows how often protected text still gets through. The review of training data the action also asks for is not covered."
+M70,MP-3.4-005,supporting,no,R07,"How often people accept a wrong output is one outcome of a human and AI working arrangement, and the one that defines over-reliance."
+M70,MS-3.3-002,supporting,no,R07,"The action asks how users may act on the information presented. This counts one such act, accepting output that is wrong. It does not cover how they perceive content provenance."
+M71,MS-2.7-006,primary,no,R09,"It is the rate the action asks to measure, limited to recommendations that have fallen due."
+M72,MS-2.11-005,supporting,no,R06,"Measures the proportion the action asks for. It does not show whether the data is too homogeneous, the other half of the action."
