@@ -130,3 +130,6 @@ M70,MAP 3.5,supporting,no,"Human oversight works only if people catch wrong outp
 M71,MEASURE 2.7,supporting,no,Shows whether what security checks found was acted on. It does not measure how secure the system is.,GAI Profile MS-2.7-006,Measure the rate at which recommendations from security checks and incidents are implemented.
 M71,MANAGE 4.3,supporting,no,Shows whether the response to incidents was carried through to the fixes it recommended.,,
 M72,MAP 2.3,supporting,no,The share of generated data is part of documenting how training data was collected and selected.,,
+M73,MEASURE 2.7,supporting,no,Shows whether the alerts meant to catch an attack work. It does not measure how secure the system is.,GAI Profile MS-2.7-009,Regularly assess and verify that security measures remain effective and have not been compromised.
+M73,MEASURE 2.13,supporting,yes,"Tests part of the measurement itself: whether a rule that reports nothing is still able to report. Uncertain because the subcategory is about the metrics and processes used to evaluate the AI system, and many alert rules watch the system around it.",,
+M73,MANAGE 4.1,supporting,no,Shows whether the alerts a monitoring plan relies on work after deployment.,,

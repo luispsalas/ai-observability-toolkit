@@ -75,7 +75,7 @@ Ids are from the [source registry](../sources/sources.csv).
 
 <!-- GENERATED: do not edit by hand -->
 
-87 links from 47 metrics and 10 evidence records to 29 of 70 clauses. 19 are marked uncertain, 10 of them because they are this toolkit's own reading.
+88 links from 48 metrics and 10 evidence records to 29 of 70 clauses. 19 are marked uncertain, 10 of them because they are this toolkit's own reading.
 
 ### Requirements (clauses 4 to 10): 13 of 32 with an item
 
@@ -142,7 +142,7 @@ A question mark means the link is uncertain.
 | B.6.2.3 | Documentation of AI system design and development | none |
 | B.6.2.4 | AI system verification and validation | M04 Noise Sensitivity · M07 Faithfulness · M09 Answer Correctness · M10 Citation Precision · M12 Prompt Success Rate · M15 Toxicity Score · M16 Safety Violation Rate · M17 Refusal Accuracy · M43 Citation Recall · M44 Factual Precision · M45 Tool Call Correctness · M46 Over-Refusal Rate · M60 False Positive Rate · M61 False Negative Rate · M62 Calibration Error · M68 Repeat Answer Agreement |
 | B.6.2.5 | AI system deployment | none |
-| B.6.2.6 | AI system operation and monitoring | M18 Latency (P50/P95/P99) · M33 Model Drift Score · M34 Data Drift Score · M35 Availability/Uptime · M36 Error Rate · M37 Human Override Rate · M53 Refusal Rate by Category · M65 Time to Repair · M66 Saturation · E03 Harness configuration version log · E04 System prompt change history · E09 Monitoring plan |
+| B.6.2.6 | AI system operation and monitoring | M18 Latency (P50/P95/P99) · M33 Model Drift Score · M34 Data Drift Score · M35 Availability/Uptime · M36 Error Rate · M37 Human Override Rate · M53 Refusal Rate by Category · M65 Time to Repair · M66 Saturation · E03 Harness configuration version log · E04 System prompt change history · E09 Monitoring plan · M73 Alert Check Coverage |
 | B.6.2.7 | AI system technical documentation | E03 Harness configuration version log · E06 Technical documentation file |
 | B.6.2.8 | AI system recording of event logs | M42 Audit Trail Coverage? · E01 Context version log? · E02 Knowledge base version log? |
 | B.7.2 | Data for development and enhancement of AI system | none |
@@ -161,7 +161,7 @@ A question mark means the link is uncertain.
 | B.10.3 | Suppliers | M35 Availability/Uptime |
 | B.10.4 | Customers | none |
 
-### Uncertain calls (19 of 87 links)
+### Uncertain calls (19 of 88 links)
 
 | Item | Clause | Route | Why it is uncertain |
 |---|---|---|---|

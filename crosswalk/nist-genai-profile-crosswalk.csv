@@ -100,3 +100,5 @@ M70,MP-3.4-005,supporting,no,R07,"How often people accept a wrong output is one 
 M70,MS-3.3-002,supporting,no,R07,"The action asks how users may act on the information presented. This counts one such act, accepting output that is wrong. It does not cover how they perceive content provenance."
 M71,MS-2.7-006,primary,no,R09,"It is the rate the action asks to measure, limited to recommendations that have fallen due."
 M72,MS-2.11-005,supporting,no,R06,"Measures the proportion the action asks for. It does not show whether the data is too homogeneous, the other half of the action."
+M73,MS-2.7-009,supporting,no,R09,"Answers the action for one kind of security measure, the rules that raise alerts, by testing each on a schedule. Measures that prevent an attack are not covered."
+M73,MG-4.1-002,supporting,no,R09,"The action asks to evaluate how effective post-deployment monitoring is, and this tests whether its alerts work. It does not cover the people and procedures that respond."

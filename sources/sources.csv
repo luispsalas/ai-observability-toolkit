@@ -158,3 +158,6 @@ S156,Alerting (Prometheus best practices): Metamonitoring,Prometheus,2026,"prome
 S157,Disable or Modify Tools (technique T1685),MITRE ATT&CK,2026,"attack.mitre.org, read 2026-12-25",https://attack.mitre.org/techniques/T1685/,documentation
 S158,modern_bpf: signal_deliver fails verification on kernels exposing siginfo as scalar (issue 3118),The Falco Project,2026,github.com/falcosecurity/libs/issues/3118,https://github.com/falcosecurity/libs/issues/3118,documentation
 S159,Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems,Shihao Weng et al.,2026,arXiv:2612.27806,https://arxiv.org/abs/2612.27806,preprint
+S160,Security and Privacy Controls for Information Systems and Organizations,Joint Task Force,2020,"NIST SP 800-53 Rev. 5, release 5.2.0; doi:10.6028/NIST.SP.800-53r5",https://doi.org/10.6028/NIST.SP.800-53r5,documentation
+S161,The Exclusion Ratchet: False-Positive Suppression Accumulates and Persists in Detection Rule Repositories,"Sudaroli Dhananjeyan, Kumaran U",2026,arXiv:2608.31062,https://arxiv.org/abs/2608.31062,preprint
+S162,Watchdog (Prometheus Operator runbooks),Prometheus Operator project,2026,"runbooks.prometheus-operator.dev, read 2026-12-25",https://runbooks.prometheus-operator.dev/runbooks/general/watchdog/,documentation

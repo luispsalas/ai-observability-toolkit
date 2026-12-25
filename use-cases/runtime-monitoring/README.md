@@ -62,7 +62,7 @@ Bold marks a check that noticed. The harmless event raised no alert in any state
 
 A monitor that is ignored is also blind. With nothing wrong, the healthy monitor was silent for 90 quiet seconds. Then the web server was restarted ten times, which is ordinary maintenance. That raised **50 alerts, all at the "Critical" level**, five for each restart. They came from the cluster's own work of attaching storage to a new container.
 
-The tempting fixes are the ones in the table above: keep only some levels, add a broad exception, switch the rule off. That is why the known event belongs in the same change as the fix. It shows whether the rule still works after the noise is gone.
+The tempting fixes are the ones in the table above: keep only some levels, add a broad exception, switch the rule off. That is why the known event belongs in the same change as the fix. It shows whether the rule still works after the noise is gone. Exceptions tend to stay: a [preprint of August 2026](https://arxiv.org/abs/2608.31062) followed nine years of changes to a public collection of alert rules, and found exceptions added 5.4 times as often as they were withdrawn.
 
 ## What the default rules see of an agent
 
@@ -79,7 +79,7 @@ A larger study points the same way. [Loghub-3.0](https://arxiv.org/abs/2612.2780
 
 ## What to do
 
-1. **Cause a known event for every rule that matters, on a schedule,** and raise an alarm when its alert does *not* arrive. Prometheus, a widely used monitoring tool, [advises the same](https://prometheus.io/docs/practices/alerting/): test that an alert travels the whole way, from its source to someone's inbox.
+1. **Cause a known event for every rule that matters, on a schedule,** and raise an alarm when its alert does *not* arrive. Prometheus, a widely used monitoring tool, [advises the same](https://prometheus.io/docs/practices/alerting/): test that an alert travels the whole way, from its source to someone's inbox. NIST's [catalog of security controls](https://doi.org/10.6028/NIST.SP.800-53r5) also asks organizations to test their monitoring tools (control SI-4(9)).
 2. **Aim the known event at the real target,** read from the deployment's current settings.
 3. **Repeat it after every change:** to a rule, an exception, the monitor's version or the system underneath.
 4. **Send the monitor's own health somewhere else.** A stopped monitor cannot report that it has stopped.
@@ -93,7 +93,7 @@ The same steps apply to a filter for harmful output or a detector of personal da
 - **[False Negative Rate](../../data/metrics.csv) (M61)** on known events, for each rule. Here it was 0% for the default rule and 100% for the added one, at the same moment and on the same monitor.
 - **[False Positive Rate](../../data/metrics.csv) (M60)** on ordinary work, including maintenance. The quiet period alone would have reported none.
 - **[Availability](../../data/metrics.csv) (M35)** of the monitor, based on known events that raised their alert. Counting the time its process was up would have scored four blind states as fully available.
-- **Rules proven in the last week ÷ rules relied on.** The catalog has no metric for this yet.
+- **[Alert Check Coverage](../../data/metrics.csv) (M73),** the share of the rules you rely on that a test event has recently shown to work. With the website rule switched off, it was 1 of 2. It was written from this test.
 
 ## Design choices
 
