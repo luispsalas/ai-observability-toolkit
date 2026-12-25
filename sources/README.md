@@ -115,3 +115,10 @@ The [AI-driven search page](../use-cases/ai-search/) cites S03, S20, S22 and S11
 - **S120**, **S121**, **S122** and **S124**: the abstract, and the passages behind each figure in the full text. None was read from start to end.
 - **S125**, Google's guidelines for its search raters: the sections on the purpose of rating and on the Needs Met scale, in the edition dated December 10, 2026. Google replaces the file at the same address, so a later edition may differ.
 - **S126**, Google's guide for website owners, which describes how its AI search features relate to its ranking systems.
+
+## Sources for improving what can't be graded
+
+The [page on improving ungraded output](../improving/) cites S06 and S132 to S141. They were read on December 25, 2026.
+
+- **S132** to **S140**, the research papers, and **S06**: the abstract, and the passages behind each figure in the full text. None was read from start to end. S139 was read from its copy at PubMed Central and S140 from University College London's repository, because the publishers' pages refused automated access.
+- **S141**, the Editorial Freelancers Association's page of service definitions: the four kinds of editing.

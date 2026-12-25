@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind comparison tool | AI Observability Toolkit</title>
+<meta name="description" content="Compare versions of a text side by side without seeing which is which, and find out whether the new one is really better.">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#fbfbfa;--panel:#fff;--ink:#1d2329;--soft:#59636e;--line:#d9dee3;--link:#0b5cad;--bar:#4a7fb5;--track:#e8ecef;
+ --t1:#1a7f4b;--t2:#8a6100;--t3:#b3361e;--t0:#59636e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1419;--panel:#171d24;--ink:#e6eaee;--soft:#a0abb6;--line:#2d3640;--link:#7db8f5;--bar:#6fa5dc;--track:#262f38;--t1:#5cc98e;--t2:#e0b04a;--t3:#f08a72;--t0:#a0abb6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1419;--panel:#171d24;--ink:#e6eaee;--soft:#a0abb6;--line:#2d3640;--link:#7db8f5;--bar:#6fa5dc;--track:#262f38;--t1:#5cc98e;--t2:#e0b04a;--t3:#f08a72;--t0:#a0abb6;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,header,footer{max-width:900px;margin:0 auto;padding:0 20px}
+header{padding-top:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+a{color:var(--link)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:34px 0 12px;text-wrap:balance}
+h2{font-size:25px;line-height:1.25;margin:52px 0 12px}
+h3{font-size:18px;margin:0 0 4px}
+.lede{font-size:19px;color:var(--soft);margin:0 0 8px}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--link)}
+button[aria-pressed="true"]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}
+textarea{width:100%;min-height:150px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px}
+label{font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
+.main{background:var(--link);color:var(--bg);border-color:var(--link);font-weight:600}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0}
+.text{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.text h4{margin:0 0 6px;font-size:15px;color:var(--soft)}
+.note{color:var(--soft);font-size:15.5px}
+.err{color:var(--t3);font-weight:600}
+.big{font-size:20px;font-weight:600;margin:0 0 6px}
+.scroll{overflow-x:auto}
+select{max-width:100%;padding:7px;background:var(--bg);border:1px solid var(--line);border-radius:7px;min-height:40px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+li{margin:7px 0}
+[hidden]{display:none!important}
+footer{margin-top:60px;padding-bottom:50px;color:var(--soft);font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:680px){.pair{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><a href="https://github.com/luispsalas/ai-observability-toolkit">AI Observability Toolkit</a>
+  <button id="theme" type="button">Dark theme</button></div>
+  <h1>Which version is better?</h1>
+  <p class="lede">Compare versions of a text in pairs, without seeing which is which. It is one step of a longer method: <a href="https://github.com/luispsalas/ai-observability-toolkit/blob/main/improving/README.md">improving what can't be graded</a>.</p>
+</header>
+<main>
+<h2 id="limits">What this does not do (read first)</h2>
+<ul>
+  <li><strong>It does not check facts.</strong> A text can win every comparison and be wrong. Check names, dates and numbers first.</li>
+  <li><strong>The result is one person's preference.</strong> Ask someone who knows the readers to judge, and have a second person repeat it.</li>
+  <li><strong>It keeps nothing.</strong> The texts stay in this browser tab and are never sent anywhere. Closing the tab loses the results, so download them first.</li>
+</ul>
+
+<section id="setup" class="panel" aria-labelledby="h-setup">
+  <h2 id="h-setup" style="margin-top:0">Add the texts</h2>
+  <p>Paste a table from a spreadsheet. The first row holds the names of the versions, and each row below holds one case: the same input, written by every version.</p>
+  <label for="input">Table</label>
+  <textarea id="input" spellcheck="false" aria-describedby="hint error"></textarea>
+  <p class="note" id="hint">2 to 6 versions, up to 300 comparisons. Text separated by commas also works.</p>
+  <label for="brief">What should a good version do? (optional)</label>
+  <textarea id="brief" style="min-height:64px" aria-describedby="hint2"></textarea>
+  <p class="note" id="hint2">It stays on screen while you compare.</p>
+  <p class="err" id="error" role="alert"></p>
+  <div class="row"><button type="button" id="start" class="main">Start comparing</button><button type="button" id="sample">Load an invented example</button></div>
+</section>
+
+<section id="judge" class="panel" hidden aria-labelledby="progress">
+  <h2 id="progress" tabindex="-1" style="margin-top:0"></h2>
+  <p id="briefshow" class="note"></p>
+  <div class="pair"><div class="text"><h4>First</h4><div id="first"></div></div><div class="text"><h4>Second</h4><div id="second"></div></div></div>
+  <label for="reason">Main reason (optional)</label>
+  <div><select id="reason"></select></div>
+  <div class="row"><button type="button" data-pick="first" class="main">First is better</button><button type="button" data-pick="second" class="main">Second is better</button><button type="button" data-pick="tie">No difference</button><button type="button" id="undo">Undo last</button><button type="button" id="stop">Stop and show results</button></div>
+</section>
+
+<section id="results" class="panel" hidden aria-labelledby="h-results">
+  <h2 id="h-results" tabindex="-1" style="margin-top:0">Results</h2>
+  <p class="big" id="verdict"></p>
+  <p id="detail"></p>
+  <div class="scroll"><table><thead><tr><th>Version</th><th class="n">Won</th><th class="n">Lost</th><th class="n">No difference</th><th class="n">Share won</th></tr></thead><tbody id="rank"></tbody></table></div>
+  <p class="note">A comparison with no difference counts as half a win for each.</p>
+  <p id="steady"></p>
+  <div id="whybox"><h3>Reasons given</h3><ul id="why"></ul></div>
+  <div class="row"><button type="button" id="save" class="main">Download results (CSV)</button><button type="button" id="again">Start again</button></div>
+</section>
+
+<h2 id="reading">How to read the result</h2>
+<p>With two versions, the tool says how often a difference this large would appear if the two were equally good and each choice were a coin toss. Fewer than 5 times in 100 is a common line. To pass it, the new version has to win:</p>
+<div class="scroll"><table><thead><tr><th>Comparisons with a preference</th><th>Wins needed</th></tr></thead><tbody id="need"></tbody></table></div>
+<p>The line says a preference is unlikely to be luck. It does not say the difference matters to your readers. With three or more versions the tool gives only the share won, because testing many pairs at once finds differences that are not there.</p>
+<p>About one comparison in five comes back at the end with the sides swapped, and it does not count toward the result. If you often change your answer, the versions are too close to tell apart or the goal is not clear enough.</p>
+</main>
+<footer>Luis P. Salas, December 2026. AI-assisted: an AI coding agent wrote the page and the script. Page: <a href="https://github.com/luispsalas/ai-observability-toolkit/blob/main/LICENSE-docs">CC BY 4.0</a>. Script: <a href="https://github.com/luispsalas/ai-observability-toolkit/blob/main/LICENSE">MIT</a>.</footer>
+<script>
+"use strict";
+/* LOGIC START: no page access in this block, so it can be tested on its own */
+const REASONS = [["", "Choose a reason"], ["facts", "One has a wrong fact"], ["big", "Big picture: content or order"], ["line", "Style: sentences and tone"], ["copy", "Wording, grammar or consistency"], ["proof", "Typos or format"]];
+function parseTable(text) {
+  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  const sep = text.includes("\t") ? "\t" : ",";
+  const rows = []; let row = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"' && cell === "") quoted = true;
+    else if (c === sep) { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (quoted) throw new Error("A quotation mark opens a cell and never closes. Check the table.");
+  row.push(cell); rows.push(row);
+  const full = rows.map(r => r.map(x => x.trim())).filter(r => r.some(x => x));
+  if (full.length < 2) throw new Error("Add a first row with the version names and at least one row of texts.");
+  const names = full[0];
+  if (names.length < 2 || names.length > 6) throw new Error("The first row needs 2 to 6 version names. It has " + names.length + ".");
+  if (names.some(n => !n) || new Set(names).size !== names.length) throw new Error("Every version needs its own name in the first row.");
+  const cases = full.slice(1);
+  cases.forEach((r, i) => { if (r.length !== names.length || r.some(x => !x)) throw new Error("Case " + (i + 1) + " needs one text for each of the " + names.length + " versions."); });
+  const total = cases.length * names.length * (names.length - 1) / 2;
+  if (total > 300) throw new Error("That makes " + total + " comparisons. The limit is 300, so use fewer cases or versions.");
+  return { names, cases };
+}
+function shuffle(a, rng) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function makeRounds(nVersions, nCases, rng) {
+  const all = [];
+  for (let c = 0; c < nCases; c++) for (let a = 0; a < nVersions; a++) for (let b = a + 1; b < nVersions; b++)
+    all.push(rng() < 0.5 ? { c, first: a, second: b, repeat: false } : { c, first: b, second: a, repeat: false });
+  const main = shuffle(all, rng);
+  // Repeats come from the early part, so the same pair is not shown twice in a row.
+  const k = main.length < 4 ? 0 : Math.max(1, Math.round(main.length / 5));
+  const again = shuffle(main.slice(0, Math.max(k, Math.floor(main.length / 2))), rng).slice(0, k).map(r => ({ c: r.c, first: r.second, second: r.first, repeat: true }));
+  return main.concat(again);
+}
+const winner = r => r.pick === "tie" ? "tie" : r[r.pick];
+function tally(nVersions, done) {
+  const t = Array.from({ length: nVersions }, () => ({ won: 0, lost: 0, tied: 0 }));
+  const key = r => r.c + ":" + Math.min(r.first, r.second) + ":" + Math.max(r.first, r.second), seen = {};
+  let same = 0, repeats = 0; const why = {};
+  for (const r of done) {
+    const w = winner(r);
+    if (r.repeat) { repeats++; if (seen[key(r)] === w) same++; continue; }
+    seen[key(r)] = w;
+    if (w === "tie") { t[r.first].tied++; t[r.second].tied++; }
+    else { t[w].won++; t[w === r.first ? r.second : r.first].lost++; }
+    if (r.reason) why[r.reason] = (why[r.reason] || 0) + 1;
+  }
+  t.forEach(v => { const n = v.won + v.lost + v.tied; v.n = n; v.share = n ? (v.won + v.tied / 2) / n : null; });
+  return { t, same, repeats, why };
+}
+function chance(wins, n) {
+  if (!n) return 1;
+  const k = Math.max(wins, n - wins); let term = Math.pow(0.5, n), below = 0;
+  for (let i = 0; i <= n - k; i++) { below += term; term = term * (n - i) / (i + 1); }
+  return Math.min(1, 2 * below);
+}
+function winsNeeded(n) { for (let k = Math.ceil(n / 2); k <= n; k++) if (chance(k, n) < 0.05) return k; return null; }
+function csvCell(x) { x = String(x); if (/^[=+\-@]/.test(x)) x = " " + x; return '"' + x.replace(/"/g, '""') + '"'; }
+function toCsv(names, done) {
+  const head = ["case", "first", "second", "choice", "reason", "repeat"];
+  return [head, ...done.map(r => [r.c + 1, names[r.first], names[r.second], r.pick === "tie" ? "no difference" : names[winner(r)], r.reason || "", r.repeat ? "yes" : "no"])].map(r => r.map(csvCell).join(",")).join("\n") + "\n";
+}
+const SAMPLE_BRIEF = "A resident who reads only the first two sentences knows what happens to their water, when, and what to do.";
+const SAMPLE = [["Before", "After"],
+ ["We are pleased to share that the City of Marlow is investing in its water infrastructure! As part of this effort, crews will replace an aging valve on Elm Street between 3rd and 5th Avenue. The work is set for Tuesday, March 9, from 9 to 2. Water service will be interrupted during this time. Residents may wish to store some water in advance.",
+  "Your water will be off on Tuesday, March 9, from 9:00 a.m. to 2:00 p.m. if you live on Elm Street between 3rd and 5th Avenue. Fill a few containers the night before. We are replacing an old valve. When the water returns it may look cloudy, so run a cold tap for two minutes."],
+ ["Keeping our water clean is a team effort! The Water Department regularly flushes hydrants to remove sediment from the pipes. This important program comes to the Northside from March 15 to March 19, 8 PM to midnight. The water remains safe to drink. It may appear discolored, and laundry could be affected.",
+  "Do not wash clothes at night from March 15 to March 19 if you live in the Northside. Between 8:00 p.m. and midnight your tap water may look brown, and it can stain fabric. It is safe to drink. We are flushing the hydrants to clear sediment from the pipes. If the color stays the next morning, run a cold tap until it clears."],
+ ["Exciting news for Oak Court! New digital meters are on the way, giving you more accurate readings and better service. Technicians will be in the neighborhood on Monday, March 22, between 8 and noon. The process takes about 20 minutes per home, with a brief interruption. Please ensure the meter box is accessible.",
+  "Clear the space around your meter box before Monday, March 22, if you live on Oak Court. We are replacing water meters that day between 8:00 a.m. and noon, and your water will be off for about 20 minutes. The new meters send readings on their own. You do not need to be home."],
+ ["Safety is our top priority. In line with our maintenance schedule, the Hillcrest storage tank will undergo a routine inspection on Thursday, March 25. During the inspection, which will run from 10:00 to 3:00, some customers might experience lower than normal pressure. We appreciate your patience and understanding!",
+  "Expect low water pressure in Hillcrest on Thursday, March 25, from 10:00 a.m. to 3:00 p.m. Your water stays on and is safe, but showers and washing machines may run slowly. We are inspecting the storage tank. Pressure returns to normal the same afternoon."]];
+/* LOGIC END */
+
+const $ = id => document.getElementById(id);
+let data, rounds, done;
+REASONS.forEach(([v, l]) => { const o = document.createElement("option"); o.value = v; o.textContent = l; $("reason").append(o); });
+[6, 8, 10, 12, 20, 30, 50].forEach(n => { const tr = document.createElement("tr"); [n, winsNeeded(n)].forEach(x => { const td = document.createElement("td"); td.textContent = x; tr.append(td); }); $("need").append(tr); });
+function show(id) { ["setup", "judge", "results"].forEach(s => $(s).hidden = s !== id); }
+function next() {
+  if (done.length === rounds.length) return finish();
+  const r = rounds[done.length];
+  $("progress").textContent = "Comparison " + (done.length + 1) + " of " + rounds.length;
+  $("first").textContent = data.cases[r.c][r.first]; $("second").textContent = data.cases[r.c][r.second];
+  $("reason").value = ""; $("undo").disabled = !done.length; show("judge"); $("progress").focus();
+}
+function finish() {
+  const { t, same, repeats, why } = tally(data.names.length, done);
+  const order = t.map((v, i) => ({ ...v, name: data.names[i] })).filter(v => v.n).sort((a, b) => b.share - a.share);
+  $("rank").textContent = "";
+  order.forEach(v => { const tr = document.createElement("tr"); [v.name, v.won, v.lost, v.tied, Math.round(v.share * 100) + "%"].forEach((x, i) => { const td = document.createElement("td"); td.textContent = x; if (i) td.className = "n"; tr.append(td); }); $("rank").append(tr); });
+  if (!order.length) { $("verdict").textContent = "Nothing compared yet"; $("detail").textContent = ""; }
+  else if (data.names.length === 2) {
+    const [a, b] = order, n = a.won + a.lost, p = chance(a.won, n);
+    if (a.won === b.won) { $("verdict").textContent = "No preference between " + a.name + " and " + b.name; $("detail").textContent = "Each won " + a.won + " of the " + n + " comparisons with a preference."; }
+    else {
+      $("verdict").textContent = p < 0.05 ? a.name + " is preferred" : a.name + " leads, but it could be luck";
+      $("detail").textContent = a.name + " won " + a.won + " of the " + n + " comparisons with a preference. If both were equally good, a gap at least this large would appear " + (p < 0.01 ? "less than once" : "about " + Math.round(p * 100) + (Math.round(p * 100) === 1 ? " time" : " times")) + " in 100.";
+    }
+  } else { const top = order.filter(v => v.share === order[0].share); $("verdict").textContent = top.length > 1 ? "Tied for first: " + top.map(v => v.name).join(", ") : order[0].name + " won the largest share"; $("detail").textContent = "To test one version against another, run the two on their own with new cases."; }
+  $("steady").textContent = repeats ? "Asked again with the sides swapped, you gave the same answer in " + same + " of " + repeats + "." : "No comparison was repeated, so there is no reading of how steady your choices are.";
+  $("why").textContent = ""; Object.entries(why).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => { const li = document.createElement("li"); li.textContent = REASONS.find(r => r[0] === k)[1] + ": " + n; $("why").append(li); });
+  $("whybox").hidden = !Object.keys(why).length; $("save").disabled = !done.length; show("results"); $("h-results").focus();
+}
+$("sample").addEventListener("click", () => { $("input").value = SAMPLE.map(r => r.join("\t")).join("\n"); $("brief").value = SAMPLE_BRIEF; $("error").textContent = ""; });
+$("start").addEventListener("click", () => {
+  try { data = parseTable($("input").value); } catch (e) { $("error").textContent = e.message; return; }
+  $("error").textContent = ""; $("briefshow").textContent = $("brief").value.trim() ? "A good version: " + $("brief").value.trim() : "";
+  rounds = makeRounds(data.names.length, data.cases.length, Math.random); done = []; next();
+});
+document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => { done.push({ ...rounds[done.length], pick: b.dataset.pick, reason: $("reason").value }); next(); }));
+$("undo").addEventListener("click", () => { done.pop(); next(); });
+$("stop").addEventListener("click", finish);
+$("again").addEventListener("click", () => { show("setup"); $("input").focus(); });
+$("save").addEventListener("click", () => { const u = URL.createObjectURL(new Blob([toCsv(data.names, done)], { type: "text/csv" })); const a = document.createElement("a"); a.href = u; a.download = "comparison-results.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); });
+window.addEventListener("beforeunload", e => { if (done && done.length) e.preventDefault(); });
+const isDark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light")) === "dark";
+const label = () => $("theme").textContent = isDark() ? "Light theme" : "Dark theme";
+$("theme").addEventListener("click", () => { const t = isDark() ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("theme", t) } catch (e) {} label(); });
+label();
+</script>
+</body>
+</html>

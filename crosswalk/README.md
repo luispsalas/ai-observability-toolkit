@@ -55,7 +55,7 @@ So "metrics reach 30 of 72 subcategories" is a map of where metrics belong, not 
 
 - **Fairness and bias (MEASURE 2.11) has four metrics, and they cover only what a general number can.** Until November 2026 this was the clearest gap in the catalog. It now measures the gap between groups in outcomes, in error rates and in quality, and stereotyping on a benchmark (M47 to M50). NIST's guidance asks for more than that: context-specific metrics developed with affected communities, attention to small and intersecting groups, and disability inclusion. No general metric supplies those, and the cards say so.
 - **Whether the metrics themselves work (MEASURE 2.13) has no metric.** The framework asks for the effectiveness of the measurement to be evaluated. Nothing in the catalog measures its own measures.
-- **Risks that current techniques cannot measure (MEASURE 3.2) have no metric,** by definition. This is the question behind the toolkit's planned item on improving what can't be graded.
+- **Risks that current techniques cannot measure (MEASURE 3.2) have no metric,** by definition. This is the question behind the page on [improving what can't be graded](../improving/).
 
 **Environmental impact (MEASURE 2.12) has one metric, for use and not for training.** NIST asks for indicators of energy and water consumption and emissions, and its subcategory names model training. Energy per request (M59) measures what it takes to run a system, with water and emissions derived from it. A team that uses a hosted model depends on what the provider publishes. Token consumption stays as an uncertain, supporting link.
 
