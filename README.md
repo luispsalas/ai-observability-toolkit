@@ -24,13 +24,13 @@ Status: **available** · **next** (the next batch being built) · **planned**. N
 
 | Item | What it does | Status |
 |---|---|---|
-| [**Metric catalog data**](data/) | The toolkit's 65 metrics as one data file, each placed in an area of the AI system, tagged with the trustworthiness characteristic it gives evidence for, as defined by NIST (the US National Institute of Standards and Technology), and with how it is measured. Beside them, 10 evidence records: the logs, registers and documents a system has to keep, which are not metrics | **available** |
+| [**Metric catalog data**](data/) | The toolkit's 66 metrics as one data file, each placed in an area of the AI system, tagged with the trustworthiness characteristic it gives evidence for, as defined by NIST (the US National Institute of Standards and Technology), and with how it is measured. Beside them, 10 evidence records: the logs, registers and documents a system has to keep, which are not metrics | **available** |
 | [**NIST AI RMF crosswalk**](crosswalk/) | Maps the metrics to NIST's AI Risk Management Framework (AI RMF 1.0) and its four functions (Govern, Map, Measure, Manage) and shows where the framework asks for evidence no metric provides | **available** |
 | [**NIST Generative AI Profile crosswalk**](crosswalk/nist-genai-profile-crosswalk.md) | Maps the metrics to the 212 actions NIST's Generative AI Profile (AI 600-1) suggests for twelve risks of generative systems, such as confabulation and harmful content, and shows which of those risks no metric speaks to | **available** |
 | [**EU AI Act crosswalk**](crosswalk/eu-ai-act-crosswalk.md) | Maps the metrics, and the records a system has to keep, to the duties of the European Union's AI Act as amended in 2026, by role (provider or deployer) and risk tier, quoting each provision from the official text. It records when each duty applies, and shows which duties call for a metric the toolkit does not have yet | **available** |
 | [**ISO/IEC standards**](crosswalk/iso-iec-standards.md) | Links the metrics and records to the clauses of ISO/IEC 42001, the standard for AI management systems, by heading only, because the standard is sold and was not read. It also says where the ISO/IEC quality models for AI and data stand, and why they are not mapped yet | **available** |
 | [**Data quality dimensions for AI**](data-quality/) | Starts from the six classic dimensions (accuracy, completeness, uniqueness, consistency, timeliness, validity), shows what each becomes when the system's output is generated and which metrics give evidence for it, and adds the one AI needs: whether the data represents the people the system is used on | **available** |
-| [**Data trust score and Trust Tiers**](data-quality/trust-tiers.md) | A design for deciding every day whether a dataset is fit to feed reporting and AI: a score from five signals, tiers with hard conditions, an agreed escalation path when trust drops, a daily exception view and a leadership risk-indicator view, with a [worked example on synthetic data](data-quality/example/). Not yet run on real data | **available** (design) |
+| [**Data trust score and Trust Tiers**](data-quality/trust-tiers.md) | A design for deciding every day whether a dataset is fit to feed reporting and AI: a score from five signals, tiers with hard conditions, an agreed time to fix each kind of problem, a daily exception view and a leadership risk-indicator view, with a [worked example on synthetic data](data-quality/example/). Not yet run on real data | **available** (design) |
 | [**Governance metrics for a data catalog**](data-quality/governance-metrics/) | Eight metrics that show how well a data catalog is governed, each with its formula and its trap, and a [page with a calculator](https://luispsalas.github.io/ai-observability-toolkit/data-quality/governance-metrics/) that turns them into one readiness tier per table. Worked on synthetic data, with the snapshots and the script to run it again | **available** |
 | [**Metrics and business goals**](business-goals/) | Starts from the questions the people who fund a system ask, links each to the metrics that answer it, and turns them into a scorecard with an owner, a target and a review cadence per metric, with a labeled fictional example | **available** |
 | Improving what can't be graded | How to make an AI system better when its output has no exact score, using the way a professional editor improves a book as the model | planned |
@@ -50,7 +50,7 @@ Status: **available** · **next** (the next batch being built) · **planned**. N
 
 - **It is not a compliance checklist, and it is not legal advice.** The crosswalks show where metrics can supply evidence. Metrics reach 30 of the NIST framework's 72 subcategories and 53 of the Generative AI Profile's 212 suggested actions, and meeting either takes policies, roles and documentation as well. The EU AI Act crosswalk links items to 40 provisions of the Act and gives no verdict on whether any system complies. The ISO/IEC 42001 links rest on clause headings, not on the text of the standard.
 - **The use cases are small.** Most run on a lab built for this purpose, not on a production system, and each will say so with its sample size.
-- **The metrics were checked against research and tools as of October to December 2026.** All 65 have an audit result with its sources ([`data/metric-audit.csv`](data/metric-audit.csv)). Tools in this area change quickly, so each row's date matters. The ISO/IEC quality models for AI systems and data are not mapped yet.
+- **The metrics were checked against research and tools as of October to December 2026.** All 66 have an audit result with its sources ([`data/metric-audit.csv`](data/metric-audit.csv)). Tools in this area change quickly, so each row's date matters. The ISO/IEC quality models for AI systems and data are not mapped yet.
 
 ## Why it matters
 
@@ -73,7 +73,7 @@ Python 3, standard library only. The data is plain CSV, so it opens in any sprea
 ## Repository map
 
 ```
-data/       metrics.csv (65 metrics), evidence-records.csv (10 records), areas.csv (6 areas), business-questions.csv (19 questions), metric-audit.csv, nist-ai-rmf.csv (72 subcategories),
+data/       metrics.csv (66 metrics), evidence-records.csv (10 records), areas.csv (6 areas), business-questions.csv (19 questions), metric-audit.csv, nist-ai-rmf.csv (72 subcategories),
             nist-genai-profile-risks.csv (12 risks), nist-genai-profile-actions.csv (212 suggested actions), eu-ai-act-application-dates.csv,
             iso-42001-clauses.csv (70 clause headings)
 business-goals/  questions to metrics to scorecard: a README, the generated scorecard template and the Atlas example

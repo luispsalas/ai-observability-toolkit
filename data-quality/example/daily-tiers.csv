@@ -40,7 +40,7 @@ day,dataset,consumers,quality,freshness,ownership,definitions,lineage,score,tier
 3,store_targets,E,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 4,assistant_policy_index,A,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 4,crm_accounts,H,1.0,1.0,1.0,0.714,1.0,95.7,Tier 2,warn,Tier 2 because 4 of 14 critical elements have no certified definition
-4,customers,E A P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
+4,customers,E A P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 3,quarantine,Tier 3 because 1 column without a sensitivity label
 4,daily_revenue_summary,E,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 4,price_list,E A P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 4,products,P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
@@ -93,7 +93,7 @@ day,dataset,consumers,quality,freshness,ownership,definitions,lineage,score,tier
 8,assistant_policy_index,A,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 8,crm_accounts,H,1.0,1.0,1.0,0.714,1.0,95.7,Tier 2,warn,Tier 2 because 4 of 14 critical elements have no certified definition
 8,customers,E A P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
-8,daily_revenue_summary,E,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
+8,daily_revenue_summary,E,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met; its source sales_orders is in Tier 2
 8,price_list,E A P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 8,products,P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 8,promotions,P H,1.0,1.0,1.0,0.778,0.0,,Unrated,treated as Tier 3,"Unrated because not onboarded yet, so its signals cannot be measured"
@@ -106,7 +106,7 @@ day,dataset,consumers,quality,freshness,ownership,definitions,lineage,score,tier
 9,assistant_policy_index,A,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 9,crm_accounts,H,1.0,1.0,1.0,0.714,1.0,95.7,Tier 2,warn,Tier 2 because 4 of 14 critical elements have no certified definition
 9,customers,E A P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
-9,daily_revenue_summary,E,1.0,0.5,1.0,1.0,1.0,90.0,Tier 2,warn,Tier 2 because last load 30 hours ago against an agreed 24
+9,daily_revenue_summary,E,1.0,0.5,1.0,1.0,1.0,90.0,Tier 3,quarantine,Tier 3 because its source sales_orders is in Tier 3
 9,price_list,E A P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 9,products,P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 9,promotions,P H,1.0,1.0,1.0,0.778,0.0,,Unrated,treated as Tier 3,"Unrated because not onboarded yet, so its signals cannot be measured"
@@ -358,7 +358,7 @@ day,dataset,consumers,quality,freshness,ownership,definitions,lineage,score,tier
 28,products,P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 28,promotions,P H,1.0,1.0,1.0,0.778,0.0,86.7,Tier 2,warn,Tier 2 because 2 of 9 critical elements have no certified definition; lineage not recorded
 28,rep_quota,H,1.0,1.0,1.0,1.0,1.0,100.0,Tier 2,warn,Tier 2 because 1 of 6 critical elements has no rule
-28,returns,P H,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
+28,returns,P H,1.0,1.0,1.0,1.0,1.0,100.0,Tier 2,warn,"Tier 2 because deprecated, replaced by returns_v2"
 28,sales_forecast_features,A,0.955,1.0,1.0,1.0,1.0,98.2,Tier 2,warn,Tier 2 because 1 of 22 rules on critical elements failed
 28,sales_order_lines,E P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 28,sales_orders,E P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
@@ -371,7 +371,7 @@ day,dataset,consumers,quality,freshness,ownership,definitions,lineage,score,tier
 29,products,P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 29,promotions,P H,1.0,1.0,1.0,0.778,0.0,86.7,Tier 2,warn,Tier 2 because 2 of 9 critical elements have no certified definition; lineage not recorded
 29,rep_quota,H,1.0,1.0,1.0,1.0,1.0,100.0,Tier 2,warn,Tier 2 because 1 of 6 critical elements has no rule
-29,returns,P H,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
+29,returns,P H,1.0,1.0,1.0,1.0,1.0,100.0,Tier 2,warn,"Tier 2 because deprecated, replaced by returns_v2"
 29,sales_forecast_features,A,0.955,1.0,1.0,1.0,1.0,98.2,Tier 2,warn,Tier 2 because 1 of 22 rules on critical elements failed
 29,sales_order_lines,E P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 29,sales_orders,E P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
@@ -384,7 +384,7 @@ day,dataset,consumers,quality,freshness,ownership,definitions,lineage,score,tier
 30,products,P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 30,promotions,P H,1.0,1.0,1.0,0.778,0.0,86.7,Tier 2,warn,Tier 2 because 2 of 9 critical elements have no certified definition; lineage not recorded
 30,rep_quota,H,1.0,1.0,1.0,1.0,1.0,100.0,Tier 2,warn,Tier 2 because 1 of 6 critical elements has no rule
-30,returns,P H,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
+30,returns,P H,1.0,1.0,1.0,1.0,1.0,100.0,Tier 2,warn,"Tier 2 because deprecated, replaced by returns_v2"
 30,sales_forecast_features,A,0.955,1.0,1.0,1.0,1.0,98.2,Tier 2,warn,Tier 2 because 1 of 22 rules on critical elements failed
 30,sales_order_lines,E P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met
 30,sales_orders,E P,1.0,1.0,1.0,1.0,1.0,100.0,Tier 1,none,Tier 1: every condition met

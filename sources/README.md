@@ -90,12 +90,13 @@ Primary documents this toolkit quotes or maps against, kept here so every claim 
 
 ## Sources for the data quality pages
 
-The [data quality dimensions](../data-quality/) and [Trust Tiers](../data-quality/trust-tiers.md) pages cite S73 to S80. Their texts are not kept here, because most of them are not published under terms that allow a copy. Every quotation on those pages was checked word for word against a copy read on November 11, 2026:
+The [data quality dimensions](../data-quality/) and [Trust Tiers](../data-quality/trust-tiers.md) pages cite S73 to S80, S130 and S131. Their texts are not kept here, because most of them are not published under terms that allow a copy. Every quotation on those pages was checked word for word against a copy read on November 11, 2026, except where a later date is given:
 
 - **S75**, the UK's Government Data Quality Framework, from its GOV.UK page. GOV.UK records no change to it since it was first published on December 3, 2020.
 - **S77** (BCBS 239) and **S78**, from the Bank for International Settlements' PDFs. The live site refused automated downloads, so both were read from Internet Archive copies of the same addresses, captured on January 4, 2026 and December 14, 2025. The Bank's page for BCBS 239 lists it as current.
 - **S73**, Article 10 of the EU AI Act, from EUR-Lex. The whole Act is now kept here, [above](#eu-ai-act).
 - **S79** and **S80**, from the Databricks and Google pages linked in the registry.
+- **S130** (Databricks) and **S131** (the Open Knowledge Format, at the commit linked in the registry), read on December 25, 2026.
 - **S76**, ISO/IEC 25012, only from ISO's public page for the standard. The standard itself was not read.
 
 ## Sources for the ISO/IEC standards page

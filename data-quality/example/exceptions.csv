@@ -1,8 +1,10 @@
-id,dataset,consumers,opened,closed,tier_before,worst,ack,agreed_days,cause,real
-EX-01,sales_orders,E P,8,10,Tier 1,Tier 3,8,1,Upstream order system changed its export path; load job pointed at the old one,True
-EX-02,daily_revenue_summary,E,9,10,Tier 1,Tier 2,9,3,Halted on purpose while its source table was stale,True
-EX-03,price_list,E A P,15,16,Tier 1,Tier 3,15,1,Currency conversion applied twice to one supplier file,True
-EX-04,customers,E A P,18,,Tier 1,Tier 2,20,3,,
-EX-05,sales_forecast_features,A,22,,Tier 1,Tier 2,23,3,,
-EX-06,returns,P H,25,26,Tier 1,Tier 2,25,3,"Rule compared against a deprecated status code; rule fixed, data was fine",False
-EX-07,store_targets,E,27,29,Tier 1,Tier 3,27,1,Owner changed role; regional sales director named as the new owner,True
+id,dataset,consumers,opened,opened_by,closed,tier_before,worst,also_covers,ack,agreed_days,cause,real
+EX-01,customers,E A P,4,tier drop,5,Tier 1,Tier 3,,4,1,New phone column added upstream without a sensitivity label; labeled as personal data,True
+EX-02,sales_orders,E P,8,tier drop,10,Tier 1,Tier 3,daily_revenue_summary,8,1,Upstream order system changed its export path; load job pointed at the old one,True
+EX-03,crm_accounts,H,11,below Tier 1 for more than 30 days,,Tier 1,Tier 2,,12,10,,
+EX-04,price_list,E A P,15,tier drop,16,Tier 1,Tier 3,,15,1,Currency conversion applied twice to one supplier file,True
+EX-05,customers,E A P,18,tier drop,,Tier 1,Tier 2,,20,10,,
+EX-06,sales_forecast_features,A,22,tier drop,,Tier 1,Tier 2,,23,3,,
+EX-07,rep_quota,H,23,below Tier 1 for more than 30 days,,Tier 1,Tier 2,,23,10,,
+EX-08,returns,P H,25,tier drop,26,Tier 1,Tier 2,,25,3,"Rule compared against a deprecated status code; rule fixed, data was fine",False
+EX-09,store_targets,E,27,tier drop,29,Tier 1,Tier 3,,27,1,Owner changed role; regional sales director named as the new owner,True

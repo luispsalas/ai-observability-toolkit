@@ -93,3 +93,4 @@ M58,MG-4.3-003,supporting,no,,"The action asks for incidents to be reported in c
 M59,MS-2.12-003,primary,no,R05,"Measures the energy used when the model is deployed, with water derived from it, which the action asks for by name. It does not cover training or fine-tuning."
 M65,MG-4.3-001,supporting,no,,"The time each incident took is one input to judging whether response and recovery were effective. The action's tagged risk is about security, which the metric does not single out."
 M65,MS-2.6-005,supporting,yes,,"Shows how quickly errors are repaired once detected. NIST's action is about whether the system's design can recover from security anomalies, so the fit rests on the wording."
+M67,MS-2.6-002,supporting,no,R04,Shows how much of the training data carries a sensitivity label at all. It does not show whether the labels are right.

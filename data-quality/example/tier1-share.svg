@@ -20,11 +20,11 @@
 <text x="618.7586206896551" y="270" font-size="11" fill="#52514e" text-anchor="middle">25</text>
 <text x="736.0" y="270" font-size="11" fill="#52514e" text-anchor="middle">30</text>
 <text x="396.0" y="290" font-size="11" fill="#52514e" text-anchor="middle">Day</text>
-<polyline points="56.0,107.4 79.4,107.4 102.9,107.4 126.3,107.4 149.8,107.4 173.2,107.4 196.7,107.4 220.1,121.8 243.6,136.3 267.0,107.4 290.5,107.4 313.9,107.4 337.4,107.4 360.8,107.4 384.3,121.8 407.7,107.4 431.2,107.4 454.6,121.8 478.1,121.8 501.5,121.8 525.0,121.8 548.4,136.3 571.9,136.3 595.3,136.3 618.8,150.8 642.2,136.3 665.7,150.8 689.1,150.8 712.6,136.3 736.0,136.3" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="56.0,107.4 79.4,107.4 102.9,107.4 126.3,121.8 149.8,107.4 173.2,107.4 196.7,107.4 220.1,121.8 243.6,136.3 267.0,107.4 290.5,107.4 313.9,107.4 337.4,107.4 360.8,107.4 384.3,121.8 407.7,107.4 431.2,107.4 454.6,121.8 478.1,121.8 501.5,121.8 525.0,121.8 548.4,136.3 571.9,136.3 595.3,136.3 618.8,150.8 642.2,136.3 665.7,150.8 689.1,165.2 712.6,150.8 736.0,150.8" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="56.0" cy="107.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 1: 77%</title></circle>
 <circle cx="79.4" cy="107.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 2: 77%</title></circle>
 <circle cx="102.9" cy="107.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 3: 77%</title></circle>
-<circle cx="126.3" cy="107.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 4: 77%</title></circle>
+<circle cx="126.3" cy="121.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 4: 69%</title></circle>
 <circle cx="149.8" cy="107.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 5: 77%</title></circle>
 <circle cx="173.2" cy="107.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 6: 77%</title></circle>
 <circle cx="196.7" cy="107.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 7: 77%</title></circle>
@@ -48,9 +48,9 @@
 <circle cx="618.8" cy="150.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 25: 54%</title></circle>
 <circle cx="642.2" cy="136.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 26: 62%</title></circle>
 <circle cx="665.7" cy="150.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 27: 54%</title></circle>
-<circle cx="689.1" cy="150.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 28: 54%</title></circle>
-<circle cx="712.6" cy="136.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 29: 62%</title></circle>
-<circle cx="736.0" cy="136.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 30: 62%</title></circle>
-<text x="618.7586206896551" y="172.76923076923077" font-size="11" fill="#0b0b0b" text-anchor="middle">Lowest, day 25: 54%</text>
-<text x="736.0" y="124.30769230769232" font-size="11" fill="#0b0b0b" text-anchor="end">Day 30: 62%</text>
+<circle cx="689.1" cy="165.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 28: 46%</title></circle>
+<circle cx="712.6" cy="150.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 29: 54%</title></circle>
+<circle cx="736.0" cy="150.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Day 30: 54%</title></circle>
+<text x="689.1034482758621" y="187.23076923076923" font-size="11" fill="#0b0b0b" text-anchor="middle">Lowest, day 28: 46%</text>
+<text x="736.0" y="138.76923076923077" font-size="11" fill="#0b0b0b" text-anchor="end">Day 30: 54%</text>
 </svg>

@@ -19,9 +19,9 @@
 <rect x="450" y="76" width="18" height="18" rx="3" fill="#0ca30c"><title>daily_revenue_summary, day 5: Tier 1: every condition met</title></rect>
 <rect x="470" y="76" width="18" height="18" rx="3" fill="#0ca30c"><title>daily_revenue_summary, day 6: Tier 1: every condition met</title></rect>
 <rect x="490" y="76" width="18" height="18" rx="3" fill="#0ca30c"><title>daily_revenue_summary, day 7: Tier 1: every condition met</title></rect>
-<rect x="510" y="76" width="18" height="18" rx="3" fill="#0ca30c"><title>daily_revenue_summary, day 8: Tier 1: every condition met</title></rect>
-<rect x="530" y="76" width="18" height="18" rx="3" fill="#fab219"><title>daily_revenue_summary, day 9: Tier 2 because last load 30 hours ago against an agreed 24</title></rect>
-<text x="539.0" y="89" font-size="10" font-weight="600" fill="#0b0b0b" text-anchor="middle">2</text>
+<rect x="510" y="76" width="18" height="18" rx="3" fill="#0ca30c"><title>daily_revenue_summary, day 8: Tier 1: every condition met; its source sales_orders is in Tier 2</title></rect>
+<rect x="530" y="76" width="18" height="18" rx="3" fill="#d03b3b"><title>daily_revenue_summary, day 9: Tier 3 because its source sales_orders is in Tier 3</title></rect>
+<text x="539.0" y="89" font-size="10" font-weight="600" fill="#ffffff" text-anchor="middle">3</text>
 <rect x="550" y="76" width="18" height="18" rx="3" fill="#0ca30c"><title>daily_revenue_summary, day 10: Tier 1: every condition met</title></rect>
 <rect x="570" y="76" width="18" height="18" rx="3" fill="#0ca30c"><title>daily_revenue_summary, day 11: Tier 1: every condition met</title></rect>
 <rect x="590" y="76" width="18" height="18" rx="3" fill="#0ca30c"><title>daily_revenue_summary, day 12: Tier 1: every condition met</title></rect>
@@ -221,7 +221,8 @@
 <rect x="370" y="196" width="18" height="18" rx="3" fill="#0ca30c"><title>customers, day 1: Tier 1: every condition met</title></rect>
 <rect x="390" y="196" width="18" height="18" rx="3" fill="#0ca30c"><title>customers, day 2: Tier 1: every condition met</title></rect>
 <rect x="410" y="196" width="18" height="18" rx="3" fill="#0ca30c"><title>customers, day 3: Tier 1: every condition met</title></rect>
-<rect x="430" y="196" width="18" height="18" rx="3" fill="#0ca30c"><title>customers, day 4: Tier 1: every condition met</title></rect>
+<rect x="430" y="196" width="18" height="18" rx="3" fill="#d03b3b"><title>customers, day 4: Tier 3 because 1 column without a sensitivity label</title></rect>
+<text x="439.0" y="209" font-size="10" font-weight="600" fill="#ffffff" text-anchor="middle">3</text>
 <rect x="450" y="196" width="18" height="18" rx="3" fill="#0ca30c"><title>customers, day 5: Tier 1: every condition met</title></rect>
 <rect x="470" y="196" width="18" height="18" rx="3" fill="#0ca30c"><title>customers, day 6: Tier 1: every condition met</title></rect>
 <rect x="490" y="196" width="18" height="18" rx="3" fill="#0ca30c"><title>customers, day 7: Tier 1: every condition met</title></rect>
@@ -356,9 +357,12 @@
 <text x="859.0" y="269" font-size="10" font-weight="600" fill="#0b0b0b" text-anchor="middle">2</text>
 <rect x="870" y="256" width="18" height="18" rx="3" fill="#0ca30c"><title>returns, day 26: Tier 1: every condition met</title></rect>
 <rect x="890" y="256" width="18" height="18" rx="3" fill="#0ca30c"><title>returns, day 27: Tier 1: every condition met</title></rect>
-<rect x="910" y="256" width="18" height="18" rx="3" fill="#0ca30c"><title>returns, day 28: Tier 1: every condition met</title></rect>
-<rect x="930" y="256" width="18" height="18" rx="3" fill="#0ca30c"><title>returns, day 29: Tier 1: every condition met</title></rect>
-<rect x="950" y="256" width="18" height="18" rx="3" fill="#0ca30c"><title>returns, day 30: Tier 1: every condition met</title></rect>
+<rect x="910" y="256" width="18" height="18" rx="3" fill="#fab219"><title>returns, day 28: Tier 2 because deprecated, replaced by returns_v2</title></rect>
+<text x="919.0" y="269" font-size="10" font-weight="600" fill="#0b0b0b" text-anchor="middle">2</text>
+<rect x="930" y="256" width="18" height="18" rx="3" fill="#fab219"><title>returns, day 29: Tier 2 because deprecated, replaced by returns_v2</title></rect>
+<text x="939.0" y="269" font-size="10" font-weight="600" fill="#0b0b0b" text-anchor="middle">2</text>
+<rect x="950" y="256" width="18" height="18" rx="3" fill="#fab219"><title>returns, day 30: Tier 2 because deprecated, replaced by returns_v2</title></rect>
+<text x="959.0" y="269" font-size="10" font-weight="600" fill="#0b0b0b" text-anchor="middle">2</text>
 <text x="20" y="289" font-size="12" fill="#0b0b0b">crm_accounts</text>
 <text x="362" y="289" font-size="10" fill="#52514e" text-anchor="end">ad hoc</text>
 <rect x="370" y="276" width="18" height="18" rx="3" fill="#fab219"><title>crm_accounts, day 1: Tier 2 because 4 of 14 critical elements have no certified definition</title></rect>

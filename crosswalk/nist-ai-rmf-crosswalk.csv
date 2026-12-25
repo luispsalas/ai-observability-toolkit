@@ -123,3 +123,4 @@ M65,MEASURE 3.1,supporting,no,NIST asks to measure how long errors take to be an
 M65,MEASURE 2.6,supporting,no,NIST lists incident response times among the safety statistics to collect.,Playbook MEASURE 2.6,"Collect pertinent safety statistics (e.g., out-of-range performance, incident response times, system down time, injuries, etc.)"
 M66,MEASURE 2.4,primary,no,How close the service is to its limits is monitored in production.,,
 M66,MEASURE 2.6,supporting,no,"NIST asks to test the system under high load, and saturation shows how near that point is.",Playbook MEASURE 2.6,"Stress-test system performance under likely scenarios (e.g., concept drift, high load)"
+M67,MEASURE 2.10,supporting,no,"Label coverage shows how much of the data has been looked at for sensitive content at all, which documenting that content starts from.",Playbook MEASURE 2.10,"Document collection, use, management, and disclosure of personally sensitive information in datasets"
