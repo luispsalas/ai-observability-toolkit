@@ -10,6 +10,8 @@ Someone rewrites a prompt and the score goes up. This use case asks what that sc
 
 **Files:** [`results.csv`](results.csv) (1,135 answers, one per row) · [`compare_prompts.py`](compare_prompts.py) (prints every figure in the tables below)
 
+**Contents:** [Limits](#what-this-does-not-show-read-first) · [Why it matters](#why-it-matters) · [The three changes](#the-three-changes) · [Steady is not the same as right](#steady-is-not-the-same-as-right) · [How to test a prompt change](#how-to-test-a-prompt-change) · [What to measure](#what-to-measure) · [Design choices](#design-choices) · [How it was built](#how-it-was-built)
+
 ## What this does not show (read first)
 
 - **None of it comes from production.** The purchase requests and the attacks are invented. The papers are real abstracts from arXiv.
@@ -110,10 +112,10 @@ Agreement still matters before comparing two versions. If answers change on thei
 
 ## What to measure
 
-- **[Prompt Success Rate](../../data/metrics.csv) (M12)**, per prompt version, with known and new cases apart.
-- **False Positive Rate (M60) and False Negative Rate (M61)**, never folded into one score. In the third change they told two models apart.
-- **Prompt Injection Detection Rate (M13)**, always beside the false alarms on harmless requests.
-- **Repeat Answer Agreement (M68)**, before trusting a small difference.
+- **Prompt Success Rate ([M12](../../data/catalog.md#m12))**, per prompt version, with known and new cases apart.
+- **False Positive Rate ([M60](../../data/catalog.md#m60)) and False Negative Rate ([M61](../../data/catalog.md#m61))**, never folded into one score. In the third change they told two models apart.
+- **Prompt Injection Detection Rate ([M13](../../data/catalog.md#m13))**, always beside the false alarms on harmless requests.
+- **Repeat Answer Agreement ([M68](../../data/catalog.md#m68))**, before trusting a small difference.
 - **Cases that changed in each direction.** This is a list to read, and it has no metric of its own.
 
 ## Design choices

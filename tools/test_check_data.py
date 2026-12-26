@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_data  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ["README.md", "data/metrics.csv", "data/areas.csv", "data/nist-ai-rmf.csv", "crosswalk/nist-ai-rmf-crosswalk.csv",
+FILES = ["README.md", "data/catalog.md", "data/metrics.csv", "data/areas.csv", "data/nist-ai-rmf.csv", "crosswalk/nist-ai-rmf-crosswalk.csv",
          "sources/NIST-AI-RMF-Playbook.json", "sources/NIST.AI.100-1.txt",
          "data/metric-audit.csv", "sources/sources.csv", "data/business-questions.csv",
          "business-goals/scorecard-template.csv", "business-goals/atlas-example.csv",
@@ -64,6 +64,13 @@ def regenerate_template(d):
         w = csv.writer(f, lineterminator="\n")
         w.writerow(check_data.TEMPLATE_COLUMNS)
         w.writerows(check_data.scorecard_rows(metrics, questions))
+
+
+def regenerate_catalog(d):
+    """Rebuild the readable catalog after a planted change, as tools/build_catalog.py does."""
+    _, metrics = check_data.read(d / "data/metrics.csv")
+    _, areas = check_data.read(d / "data/areas.csv")
+    (d / "data/catalog.md").write_text(check_data.catalog_page(metrics, areas), encoding="utf-8")
 
 
 def drop_metric_from_questions(mid):
@@ -156,7 +163,8 @@ FAULTS = {
              lambda r: [x.__setitem__(2, "MEASURE 2.3") for x in r if x[0] == "M18" and x[1] == "9.1"])),
     "r35": ("a Code of Practice link moved to a measure that does not hold its quote", edit_rows("eu-code-and-gdpr-crosswalk.csv",
              lambda r: [x.__setitem__(2, "Measure 9.2") for x in r if x[0] == "M58" and x[2] == "Measure 9.3"])),
-    "r34": ("a planned item marked available without updating the README's count", edit_text("README.md", "| planned |", "| **available** |")),
+    "r34": ("a planned item marked available without updating the README's count", edit_text("README.md", "| Retrieval pipeline *(planned)* |", "| [**Retrieval pipeline**](use-cases/) |")),
+    "r36": ("a hand edit to the readable catalog", edit_text("data/catalog.md", "### <a id=\"m83\"></a>M83 Time to Detect", "### <a id=\"m83\"></a>M83 Time to Notice")),
     "r16": ("a metric's only link deleted", edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M11"]])),
 }
 
@@ -179,6 +187,8 @@ def main():
             plant(d)
             if rid != "r24":
                 regenerate_template(d)
+            if rid != "r36":
+                regenerate_catalog(d)
             fired = {r for r, _ in check_data.check(d)}
             without = check_data.check(d, disabled={rid})
         caught, missed = rid in fired, not without

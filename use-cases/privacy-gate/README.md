@@ -6,6 +6,8 @@ A workflow sends free text to a hosted AI model. Some of that text holds persona
 
 **Files:** [`privacy_gate.py`](privacy_gate.py) (the gate and its scoring) · [`requests-original.csv`](requests-original.csv) (19 requests) · [`requests-new.csv`](requests-new.csv) (24 requests)
 
+**Contents:** [Limits](#what-this-does-not-show-read-first) · [Why it matters](#why-it-matters) · [How the gate works](#how-the-gate-works) · [Results](#results) · [Rules or an AI model](#rules-or-an-ai-model) · [What to measure](#what-to-measure) · [Design choices](#design-choices) · [How it was built](#how-it-was-built)
+
 ## What this does not show (read first)
 
 - **All the data is synthetic.** The people, companies and numbers are invented. No real request was used.
@@ -76,8 +78,8 @@ The four clean requests it stopped were a city, a product name, a purchase order
 
 ## What to measure
 
-- **[PII Detection Recall](../../data/metrics.csv) (M27)**, for each kind of personal data. An overall figure would hide that email did well and names did badly.
-- **[PII Detection Precision](../../data/metrics.csv) (M28)**, or the share of clean requests stopped. Every one of them costs somebody time, and people start to wave through a gate that is often wrong.
+- **PII Detection Recall ([M27](../../data/catalog.md#m27))**, for each kind of personal data. An overall figure would hide that email did well and names did badly.
+- **PII Detection Precision ([M28](../../data/catalog.md#m28))**, or the share of clean requests stopped. Every one of them costs somebody time, and people start to wave through a gate that is often wrong.
 - **Both on requests the rules were not written from.** Keep that set apart and add every miss found in use. Once a rule has been changed to catch a case, that case belongs in the original set.
 - **Requests that reached the model with personal data**, with the gate on and off, measured on what was sent.
 

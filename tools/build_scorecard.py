@@ -24,7 +24,7 @@ def question_table(metrics, questions):
     lines = ["| Goal | Question | Metrics that answer it |", "|---|---|---|"]
     for q in questions:
         ids = q["metric_ids"].split(";")
-        cells = [f"{i} {names[i]}" + (" *(F)*" if tiers[i] == "Foundational" else "") for i in ids]
+        cells = [f"[{i}](../data/catalog.md#{i.lower()}) {names[i]}" + (" *(F)*" if tiers[i] == "Foundational" else "") for i in ids]
         lines.append(f"| {q['goal']} | **{q['id']}** {q['question']} | {'<br>'.join(cells)} |")
     return "\n".join(lines)
 

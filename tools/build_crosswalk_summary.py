@@ -10,6 +10,7 @@ numbers there always match the data. Run after any change to a crosswalk:
 """
 import collections
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -102,7 +103,10 @@ def write(path, out):
     assert text.count(START) == 1 and text.count(END) == 1, f"{path.name}: markers must appear exactly once"
     before, rest = text.split(START)
     _, after = rest.split(END)
-    path.write_text(before + "\n".join(out) + after, encoding="utf-8")
+    # Every metric id in the tables links to its card.
+    known = {r["id"] for r in rows("data/metrics.csv")}
+    body = re.sub(r"\bM\d{2}\b", lambda m: f"[{m[0]}](../data/catalog.md#{m[0].lower()})" if m[0] in known else m[0], "\n".join(out))
+    path.write_text(before + body + after, encoding="utf-8")
 
 
 def profile(metrics, nist, rmf_links):

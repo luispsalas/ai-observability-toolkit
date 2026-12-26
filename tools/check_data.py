@@ -484,6 +484,46 @@ def scorecard_rows(metrics, questions):
              ";".join(asked.get(r.get("id"), [])), r.get("healthy_target", "")] + [""] * len(PLANNING_COLUMNS) for r in rows]
 
 
+METHOD_WORDS = {"deterministic": "counted by code", "human_rating": "rated by people", "llm_judge": "rated by an AI model",
+                "model_score": "scored by a specialized model", "statistical": "statistical test or coefficient"}
+CARD_FIELDS = [("How to calculate it", "calculation"), ("Example", "example"), ("Target", "healthy_target"), ("How it misleads", "pitfalls"),
+               ("When to start", "when_to_implement"), ("What it needs", "prerequisites"), ("Where it is used", "applications"), ("Tools", "tools")]
+
+
+def _slug(text):
+    """The anchor GitHub gives a heading."""
+    return re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-")
+
+
+def catalog_page(metrics, areas):
+    """data/catalog.md, derived: the metrics by area, an index first and then one card each."""
+    known = {m.get("id") for m in metrics}
+    by_area = {a.get("area", ""): [m for m in metrics if m.get("area") == a.get("area")] for a in areas}
+    out = ["# The metrics", "",
+           f"All {len(metrics)} metrics in the toolkit, grouped by the part of the AI system they measure. Each card says how to calculate the metric, what a healthy value looks like and how the number misleads. "
+           "Not sure which ones you need? [Start from a question](../business-goals/) instead.", "",
+           "**Areas:** " + " · ".join(f"[{a}](#{_slug(a)}) ({len(ms)})" for a, ms in by_area.items()), "",
+           "- **Targets are rules of thumb.** Set your own for each system.",
+           "- **Tiers** say how much a team needs in place first: Foundational metrics suit a system from its first release, Intermediate and Advanced ones come later.",
+           "- **This page is generated** from [`metrics.csv`](metrics.csv) by `tools/build_catalog.py`, so edit the data and not the page. [How the data is organized](README.md) and [what each metric was checked against](metric-audit.csv) are kept beside it."]
+    for a in areas:
+        name = a.get("area", "")
+        ms = by_area[name]
+        out += ["", f"## {name}", "", a.get("description", "")]
+        if not ms:
+            continue
+        out += ["", "| Metric | What it tells you | Tier |", "|---|---|---|"]
+        out += [f"| [{m.get('id')} {m.get('name')}](#{m.get('id', '').lower()}) | {m.get('description')} | {m.get('tier')} |" for m in ms]
+        for m in ms:
+            methods = ", ".join(METHOD_WORDS.get(x, x) for x in m.get("measurement_method", "").split(";"))
+            out += ["", f"### <a id=\"{m.get('id', '').lower()}\"></a>{m.get('id')} {m.get('name')}", "", f"{m.get('description')}.", "",
+                    f"*{m.get('tier')} · {m.get('goal')} · {methods}*", ""]
+            out += [f"- **{label}:** " + re.sub(r"\bM\d{2}\b", lambda x: f"[{x[0]}](#{x[0].lower()})" if x[0] in known else x[0], m.get(field) or "")
+                    for label, field in CARD_FIELDS]
+        out += ["", "[Back to the areas](#the-metrics)"]
+    return "\n".join(out) + "\n"
+
+
 def r23_business_questions(d):
     """Every question is well formed and names real metrics, and every metric answers at least one question."""
     if d["qh"] != QUESTION_COLUMNS:
@@ -795,15 +835,15 @@ def r33_iso_42001_crosswalk(d):
 
 
 def r34_readme_item_count(d):
-    """The README's "N of M items are available today" agrees with the status column of its item tables."""
+    """The README's "N of M items are available today" agrees with its item tables: a linked name is available, *(planned)* is not."""
     said = re.search(r"(\d+) of (\d+) items are available today\. The other (\d+) ", d["readme"])
     if not said:
         yield "README.md does not state how many items are available"
         return
-    status = re.findall(r"\| (\*\*available\*\*(?: \([^)|]*\))?|\**next\**|\**planned\**) \|$", d["readme"], re.M)
-    ready = sum("available" in s for s in status)
-    if tuple(map(int, said.groups())) != (ready, len(status), len(status) - ready):
-        yield f"README.md says {said.group(0).strip()!r}, but its tables list {ready} available of {len(status)}"
+    ready = len(re.findall(r"^\| \[\*\*[^\]]+\*\*\]\([^)]+\) \|", d["readme"], re.M))
+    planned = len(re.findall(r"^\| [^|\[]+ \*\(planned\)\* \|", d["readme"], re.M))
+    if tuple(map(int, said.groups())) != (ready, ready + planned, planned):
+        yield f"README.md says {said.group(0).strip()!r}, but its tables list {ready} available and {planned} planned"
 
 
 def r35_eu_code_and_gdpr_crosswalk(d):
@@ -846,6 +886,12 @@ def r35_eu_code_and_gdpr_crosswalk(d):
         seen.add(key)
 
 
+def r36_catalog_page(d):
+    """The readable catalog on disk must equal the one derived from the data (run tools/build_catalog.py)."""
+    if d["catalog"] != catalog_page(d["m"], d["l"]):
+        yield "data/catalog.md differs from the data: run tools/build_catalog.py"
+
+
 RULES = {f.__name__.split("_")[0]: f for f in (
     r01_headers, r02_row_counts, r03_row_width, r04_ids, r05_unique_names, r06_required_fields,
     r07_area_known, r08_goal_and_tier, r09_areas_used_or_known_gaps, r10_toolkit_use_cases, r11_clean_whitespace,
@@ -854,7 +900,7 @@ RULES = {f.__name__.split("_")[0]: f for f in (
     r21_metric_audit, r22_sources_registry, r23_business_questions, r24_scorecard_template, r25_atlas_example,
     r26_profile_tables, r27_profile_crosswalk, r28_wording_only_primary,
     r29_evidence_records, r30_evidence_record_links, r31_eu_application_dates, r32_eu_ai_act_crosswalk, r33_iso_42001_crosswalk,
-    r34_readme_item_count, r35_eu_code_and_gdpr_crosswalk,
+    r34_readme_item_count, r35_eu_code_and_gdpr_crosswalk, r36_catalog_page,
 )}
 
 
@@ -885,6 +931,7 @@ def check(root, disabled=()):
     d["code"][MARKING_CODE[0]] = _marking_sections((root / MARKING_CODE[1]).read_text(encoding="utf-8"))
     d["gdpr_act"] = _xhtml_text((root / GDPR_ACT).read_text(encoding="utf-8"))
     d["gdpr_articles"] = _eu_articles((root / GDPR_CONSOLIDATED).read_text(encoding="utf-8"))
+    d["catalog"] = (root / "data/catalog.md").read_text(encoding="utf-8")
     d["readme"] = (root / "README.md").read_text(encoding="utf-8")
     d["eu_acts"] = {k: _xhtml_text((root / v).read_text(encoding="utf-8")) for k, v in EU_ACTS.items()}
     consolidated = (root / EU_CONSOLIDATED).read_text(encoding="utf-8")

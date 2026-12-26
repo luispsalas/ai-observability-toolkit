@@ -2,6 +2,8 @@
 
 Primary documents this toolkit quotes or maps against, kept here so every claim can be checked against the exact version it was built from.
 
+**Contents:** [Registry](#registry) · [NIST AI 100-1: AI Risk Management Framework (AI RMF 1.0)](#nist-ai-100-1-ai-risk-management-framework-ai-rmf-10) · [NIST AI 600-1: Generative AI Profile](#nist-ai-600-1-generative-ai-profile) · [NIST AI RMF Playbook](#nist-ai-rmf-playbook) · [EU AI Act](#eu-ai-act) · [Code of Practice and GDPR](#code-of-practice-and-gdpr) · [Code of Practice on marking AI-generated content](#code-of-practice-on-marking-ai-generated-content) · [The data quality pages](#sources-for-the-data-quality-pages) · [The ISO/IEC standards page](#sources-for-the-isoiec-standards-page) · [The AI-driven search use case](#sources-for-the-ai-driven-search-use-case) · [Improving what can't be graded](#sources-for-improving-what-cant-be-graded) · [The prompt evaluation use case](#sources-for-the-prompt-evaluation-use-case) · [The metrics taken from the Generative AI Profile](#sources-for-the-metrics-taken-from-the-generative-ai-profile) · [The runtime monitoring use case](#sources-for-the-runtime-monitoring-use-case) · [The metrics taken from the EU AI Act](#sources-for-the-metrics-taken-from-the-eu-ai-act) · [The metrics taken from the wiki's signals](#sources-for-the-metrics-taken-from-the-wikis-signals) · [Rater agreement, unanswerable questions, detection and stopping](#sources-for-rater-agreement-unanswerable-questions-detection-and-stopping)
+
 ## Registry
 
 [`sources.csv`](sources.csv) lists every source the toolkit cites, each with a permanent id (`S01`, `S02`, …), title, authors, year, identifier and link. The metric audit ([`../data/metric-audit.csv`](../data/metric-audit.csv)) cites sources by these ids. Each entry was checked against the arXiv record or the publisher's page when it was added, not written from memory. Research papers are cited, not copied: only the NIST documents and the EU legal texts below, whose publishers allow them to be reproduced, are kept here in full. Most entries are arXiv preprints, which are not peer-reviewed; `kind` says which.
@@ -151,7 +153,7 @@ The [page on improving ungraded output](../improving/) cites S06 and S132 to S14
 
 ## Sources for the prompt evaluation use case
 
-The [prompt evaluation page](../use-cases/prompt-evaluation/) cites S08, S142, S143 and S145, and its metric, Repeat Answer Agreement (M68), cites S02, S142 and S144. They were read on December 25, 2026.
+The [prompt evaluation page](../use-cases/prompt-evaluation/) cites S08, S142, S143 and S145, and its metric, Repeat Answer Agreement ([M68](../data/catalog.md#m68)), cites S02, S142 and S144. They were read on December 25, 2026.
 
 - **S142**, on answers that change between identical runs: the abstract and the section that defines the measure, in the version published by the Association for Computational Linguistics.
 - **S143**, on reusing a test set: the published record and, for the passages behind the claim, the abstract and introduction of the authors' longer paper on arXiv, *Generalization in Adaptive Data Analysis and Holdout Reuse*.
@@ -161,7 +163,7 @@ The [prompt evaluation page](../use-cases/prompt-evaluation/) cites S08, S142, S
 
 ## Sources for the metrics taken from the Generative AI Profile
 
-The audit rows of M69 to M72 cite S62 and S146 to S154. They were read on December 25, 2026.
+The audit rows of [M69](../data/catalog.md#m69) to [M72](../data/catalog.md#m72) cite S62 and S146 to S154. They were read on December 25, 2026.
 
 - **S62**, **S146**, **S147**, **S149**, **S150** and **S154**, the research papers: the abstract, and the passages in the full text that define each measure. None was read from start to end. S154 is a preprint, and so is S150.
 - **S153**, on model collapse: the abstract in the published record, which lists a correction of March 2025. The correction itself was not read.
@@ -171,7 +173,7 @@ The audit rows of M69 to M72 cite S62 and S146 to S154. They were read on Decemb
 
 ## Sources for the runtime monitoring use case
 
-The [runtime monitoring page](../use-cases/runtime-monitoring/) cites S155 to S161, and its metric, Alert Check Coverage (M73), cites S156 and S160 to S162. They were read on December 25, 2026.
+The [runtime monitoring page](../use-cases/runtime-monitoring/) cites S155 to S161, and its metric, Alert Check Coverage ([M73](../data/catalog.md#m73)), cites S156 and S160 to S162. They were read on December 25, 2026.
 
 - **S155**, Falco's published rules: the list of rules in each of the three sets, and the description and condition of those that bear on the agent's actions.
 - **S156**, Prometheus's advice on alerting: the section on monitoring the monitoring.
@@ -183,7 +185,7 @@ The [runtime monitoring page](../use-cases/runtime-monitoring/) cites S155 to S1
 
 ## Sources for the metrics taken from the EU AI Act
 
-The audit rows of M74 to M76 cite S47, S51, S73 and S169 to S178, and the [EU AI Act crosswalk](../crosswalk/eu-ai-act-crosswalk.md) cites S179. S169 to S179 were read on December 25, 2026.
+The audit rows of [M74](../data/catalog.md#m74) to [M76](../data/catalog.md#m76) cite S47, S51, S73 and S169 to S178, and the [EU AI Act crosswalk](../crosswalk/eu-ai-act-crosswalk.md) cites S179. S169 to S179 were read on December 25, 2026.
 
 - **S169**, the code on marking content: the measures of both sections.
 - **S170**, NIST's taxonomy of attacks: the passages on poisoning, on testing defenses and on watermarking.
@@ -193,7 +195,7 @@ The audit rows of M74 to M76 cite S47, S51, S73 and S169 to S178, and the [EU AI
 
 ## Sources for the metrics taken from the wiki's signals
 
-The audit rows of M77 to M80 cite S167 and S180 to S188, and those of M10 and M43 cite S189. S180 to S189 were read on December 25, 2026.
+The audit rows of [M77](../data/catalog.md#m77) to [M80](../data/catalog.md#m80) cite S167 and S180 to S188, and those of [M10](../data/catalog.md#m10) and [M43](../data/catalog.md#m43) cite S189. S180 to S189 were read on December 25, 2026.
 
 - **S180**, EU guidance on automated decisions: the passage on human involvement. The European Data Protection Board later endorsed these guidelines.
 - **S181**, on policies that require human oversight: the abstract only.
@@ -204,7 +206,7 @@ The audit rows of M77 to M80 cite S167 and S180 to S188, and those of M10 and M4
 
 ## Sources for rater agreement, unanswerable questions, detection and stopping
 
-The audit rows of M81 to M84 cite S06, S07, S110 and S190 to S198. S190 to S198 were read on December 25, 2026, each in part.
+The audit rows of [M81](../data/catalog.md#m81) to [M84](../data/catalog.md#m84) cite S06, S07, S110 and S190 to S198. S190 to S198 were read on December 25, 2026, each in part.
 
 - **S190**, a survey of agreement coefficients: the sections on chance agreement and on what value is good enough.
 - **S191**, a preprint on correcting an AI judge's scores: the abstract only.

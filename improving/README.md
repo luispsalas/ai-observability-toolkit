@@ -6,6 +6,8 @@ Book editors do this for a living. They never give a manuscript 7 out of 10 and 
 
 **The method in one paragraph:** check the facts first, because those can be graded. Have someone who knows the readers mark what is wrong in a sample of outputs, from the big picture down to typos. Count the notes, and turn the most serious repeated one into an instruction. Then compare old and new versions side by side without knowing which is which, and keep the change only if it wins.
 
+**Contents:** [Limits](#what-this-does-not-show-read-first) · [Why it matters](#why-it-matters) · [Before editing: check what can be graded](#before-editing-check-what-can-be-graded) · [The four passes](#the-four-passes) · [How to run it](#how-to-run-it) · [A worked example (invented)](#a-worked-example-invented) · [What the evidence says](#what-the-evidence-says) · [Where the editor comparison breaks down](#where-the-editor-comparison-breaks-down) · [Design choices](#design-choices) · [How it was built](#how-it-was-built)
+
 ## What this does not show (read first)
 
 - **It is a method, not a result.** The steps are assembled from the studies below. Nobody has tested them together, including the author. The worked example is invented.
@@ -19,7 +21,7 @@ Without a grade, teams tend to do one of two things. They adjust the prompt unti
 
 ## Before editing: check what can be graded
 
-Most ungraded output has parts that can be graded. A notice about roadworks has no correct wording, and it does have a correct date. Separate those parts and check them first, with a script where possible: names, dates, amounts, required sentences, length. [Factual Precision](../data/metrics.csv) (M44) covers claims that need a source.
+Most ungraded output has parts that can be graded. A notice about roadworks has no correct wording, and it does have a correct date. Separate those parts and check them first, with a script where possible: names, dates, amounts, required sentences, length. [Factual Precision](../data/metrics.csv) ([M44](../data/catalog.md#m44)) covers claims that need a source.
 
 A text that fails here goes back before anyone edits it. Good writing makes a wrong fact easier to believe.
 

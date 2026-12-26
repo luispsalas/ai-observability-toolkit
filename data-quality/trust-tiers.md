@@ -4,6 +4,8 @@ A way to decide, every day, whether a dataset is fit to feed reporting and AI, t
 
 A [worked example on synthetic data](example/) shows the design running for a month in a reporting context. An adapted version, with label coverage scored and freshness left out, scores a demonstration data catalog in [governance metrics](governance-metrics/).
 
+**Contents:** [Limits](#what-this-does-not-do-read-first) · [Why it matters](#why-it-matters) · [The signals](#the-signals) · [From signals to a score](#from-signals-to-a-score) · [Trust Tiers](#trust-tiers) · [Escalation when trust drops](#escalation-when-trust-drops) · [The two views](#the-two-views) · [Building on the scorecard](#building-on-the-scorecard) · [Sources](#sources)
+
 ## What this does not do (read first)
 
 - **It is a design. No real data has run through it yet.** The weights, the threshold and the agreed times below are starting points with a stated reason, not values tested on data. They are marked *uncertain* until a lab or a real system has produced evidence for them. An adapted version has scored the five tables of a demonstration platform, on synthetic data with planted faults ([governance metrics](governance-metrics/)). That run showed where the rules were incomplete. It cannot show that the weights are right.
@@ -25,7 +27,7 @@ Each dataset in scope is measured on five signals that make up the score, and on
 | **Freshness** | Time since the last successful load, against the lag agreed with the people who use the data | Stale data looks exactly like current data on a report, so nothing flags it unless the load time is checked |
 | **Ownership assigned** | A named business owner and a named steward, both still in role | Nobody can fix what nobody owns. The Basel principles ask that "Roles and responsibilities should be established as they relate to the ownership and quality of risk data" (S77, paragraph 34) |
 | **Definitions certified** | Share of critical elements with an approved business definition whose review date has not passed | Two teams can read the same column differently. The Basel principles ask for a dictionary of concepts "such that data is defined consistently across an organisation" (S77, paragraph 37) |
-| **Lineage known** | Whether the dataset's upstream sources are recorded (the catalog's M31 Lineage Coverage, at dataset level) | Without lineage, a failure upstream cannot be traced to the reports and models it reaches |
+| **Lineage known** | Whether the dataset's upstream sources are recorded (the catalog's [M31](../data/catalog.md#m31) Lineage Coverage, at dataset level) | Without lineage, a failure upstream cannot be traced to the reports and models it reaches |
 | **Usage** (not in the score) | Who reads the dataset: executive reports, production AI systems, other pipelines, ad hoc analysis | It decides how serious a drop is, so it drives escalation and reporting instead |
 
 **Before any score, check that the run can see.** A scoring run with missing permissions finds no failures, because it finds nothing. Each run starts with a control that must succeed, such as reading a table known to exist. If the control fails, every dataset is Unrated for that run. A problem in the platform as a whole, such as a schema nobody planned, is reported once, on its own. Lowering every dataset for it would hide the ones that are really at fault.
@@ -50,7 +52,7 @@ The score is for trends and for comparing datasets. An average hides exactly the
 
 | Tier | Meaning | Conditions |
 |---|---|---|
-| **Tier 1: Trusted** | Fit for executive reporting and for AI systems in production | Every rule on critical elements passing, within the agreed lag, every owner role filled, every critical element defined, lineage recorded, rules covering every critical element (the catalog's M29 Data Quality Rule Coverage at 100% for the dataset), and a lifecycle status of *stable* |
+| **Tier 1: Trusted** | Fit for executive reporting and for AI systems in production | Every rule on critical elements passing, within the agreed lag, every owner role filled, every critical element defined, lineage recorded, rules covering every critical element (the catalog's [M29](../data/catalog.md#m29) Data Quality Rule Coverage at 100% for the dataset), and a lifecycle status of *stable* |
 | **Tier 2: Use with care** | Usable, with a visible warning | Score 70 or more and no blocking condition, but not every Tier 1 condition met |
 | **Tier 3: Not fit for decisions** | Consumers are protected from it until it is fixed | Score below 70, or any blocking condition: a rule marked blocking fails, the data is more than twice the agreed lag, no owner is assigned, a critical source is in Tier 3, or a column has no sensitivity label where labels control access to personal data |
 | **Unrated** | Not assessed yet, or a signal could not be measured | Shown as its own state, never as a blank and never folded into Tier 3 |
@@ -59,7 +61,7 @@ The score is for trends and for comparing datasets. An average hides exactly the
 
 **A bad source passes on.** When a dataset is built from a critical source in Tier 3, it is in Tier 3 too, whatever its own checks say. A source in Tier 2 is named in the reason and changes nothing. Passing on every tier was considered and rejected: one missing steward at the start of a chain would then mark down everything built after it.
 
-**Unlabeled columns block only where labels protect people.** On some platforms a sensitivity label decides who can read a column. A policy there finds columns by their labels, and a new column may arrive without one. In Databricks, for example, "column tags do not inherit from the parent table and must be applied directly" (S130). For a dataset with personal data on such a platform, one unlabeled column is a blocking condition. Elsewhere, label coverage is worth tracking as a metric of its own (M67 Sensitivity Label Coverage) and stays out of the score: the score asks whether data deserves trust, and a label says how to protect it.
+**Unlabeled columns block only where labels protect people.** On some platforms a sensitivity label decides who can read a column. A policy there finds columns by their labels, and a new column may arrive without one. In Databricks, for example, "column tags do not inherit from the parent table and must be applied directly" (S130). For a dataset with personal data on such a platform, one unlabeled column is a blocking condition. Elsewhere, label coverage is worth tracking as a metric of its own ([M67](../data/catalog.md#m67) Sensitivity Label Coverage) and stays out of the score: the score asks whether data deserves trust, and a label says how to protect it.
 
 **Lifecycle status.** Each dataset is a *draft*, *stable* or *deprecated*, the three values the Open Knowledge Format uses for its documents (S131). Only a stable dataset can be in Tier 1. A deprecated one can load on time and pass every rule, so without this condition it would score 100 and look like the right one to use. It shows as Tier 2, and its reason names the replacement.
 

@@ -4,6 +4,8 @@ A search page used to return a ranked list, and a click on the first result was 
 
 **What it concludes:** rate a sample of answers against the need behind each query, using people and a written scale. Keep clicks as a signal about behavior. Report the accuracy of the answers beside the rating, because an answer can satisfy someone and still be wrong.
 
+**Contents:** [Limits](#what-this-does-not-show-read-first) · [Why it matters](#why-it-matters) · [What the click can and cannot tell you](#what-the-click-can-and-cannot-tell-you) · [Information need satisfaction, defined](#information-need-satisfaction-defined) · [A worked example (invented)](#a-worked-example-invented) · [Why not something cheaper?](#why-not-something-cheaper) · [What to measure](#what-to-measure) · [How to run it](#how-to-run-it) · [Design choices](#design-choices) · [How it was built](#how-it-was-built)
+
 ## What this does not show (read first)
 
 - **It is a method, not a result.** No search system was tested. The worked example is invented, and its numbers only show the arithmetic.
@@ -91,9 +93,9 @@ An AI rater can extend human ratings to more queries. It needs its own agreement
 
 ## What to measure
 
-- **[Answer Relevance](../../data/metrics.csv) (M08)**, scored by people on the scale above. Information need satisfaction is this metric with the need written down first and a wrong answer scored 0, so it has no ID of its own. Do not compare it with an M08 score from another method.
-- **Factual Precision (M44)**, and **Citation Precision (M10)** and **Citation Recall (M43)** if the answers cite sources. They show whether a low rating comes from a wrong answer or an incomplete one.
-- **User Satisfaction Score (M38)**, as a separate line. A gap between it and the rating is worth investigating.
+- **Answer Relevance ([M08](../../data/catalog.md#m08))**, scored by people on the scale above. Information need satisfaction is this metric with the need written down first and a wrong answer scored 0, so it has no ID of its own. Do not compare it with an [M08](../../data/catalog.md#m08) score from another method.
+- **Factual Precision ([M44](../../data/catalog.md#m44))**, and **Citation Precision ([M10](../../data/catalog.md#m10))** and **Citation Recall ([M43](../../data/catalog.md#m43))** if the answers cite sources. They show whether a low rating comes from a wrong answer or an incomplete one.
+- **User Satisfaction Score ([M38](../../data/catalog.md#m38))**, as a separate line. A gap between it and the rating is worth investigating.
 - **Clicks and repeated searches**, as signals of behavior. A second search for the same thing soon after is a good place to look for failures.
 
 ## How to run it
@@ -112,7 +114,7 @@ An AI rater can extend human ratings to more queries. It needs its own agreement
 | Three levels | Easier to agree on, and enough to separate answers that need fixing | Google's five levels, which its raters apply with a long manual |
 | A wrong answer scores 0 | A person who acts on it is worse off than one who found nothing | Rating relevance alone and leaving accuracy to another metric, which would give the late fee a 1 |
 | Keep clicks on the dashboard | They still show what people do and what publishers receive | Dropping them |
-| No new metric ID | It would repeat M08 under another name | A separate entry in the catalog |
+| No new metric ID | It would repeat [M08](../../data/catalog.md#m08) under another name | A separate entry in the catalog |
 | An invented example, labeled | It shows the arithmetic without implying a result | Presenting the case without numbers |
 
 ## How it was built

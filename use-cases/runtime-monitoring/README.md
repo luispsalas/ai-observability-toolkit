@@ -6,6 +6,8 @@ A security monitor watches a running system and raises an alert when something l
 
 **Files:** [`events.csv`](events.csv) (what was done, and when) · [`alerts.csv`](alerts.csv) (what the monitor reported) · [`agent-actions.csv`](agent-actions.csv) (the scripted agent's actions) · [`recount.py`](recount.py) (counts every figure on this page again) · [`lab/`](lab/) (the scripts that ran the test)
 
+**Contents:** [Limits](#what-this-does-not-show-read-first) · [Why it matters](#why-it-matters) · [How the test worked](#how-the-test-worked) · [Results](#results) · [The opposite problem: noise](#the-opposite-problem-noise) · [What the default rules see of an agent](#what-the-default-rules-see-of-an-agent) · [What to do](#what-to-do) · [What to measure](#what-to-measure) · [Design choices](#design-choices) · [How it was built](#how-it-was-built)
+
 ## What this does not show (read first)
 
 - **No AI model was involved.** The system watched was a small web server. The "agent" further down is a script that does what an AI agent with tools might do.
@@ -90,10 +92,10 @@ The same steps apply to a filter for harmful output or a detector of personal da
 
 ## What to measure
 
-- **[False Negative Rate](../../data/metrics.csv) (M61)** on known events, for each rule. Here it was 0% for the default rule and 100% for the added one, at the same moment and on the same monitor.
-- **[False Positive Rate](../../data/metrics.csv) (M60)** on ordinary work, including maintenance. The quiet period alone would have reported none.
-- **[Availability](../../data/metrics.csv) (M35)** of the monitor, based on known events that raised their alert. Counting the time its process was up would have scored four blind states as fully available.
-- **[Alert Check Coverage](../../data/metrics.csv) (M73),** the share of the rules you rely on that a test event has recently shown to work. With the website rule switched off, it was 1 of 2. It was written from this test.
+- **False Negative Rate ([M61](../../data/catalog.md#m61))** on known events, for each rule. Here it was 0% for the default rule and 100% for the added one, at the same moment and on the same monitor.
+- **False Positive Rate ([M60](../../data/catalog.md#m60))** on ordinary work, including maintenance. The quiet period alone would have reported none.
+- **Availability ([M35](../../data/catalog.md#m35))** of the monitor, based on known events that raised their alert. Counting the time its process was up would have scored four blind states as fully available.
+- **Alert Check Coverage ([M73](../../data/catalog.md#m73)),** the share of the rules you rely on that a test event has recently shown to work. With the website rule switched off, it was 1 of 2. It was written from this test.
 
 ## Design choices
 
