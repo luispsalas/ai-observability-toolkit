@@ -149,3 +149,8 @@ M83,MANAGE 4.1,supporting,no,Shows how long problems escape the monitoring that 
 M83,MEASURE 2.6,supporting,no,"NIST asks for monitoring that allows a rapid response, and the response cannot start before the problem is noticed.",Playbook MEASURE 2.6,to enable rapid response when AI system incidents are detected
 M84,MANAGE 2.4,supporting,no,Shows whether the mechanism to deactivate the system works when used. It does not show that the people responsible know when to use it.,,
 M84,MEASURE 2.6,supporting,no,A stop that leaves the system in a safe state is one of the conditions under which it is shown to fail safely.,Playbook MEASURE 2.6,Document the range of conditions under which the system has been tested and demonstrated to fail safely.
+M85,MEASURE 2.4,supporting,no,"The subcategory asks for the system to be monitored in production, and this shows how much of its activity the monitoring reaches. It does not show what the monitoring looks for.",,
+M85,MANAGE 4.1,supporting,no,Shows whether the monitoring plan was carried out everywhere it should apply.,,
+M86,MEASURE 2.7,supporting,no,"Tests whether one security measure, the monitoring, can be compromised by the system it watches.",GAI Profile MS-2.7-009,Regularly assess and verify that security measures remain effective and have not been compromised.
+M86,MANAGE 4.1,supporting,no,A monitoring plan holds only while the system cannot change the monitoring.,,
+M87,MEASURE 2.5,supporting,no,"An agent whose reports cannot be trusted is not reliable, even when most of its tasks succeed.",,

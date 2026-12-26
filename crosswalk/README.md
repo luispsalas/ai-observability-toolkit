@@ -1,6 +1,6 @@
 # NIST AI RMF crosswalk
 
-The toolkit's 83 metrics mapped onto the 72 subcategories of the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST). It shows where each metric can serve as evidence for the framework, and where the framework asks for something no metric in the catalog provides.
+The toolkit's 86 metrics mapped onto the 72 subcategories of the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST). It shows where each metric can serve as evidence for the framework, and where the framework asks for something no metric in the catalog provides.
 
 **Files:** [`nist-ai-rmf-crosswalk.csv`](nist-ai-rmf-crosswalk.csv) (one row per metric and subcategory) · [`../data/nist-ai-rmf.csv`](../data/nist-ai-rmf.csv) (the framework's 19 categories and 72 subcategories, verbatim) · [`../data/metrics.csv`](../data/metrics.csv) (the metrics) · [`evidence-records-crosswalk.csv`](evidence-records-crosswalk.csv) (links from the toolkit's [evidence records](../data/README.md#evidence-records) to subcategories) · [the framework itself](../sources/)
 
@@ -24,7 +24,7 @@ The toolkit's 83 metrics mapped onto the 72 subcategories of the AI Risk Managem
 
 So "metrics reach 31 of 72 subcategories" is a map of where metrics belong, not a coverage score. Three subcategories that had only weak links gained primary evidence on December 24, 2026, from metrics NIST's Playbook names: energy use ([M59](../data/catalog.md#m59), MEASURE 2.12), appeals ([M64](../data/catalog.md#m64), MEASURE 3.3), and comparison with a simpler alternative or a person ([M63](../data/catalog.md#m63), MEASURE 3.1). MEASURE 2.13 was first reached on December 25, 2026, by an uncertain, supporting link.
 
-**The catalog is weighted toward performance, measured on test sets.** 24 of the 83 metrics link to MEASURE 2.3 (performance measured in conditions like deployment), and 10 of them link to nothing else. NIST's guidance for that subcategory warns that performance measured on test data alone is insufficient, and asks for measurement in the deployment context with the people who use the system, and for the differences between the test setting and deployment to be documented. Retrieval and agent metrics in particular say a great deal about how well the system works on a test set and little about its other trustworthiness characteristics.
+**The catalog is weighted toward performance, measured on test sets.** 24 of the 86 metrics link to MEASURE 2.3 (performance measured in conditions like deployment), and 10 of them link to nothing else. NIST's guidance for that subcategory warns that performance measured on test data alone is insufficient, and asks for measurement in the deployment context with the people who use the system, and for the differences between the test setting and deployment to be documented. Retrieval and agent metrics in particular say a great deal about how well the system works on a test set and little about its other trustworthiness characteristics.
 
 **The comparison with not using AI is one metric, and it covers performance only.** The Playbook's guidance for MEASURE 3.1 asks to compare the risks of an AI system with those of simpler or traditional models and with human performance. Improvement over a baseline ([M63](../data/catalog.md#m63)) compares how well each does the task. Whether the simpler alternative is also safer, fairer or easier to explain takes the other metrics, run on both.
 
@@ -38,7 +38,7 @@ So "metrics reach 31 of 72 subcategories" is a map of where metrics belong, not 
 
 **Content safety was settled with the Generative AI Profile.** The framework defines safety as not endangering human life, health, property or the environment, which left it open whether toxicity, policy violations and refusals belong under MEASURE 2.6. The Profile answers it: under that subcategory it asks to verify that systems properly handle inappropriate, malicious or illegal requests, and to review outputs for safety. Policy violations and refusals are direct evidence for the first. The toxicity score supports the second, because it is one input to that review. Each link quotes the Profile action it rests on. The Profile also places hateful content under fairness (MEASURE 2.11), which is recorded in [its own crosswalk](nist-genai-profile-crosswalk.md) and not added here.
 
-**Every metric links somewhere.** All 83 have at least one link, and 57 provide primary evidence for at least one subcategory. The other 26 only support.
+**Every metric links somewhere.** All 86 have at least one link, and 57 provide primary evidence for at least one subcategory. The other 29 only support.
 
 ## How to read it
 
@@ -99,12 +99,12 @@ Each subcategory is shown as its id, marked **bold** where at least one metric i
 | Subcategory | Metrics linked | Of which primary |
 |---|---|---|
 | MEASURE 2.3 | 24 | 21 |
-| MEASURE 2.5 | 20 | 8 |
-| MEASURE 2.4 | 14 | 11 |
+| MEASURE 2.5 | 21 | 8 |
+| MEASURE 2.4 | 15 | 11 |
 | MEASURE 2.6 | 11 | 2 |
-| MEASURE 2.7 | 7 | 2 |
+| MANAGE 4.1 | 8 | 1 |
 
-### Uncertain calls (5 of 150 links)
+### Uncertain calls (5 of 155 links)
 
 | Metric | Subcategory | Relation | Why it is uncertain |
 |---|---|---|---|
@@ -122,13 +122,13 @@ Logs, registers and documents that give evidence without being metrics. A subcat
 |---|---|---|---|
 | E01 Context version log | For each session or output: which instructions, system prompt version and supplied context the model was given, where each part of that context came from, and what was shortened or dropped to make it fit | MEASURE 2.8 | [M42](../data/catalog.md#m42) |
 | E02 Knowledge base version log | For each retrieval: which version of the knowledge base or index was in use | MEASURE 2.8 | [M42](../data/catalog.md#m42) |
-| E03 Harness configuration version log | Which version of the system's configuration was active at any time: the permission model, the tools the model may call, the system prompt and the guardrail settings | MEASURE 2.5 · MEASURE 2.8 · MANAGE 4.1 | [M53](../data/catalog.md#m53) |
+| E03 Harness configuration version log | Which version of the system's configuration was active at any time: the permission model, the tools the model may call, the system prompt, the guardrail settings, and the settings of its monitoring and alerts. For each change: who or what made it, and who approved it | MEASURE 2.5 · MEASURE 2.8 · MANAGE 4.1 | [M53](../data/catalog.md#m53) · [M86](../data/catalog.md#m86) |
 | E04 System prompt change history | For every change to the system prompt: who made it, what changed, when and why | MEASURE 2.8 · MANAGE 4.1 | [M53](../data/catalog.md#m53) |
 | E05 Obligation register | For each AI system: the legal and regulatory duties that apply to it, their source, and when the entry was last reviewed | GOVERN 1.1 | [M55](../data/catalog.md#m55) |
 | E06 Technical documentation file | For each AI system: what it is for, how it was built and tested, the data and metrics used, its known limits, and the version of the system each part describes | ~~GOVERN 1.4~~ · ~~MEASURE 2.1~~ | none |
 | E07 Impact assessment | For each use of an AI system: the process it is used in, who is affected and how they could be harmed, the human oversight in place, and what happens if a harm occurs | ~~GOVERN 4.2~~ · ~~MAP 5.1~~ | none |
 | E08 AI system inventory | Every AI system the organization builds or uses: its owner, purpose, risk level, status, version, the base model it runs on, and whether it had to be registered with an authority and was | ~~GOVERN 1.6~~ | [M54](../data/catalog.md#m54) · [M55](../data/catalog.md#m55) · [M57](../data/catalog.md#m57) |
-| E09 Monitoring plan | For each system in use: which metrics are watched, where the data comes from, how often each is reviewed and by whom, what value triggers action, and who may stop the system, restart it and retire it | GOVERN 1.5 · MANAGE 2.4 · MANAGE 4.1 | [M54](../data/catalog.md#m54) |
+| E09 Monitoring plan | For each system in use: which metrics are watched, where the data comes from, where the logs are kept and which accounts can write to them, change them or delete them, how often each is reviewed and by whom, what value triggers action, and who may stop the system, restart it and retire it | GOVERN 1.5 · MANAGE 2.4 · MANAGE 4.1 | [M54](../data/catalog.md#m54) · [M85](../data/catalog.md#m85) · [M86](../data/catalog.md#m86) |
 | E10 Incident register | For each incident or near miss: what happened, when it started and ended, when someone became aware of it (one time for each report owed, since each deadline can count from a different moment), its severity, who was affected, when each affected party was identified and when they were told (whether or not a rule requires it), what was reported to whom and by which deadline, the cause and the correction | ~~GOVERN 4.3~~ · MANAGE 4.3 | [M58](../data/catalog.md#m58) · [M65](../data/catalog.md#m65) · [M83](../data/catalog.md#m83) |
 | E11 Data source register | For each source used for training or retrieval: where it came from, what it was collected for, the legal basis or license for using it, who can add to or change it, and every copy made from it, such as search indexes, embedding stores, caches and fine-tuning sets | ~~MAP 2.2~~ · MAP 2.3 · MEASURE 2.10 | [M80](../data/catalog.md#m80) |
 | E12 Evaluation record | For each quality figure that is reported: the version of the system tested, the test set and its date, who produced the reference answers and how far they agreed, the threshold used, who owns the criteria, when the test was last run, and the uses the test does not cover | ~~MEASURE 2.1~~ · MEASURE 2.3 · MEASURE 2.13 | [M54](../data/catalog.md#m54) |
@@ -147,7 +147,8 @@ Logs, registers and documents that give evidence without being metrics. A subcat
 8. Four metrics were added on December 25, 2026 from measures the [Generative AI Profile](nist-genai-profile-crosswalk.md) names ([M69](../data/catalog.md#m69) to [M72](../data/catalog.md#m72)). Their links here are all supporting, because the framework's wording is broader than what each one counts.
 9. Four metrics ([M77](../data/catalog.md#m77) to [M80](../data/catalog.md#m80)) and two evidence records (E11 and E12) were added the same day, after the rest of the wiki's signals were assessed. Another 17 signals were left out, most of them because an existing metric already gives the result or because they belong to a use case on agents that is not written yet.
 10. Four more metrics ([M81](../data/catalog.md#m81) to [M84](../data/catalog.md#m84)) were added that day, from gaps found while reviewing the author's other projects on AI and the published reports of AI incidents. The monitoring plan (E09) and the incident register (E10) were extended in the same review.
-11. The [summary tables](#summary-tables) are generated from the CSV files by `tools/build_crosswalk_summary.py`, and `tools/check_data.py` checks that every link points at a real metric and a real subcategory.
+11. Three metrics on AI agents and their monitoring ([M85](../data/catalog.md#m85) to [M87](../data/catalog.md#m87)) followed the same day, from research and incident reports published in 2026. The configuration log (E03) and the monitoring plan (E09) were extended with them.
+12. The [summary tables](#summary-tables) are generated from the CSV files by `tools/build_crosswalk_summary.py`, and `tools/check_data.py` checks that every link points at a real metric and a real subcategory.
 
 ## Related
 

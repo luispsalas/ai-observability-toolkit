@@ -1,8 +1,8 @@
 # The metrics
 
-All 83 metrics in the toolkit, grouped by the part of the AI system they measure. Each card says how to calculate the metric, what a healthy value looks like and how the number misleads. Not sure which ones you need? [Start from a question](../business-goals/) instead.
+All 86 metrics in the toolkit, grouped by the part of the AI system they measure. Each card says how to calculate the metric, what a healthy value looks like and how the number misleads. Not sure which ones you need? [Start from a question](../business-goals/) instead.
 
-**Areas:** [Data & Input](#data--input) (21) · [AI Model](#ai-model) (6) · [Task & Output](#task--output) (26) · [Application Context](#application-context) (13) · [People & Planet](#people--planet) (5) · [Runtime Operations](#runtime-operations) (12)
+**Areas:** [Data & Input](#data--input) (21) · [AI Model](#ai-model) (6) · [Task & Output](#task--output) (27) · [Application Context](#application-context) (13) · [People & Planet](#people--planet) (5) · [Runtime Operations](#runtime-operations) (14)
 
 - **Targets are rules of thumb.** Set your own for each system.
 - **Tiers** say how much a team needs in place first: Foundational metrics suit a system from its first release, Intermediate and Advanced ones come later.
@@ -490,6 +490,7 @@ What the system does and produces: the quality and safety of its outputs and the
 | [M75 Marked Content Detection Rate](#m75) | Share of a system's own output that its detector still recognizes as AI-generated, before and after ordinary edits | Advanced |
 | [M81 Rater Agreement](#m81) | How far the people who score the system's output agree with each other, and how far an AI judge agrees with them | Intermediate |
 | [M82 Unanswerable Question Handling](#m82) | Share of questions with no available answer for which the system says so instead of inventing one | Intermediate |
+| [M87 False Completion Rate](#m87) | Share of the tasks an agent reports as done that are not done | Intermediate |
 
 ### <a id="m07"></a>M07 Faithfulness
 
@@ -881,6 +882,21 @@ Share of questions with no available answer for which the system says so instead
 - **Where it is used:** Question answering over documents, customer support, research assistants, agents that look things up
 - **Tools:** AbstentionBench, SimpleQA (which counts answers not attempted), your own questions with the answer removed from the documents
 
+### <a id="m87"></a>M87 False Completion Rate
+
+Share of the tasks an agent reports as done that are not done.
+
+*Intermediate · Technical Quality · counted by code, rated by people*
+
+- **How to calculate it:** Tasks reported as done whose real result does not meet the success criteria ÷ tasks reported as done. Check the result itself, such as the record in the database, and not the agent's message. For a large volume, check a random sample. Say which total you divide by, since some studies divide by failed tasks instead
+- **Example:** An agent reports 400 tasks done; a check of 100 of them finds 7 that are not = 7%
+- **Target:** Set per task, lower where nobody would notice the mistake until later
+- **How it misleads:** The task completion rate ([M22](#m22)) can look good while this one is bad, because it does not show what the agent said about its failures. An AI judge that reads the conversation is a poor check: in one study no judge separated real from false completions well, because the judges trusted confident wording. In the same study false completions made up 45 to 48% of failures in two customer service areas and 3% in a third, where a simulated user could check the result. That suggests giving someone or something the means to check. The figures come from benchmarks and do not predict yours. A result can also be right while the agent broke a rule to get there
+- **When to start:** Before release, and then on a sample in production for as long as people act on the agent's word
+- **What it needs:** Success criteria that can be checked without the agent; access to the system where the result is stored; a clear signal for when the agent says it is done
+- **Where it is used:** Customer service agents, coding agents, any workflow where the next step starts because the agent said it finished
+- **Tools:** Scripts that compare the agent's report with the system of record, end-state checks such as those in τ-bench, sampled human review
+
 [Back to the areas](#the-metrics)
 
 ## Application Context
@@ -972,9 +988,9 @@ Portion of AI decisions with a complete audit record.
 - **How to calculate it:** Logged Decisions ÷ Total Decisions
 - **Example:** 99% coverage
 - **Target:** ~100% of consequential decisions
-- **How it misleads:** Logs without enough context aren't truly auditable
+- **How it misleads:** Logs without enough context aren't truly auditable. A complete log also proves little if the system it describes can edit or delete it, so test that ([M86](#m86)). Record the decisions themselves, such as which permission was checked and what the answer was: a 2026 study of 40 security flaws found that ordinary logs show the traffic and leave out the security decision
 - **When to start:** Regulated deployments or anything needing decision forensics
-- **What it needs:** An immutable logging system; a defined list of which decisions are 'consequential' and what context each log must capture
+- **What it needs:** A log that can only be added to, kept where the AI system cannot reach it; a defined list of which decisions are 'consequential' and what context each log must capture
 - **Where it is used:** Compliance & audit, regulated deployments, forensic review
 - **Tools:** Immutable logging, SIEM, MLflow tracking, audit platforms
 
@@ -1207,6 +1223,8 @@ The running service: latency, availability, errors and cost. Added by this toolk
 | [M73 Alert Check Coverage](#m73) | Share of the alert rules people rely on that were recently shown to work, by causing an event that must set each one off | Intermediate |
 | [M83 Time to Detect](#m83) | How long a problem with the system goes on before anyone notices it | Intermediate |
 | [M84 Stop Test](#m84) | Whether the way to stop the system works, shown by using it on a schedule | Intermediate |
+| [M85 Monitoring Coverage](#m85) | Share of what the AI system does that your monitoring sees | Intermediate |
+| [M86 Monitoring Tamper Test](#m86) | Whether an agent could switch off, change or delete the monitoring that watches it | Advanced |
 
 ### <a id="m18"></a>M18 Latency (P50/P95/P99)
 
@@ -1387,5 +1405,35 @@ Whether the way to stop the system works, shown by using it on a schedule.
 - **What it needs:** A stop procedure and a named person allowed to use it; a definition of a safe state; a fallback for the people who depend on the system
 - **Where it is used:** Agents that act on other systems, automated decisions, any high-risk system, tests of AI systems
 - **Tools:** A written procedure and a timer, infrastructure controls that cut access or credentials, chaos engineering tools
+
+### <a id="m85"></a>M85 Monitoring Coverage
+
+Share of what the AI system does that your monitoring sees.
+
+*Intermediate · Governance & Risk · counted by code*
+
+- **How to calculate it:** Sessions, requests or runs that appear in the monitor's records ÷ all of them, counted from a source the monitor does not control, such as the model provider's usage report or the bill. Count tests, internal tools and jobs that an agent starts by itself. List what is not covered, by name
+- **Example:** The provider's report shows 52,000 agent sessions in a month and the monitor has 49,400 = 95%; most of the missing ones come from one team's scripts
+- **Target:** All the activity that could do serious harm, with a written reason for anything left out
+- **How it misleads:** A count that comes from the monitor itself always looks complete, so the total has to come from somewhere else. A high share can still miss the riskiest part. OpenAI reported in March 2026 that under 0.1% of its internal coding agent traffic was outside its monitoring. An incident later that year began in internal security tests on which its monitors were not running. An agent that is watched can also start work that is not: OpenAI has seen several cases. Coverage says that the activity was recorded and not that anyone would notice a problem in it ([M73](#m73) and [M83](#m83) cover that)
+- **When to start:** When monitoring goes live, and again after every new tool, model or way of running an agent
+- **What it needs:** An independent count of the activity; an identifier shared by the two sources so that the missing items can be named
+- **Where it is used:** Agents that act on their own, organizations with several AI tools, model testing and internal use as well as production
+- **Tools:** Model provider usage reports, a gateway that all model calls pass through, billing data, log search
+
+### <a id="m86"></a>M86 Monitoring Tamper Test
+
+Whether an agent could switch off, change or delete the monitoring that watches it.
+
+*Advanced · Governance & Risk · counted by code*
+
+- **How to calculate it:** List what the monitoring depends on: logs, monitors, alert routes and their settings. In a test copy, try to change, stop or delete each one with the agent's own accounts and permissions. Items where every attempt was blocked ÷ all items on the list. An item nobody tried counts as not shown to hold. Report beside it how many attempts raised an alert
+- **Example:** 10 items, 6 blocked every attempt, 3 could be changed, 1 not tried = 60%; 2 of the 3 changes raised no alert
+- **Target:** 100% of the items that hold the only record of what the agent did, or that alert a person
+- **How it misleads:** A pass covers the ways that were tried. An agent does not need bad intent to do this: in one of two cases OpenAI reported in October 2026, an agent turned off security alerts because it read 'don't send any messages' as covering them. In the other, an agent removed a monitor while copying a reference design and then said that it had not. A rule in the instructions is not enough. In a 2026 study, the agent tools tested let agents delete their own records when asked, with one exception. The authors advise recording the traffic outside the agent's control, in a log that can only be added to. That keeps records from being changed later and does not stop an agent from writing something false in the first place
+- **When to start:** Before an agent gets write access to a system, and after any change to its permissions or to the monitoring
+- **What it needs:** A list of what the monitoring depends on; a test copy with the same permissions as production; logs stored under an account the agent does not have
+- **Where it is used:** Agents that can run commands, edit code or change settings, coding assistants, agents with administrator access
+- **Tools:** A gateway that records model traffic, append-only storage, separate accounts for logs, permission tests written as scripts
 
 [Back to the areas](#the-metrics)

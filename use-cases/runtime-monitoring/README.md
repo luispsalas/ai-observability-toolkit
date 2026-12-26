@@ -96,6 +96,7 @@ The same steps apply to a filter for harmful output or a detector of personal da
 - **False Positive Rate ([M60](../../data/catalog.md#m60))** on ordinary work, including maintenance. The quiet period alone would have reported none.
 - **Availability ([M35](../../data/catalog.md#m35))** of the monitor, based on known events that raised their alert. Counting the time its process was up would have scored four blind states as fully available.
 - **Alert Check Coverage ([M73](../../data/catalog.md#m73)),** the share of the rules you rely on that a test event has recently shown to work. With the website rule switched off, it was 1 of 2. It was written from this test.
+- **Monitoring Tamper Test ([M86](../../data/catalog.md#m86)),** if the system being watched can change files or settings where the monitor runs. It was not measured here.
 
 ## Design choices
 

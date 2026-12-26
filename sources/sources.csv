@@ -197,3 +197,10 @@ S195,"M-Trends 2026: Data, Insights, and Strategies From the Frontlines",Google 
 S196,Security Incident INC-2026-07-28-01,UK AI Security Institute,2026,"technical incident report, 2026-08-04",https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf,report
 S197,An alignment assessment of recent cybersecurity incidents,Anthropic,2026,published 2026-09-09,https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents,report
 S198,Incomplete Tasks Induce Shutdown Resistance in Some Frontier LLMs,Jeremy Schlatter et al.,2025,TMLR 2026; arXiv:2509.14260,https://arxiv.org/abs/2509.14260,paper
+S199,LLM Agents Can Easily Tamper With Their Own Traces,Jeremy Qin et al.,2026,arXiv:2609.30266,https://arxiv.org/abs/2609.30266,preprint
+S200,Suppressing misalignment monitoring alerts and disabling misalignment monitoring,OpenAI,2026,"misalignment report, first posted 2026-10-20",https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/,report
+S201,How we detect frontier model misalignment,OpenAI,2026,published 2026-10-29,https://openai.com/safety-alignment/how-we-detect-frontier-model-misalignment/,report
+S202,How we monitor internal coding agents for misalignment,OpenAI,2026,published 2026-03-19,https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/,report
+S203,From Confident Closing to Silent Failure: Characterizing False Success in LLM Agents,Laksh Advani,2026,FAGEN workshop at ICML 2026; arXiv:2606.09863,https://arxiv.org/abs/2606.09863,paper
+S204,Self-Healing Agentic Orchestrators for Reliable Tool-Augmented Large Language Model Systems,"Rahul Suresh Babu, Adarsh Agrawal",2026,arXiv:2606.01416,https://arxiv.org/abs/2606.01416,preprint
+S205,Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems,Shihao Weng et al.,2026,arXiv:2612.27806,https://arxiv.org/abs/2612.27806,preprint

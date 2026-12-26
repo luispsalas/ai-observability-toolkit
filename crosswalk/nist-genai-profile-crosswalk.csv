@@ -115,3 +115,5 @@ M80,MG-4.1-006,supporting,yes,,"The action asks to monitor data deletions, for t
 M81,MS-2.13-001,supporting,no,,"The action asks to estimate the variance in structured human feedback, and disagreement between raters is that variance. It does not show that the metric captures the right concept."
 M83,MG-4.1-002,supporting,no,,"The action asks to evaluate how effective monitoring after release is, and the time a problem goes unnoticed is one result to judge it by."
 M84,GV-1.7-001,supporting,no,,The action asks for protocols that ensure a system can be deactivated. The metric shows whether the protocol works.
+M85,MG-4.1-002,supporting,no,,"The action asks to evaluate how effective monitoring after release is, and activity the monitoring does not see is a limit on it."
+M86,MS-2.7-009,supporting,no,R09,"Answers the action for one kind of security measure, by testing whether an agent can compromise the monitoring."

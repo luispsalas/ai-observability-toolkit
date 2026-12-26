@@ -6,14 +6,14 @@ Start from the question you need answered, find the metrics that answer it, and 
 
 ## What this does not do (read first)
 
-- **The questions are a starting set, not a complete list.** There are 19, written so that every metric in the catalog answers at least one. Your system will raise questions of its own.
+- **The questions are a starting set, not a complete list.** There are 20, written so that every metric in the catalog answers at least one. Your system will raise questions of its own.
 - **The worked example is fictional.** "Atlas" shows how a filled-in scorecard reads. Its system, numbers and owners are invented, so it shows the format and none of the real difficulty. The toolkit has no scorecard from a real system yet.
 - **A metric's card gives a rule for its target, not your target.** Most cards say "set per system" and explain how. Your scorecard records the target you chose and why.
 - **The template does not measure anything.** It is a plan for who measures what, how often and against which target.
 
 ## Why it matters
 
-A dashboard of 83 metric names is hard to read for anyone outside the team that built the system, and hard to act on for anyone inside it. Starting from a question does three things. It limits the scorecard to metrics someone will use, it gives each metric a reader, and it makes clear when a number is good enough.
+A dashboard of 86 metric names is hard to read for anyone outside the team that built the system, and hard to act on for anyone inside it. Starting from a question does three things. It limits the scorecard to metrics someone will use, it gives each metric a reader, and it makes clear when a number is good enough.
 
 ## How to use it
 
@@ -38,7 +38,7 @@ Questions are grouped by the goal they serve: Business Value, Technical Quality,
 | Technical Quality | **Q04** Does it find the right information to answer from? | [M01](../data/catalog.md#m01) Context Precision *(F)*<br>[M02](../data/catalog.md#m02) Context Recall *(F)*<br>[M03](../data/catalog.md#m03) Context Relevance *(F)*<br>[M05](../data/catalog.md#m05) MRR (Mean Reciprocal Rank) *(F)*<br>[M06](../data/catalog.md#m06) NDCG<br>[M25](../data/catalog.md#m25) Memory Retrieval Accuracy |
 | Technical Quality | **Q05** Are its answers correct and supported by its sources? | [M07](../data/catalog.md#m07) Faithfulness *(F)*<br>[M08](../data/catalog.md#m08) Answer Relevance *(F)*<br>[M09](../data/catalog.md#m09) Answer Correctness<br>[M11](../data/catalog.md#m11) Semantic Similarity<br>[M44](../data/catalog.md#m44) Factual Precision *(F)*<br>[M82](../data/catalog.md#m82) Unanswerable Question Handling<br>[M81](../data/catalog.md#m81) Rater Agreement |
 | Technical Quality | **Q06** Does it hold up when inputs are messy or change over time? | [M04](../data/catalog.md#m04) Noise Sensitivity<br>[M79](../data/catalog.md#m79) Quality by Input Length<br>[M78](../data/catalog.md#m78) Answer Flip Rate<br>[M34](../data/catalog.md#m34) Data Drift Score<br>[M33](../data/catalog.md#m33) Model Drift Score |
-| Technical Quality | **Q07** Do its agents finish tasks reliably and use their tools correctly? | [M22](../data/catalog.md#m22) Agent Task Completion Rate<br>[M21](../data/catalog.md#m21) Tool Call Success Rate<br>[M45](../data/catalog.md#m45) Tool Call Correctness<br>[M23](../data/catalog.md#m23) Agent Handoff Success Rate<br>[M24](../data/catalog.md#m24) Planning Accuracy |
+| Technical Quality | **Q07** Do its agents finish tasks reliably and use their tools correctly? | [M22](../data/catalog.md#m22) Agent Task Completion Rate<br>[M87](../data/catalog.md#m87) False Completion Rate<br>[M21](../data/catalog.md#m21) Tool Call Success Rate<br>[M45](../data/catalog.md#m45) Tool Call Correctness<br>[M23](../data/catalog.md#m23) Agent Handoff Success Rate<br>[M24](../data/catalog.md#m24) Planning Accuracy |
 | Technical Quality | **Q08** Is it fast and available enough for the people who use it? | [M18](../data/catalog.md#m18) Latency (P50/P95/P99) *(F)*<br>[M40](../data/catalog.md#m40) Time to First Token (TTFT) *(F)*<br>[M56](../data/catalog.md#m56) Time per Output Token (TPOT)<br>[M35](../data/catalog.md#m35) Availability/Uptime *(F)*<br>[M36](../data/catalog.md#m36) Error Rate *(F)*<br>[M66](../data/catalog.md#m66) Saturation<br>[M83](../data/catalog.md#m83) Time to Detect<br>[M65](../data/catalog.md#m65) Time to Repair |
 | Technical Quality | **Q09** Do changes to its prompts make it better or worse? | [M12](../data/catalog.md#m12) Prompt Success Rate *(F)*<br>[M68](../data/catalog.md#m68) Repeat Answer Agreement *(F)* |
 | Governance & Risk | **Q10** Does it keep personal and sensitive data where it belongs? | [M27](../data/catalog.md#m27) PII Detection Recall<br>[M28](../data/catalog.md#m28) PII Detection Precision<br>[M67](../data/catalog.md#m67) Sensitivity Label Coverage *(F)*<br>[M26](../data/catalog.md#m26) Data Classification Accuracy<br>[M80](../data/catalog.md#m80) Erasure Completion |
@@ -51,6 +51,7 @@ Questions are grouped by the goal they serve: Business Value, Technical Quality,
 | Governance & Risk | **Q17** Is the governance around it actually happening? | [M54](../data/catalog.md#m54) Review Cadence Compliance *(F)*<br>[M55](../data/catalog.md#m55) Obligation Register Freshness<br>[M57](../data/catalog.md#m57) AI Literacy Training Coverage *(F)*<br>[M58](../data/catalog.md#m58) Incident Reporting Timeliness |
 | Technical Quality | **Q18** When it classifies or scores, how often is it wrong, in which direction, and does it know? | [M60](../data/catalog.md#m60) False Positive Rate *(F)*<br>[M61](../data/catalog.md#m61) False Negative Rate *(F)*<br>[M62](../data/catalog.md#m62) Calibration Error |
 | Governance & Risk | **Q19** What does running it cost the environment? | [M59](../data/catalog.md#m59) Energy per Request |
+| Governance & Risk | **Q20** Would we notice if something went wrong? | [M85](../data/catalog.md#m85) Monitoring Coverage<br>[M86](../data/catalog.md#m86) Monitoring Tamper Test<br>[M73](../data/catalog.md#m73) Alert Check Coverage<br>[M83](../data/catalog.md#m83) Time to Detect |
 
 <!-- END GENERATED -->
 
