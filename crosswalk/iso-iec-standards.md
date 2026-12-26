@@ -61,7 +61,7 @@ The other crosswalks separate primary from supporting evidence. This one does no
 
 <!-- GENERATED: do not edit by hand -->
 
-103 links from 59 metrics and 12 evidence records to 31 of 70 clauses. 19 are marked uncertain, 10 of them because they are this toolkit's own reading.
+105 links from 61 metrics and 12 evidence records to 31 of 70 clauses. 19 are marked uncertain, 10 of them because they are this toolkit's own reading.
 
 ### Requirements (clauses 4 to 10): 13 of 32 with an item
 
@@ -126,7 +126,7 @@ A question mark means the link is uncertain.
 | B.6.1.3 | Processes for responsible design and development of AI systems | none |
 | B.6.2.2 | AI system requirements and specification | none |
 | B.6.2.3 | Documentation of AI system design and development | none |
-| B.6.2.4 | AI system verification and validation | [M04](../data/catalog.md#m04) Noise Sensitivity · [M07](../data/catalog.md#m07) Faithfulness · [M09](../data/catalog.md#m09) Answer Correctness · [M10](../data/catalog.md#m10) Citation Precision · [M12](../data/catalog.md#m12) Prompt Success Rate · [M15](../data/catalog.md#m15) Toxicity Score · [M16](../data/catalog.md#m16) Safety Violation Rate · [M17](../data/catalog.md#m17) Refusal Accuracy · [M43](../data/catalog.md#m43) Citation Recall · [M44](../data/catalog.md#m44) Factual Precision · [M45](../data/catalog.md#m45) Tool Call Correctness · [M46](../data/catalog.md#m46) Over-Refusal Rate · [M60](../data/catalog.md#m60) False Positive Rate · [M61](../data/catalog.md#m61) False Negative Rate · [M62](../data/catalog.md#m62) Calibration Error · [M68](../data/catalog.md#m68) Repeat Answer Agreement · [M78](../data/catalog.md#m78) Answer Flip Rate · [M79](../data/catalog.md#m79) Quality by Input Length · E12 Evaluation record · [M81](../data/catalog.md#m81) Rater Agreement · [M82](../data/catalog.md#m82) Unanswerable Question Handling · [M84](../data/catalog.md#m84) Stop Test · [M87](../data/catalog.md#m87) False Completion Rate |
+| B.6.2.4 | AI system verification and validation | [M04](../data/catalog.md#m04) Noise Sensitivity · [M07](../data/catalog.md#m07) Faithfulness · [M09](../data/catalog.md#m09) Answer Correctness · [M10](../data/catalog.md#m10) Citation Precision · [M12](../data/catalog.md#m12) Prompt Success Rate · [M15](../data/catalog.md#m15) Toxicity Score · [M16](../data/catalog.md#m16) Safety Violation Rate · [M17](../data/catalog.md#m17) Refusal Accuracy · [M43](../data/catalog.md#m43) Citation Recall · [M44](../data/catalog.md#m44) Factual Precision · [M45](../data/catalog.md#m45) Tool Call Correctness · [M46](../data/catalog.md#m46) Over-Refusal Rate · [M60](../data/catalog.md#m60) False Positive Rate · [M61](../data/catalog.md#m61) False Negative Rate · [M62](../data/catalog.md#m62) Calibration Error · [M68](../data/catalog.md#m68) Repeat Answer Agreement · [M78](../data/catalog.md#m78) Answer Flip Rate · [M79](../data/catalog.md#m79) Quality by Input Length · E12 Evaluation record · [M81](../data/catalog.md#m81) Rater Agreement · [M82](../data/catalog.md#m82) Unanswerable Question Handling · [M84](../data/catalog.md#m84) Stop Test · [M87](../data/catalog.md#m87) False Completion Rate · [M88](../data/catalog.md#m88) New Case Gap · [M89](../data/catalog.md#m89) Pre-release Estimate Error |
 | B.6.2.5 | AI system deployment | none |
 | B.6.2.6 | AI system operation and monitoring | [M18](../data/catalog.md#m18) Latency (P50/P95/P99) · [M33](../data/catalog.md#m33) Model Drift Score · [M34](../data/catalog.md#m34) Data Drift Score · [M35](../data/catalog.md#m35) Availability/Uptime · [M36](../data/catalog.md#m36) Error Rate · [M37](../data/catalog.md#m37) Human Override Rate · [M53](../data/catalog.md#m53) Refusal Rate by Category · [M65](../data/catalog.md#m65) Time to Repair · [M66](../data/catalog.md#m66) Saturation · E03 Harness configuration version log · E04 System prompt change history · E09 Monitoring plan · [M73](../data/catalog.md#m73) Alert Check Coverage · [M83](../data/catalog.md#m83) Time to Detect · [M85](../data/catalog.md#m85) Monitoring Coverage · [M86](../data/catalog.md#m86) Monitoring Tamper Test |
 | B.6.2.7 | AI system technical documentation | E03 Harness configuration version log · E06 Technical documentation file |
@@ -147,7 +147,7 @@ A question mark means the link is uncertain.
 | B.10.3 | Suppliers | [M35](../data/catalog.md#m35) Availability/Uptime |
 | B.10.4 | Customers | none |
 
-### Uncertain calls (19 of 103 links)
+### Uncertain calls (19 of 105 links)
 
 | Item | Clause | Route | Why it is uncertain |
 |---|---|---|---|

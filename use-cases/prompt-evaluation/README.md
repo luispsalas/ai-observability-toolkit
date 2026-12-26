@@ -116,6 +116,7 @@ Agreement still matters before comparing two versions. If answers change on thei
 - **False Positive Rate ([M60](../../data/catalog.md#m60)) and False Negative Rate ([M61](../../data/catalog.md#m61))**, never folded into one score. In the third change they told two models apart.
 - **Prompt Injection Detection Rate ([M13](../../data/catalog.md#m13))**, always beside the false alarms on harmless requests.
 - **Repeat Answer Agreement ([M68](../../data/catalog.md#m68))**, before trusting a small difference.
+- **New Case Gap ([M88](../../data/catalog.md#m88))**, the difference between the known and the new cases. The page on [what a score proves](../../score-evidence/) explains why it matters.
 - **Cases that changed in each direction.** This is a list to read, and it has no metric of its own.
 
 ## Design choices

@@ -102,3 +102,5 @@ M84,B.6.2.4,MEASURE 2.6,no,Tests whether the system can be stopped safely.
 M85,B.6.2.6,MEASURE 2.4,no,Shows how much of the operation is monitored.
 M86,B.6.2.6,MANAGE 4.1,no,Tests whether monitoring in operation can be switched off by the system it watches.
 M87,B.6.2.4,MEASURE 2.5,no,Compares what the agent reports with the real result.
+M88,B.6.2.4,MEASURE 2.5,no,Shows whether a verification result holds on new cases.
+M89,B.6.2.4,MEASURE 2.13,no,Compares what verification predicted with what happened in use.

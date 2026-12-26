@@ -154,3 +154,7 @@ M85,MANAGE 4.1,supporting,no,Shows whether the monitoring plan was carried out e
 M86,MEASURE 2.7,supporting,no,"Tests whether one security measure, the monitoring, can be compromised by the system it watches.",GAI Profile MS-2.7-009,Regularly assess and verify that security measures remain effective and have not been compromised.
 M86,MANAGE 4.1,supporting,no,A monitoring plan holds only while the system cannot change the monitoring.,,
 M87,MEASURE 2.5,supporting,no,"An agent whose reports cannot be trusted is not reliable, even when most of its tasks succeed.",,
+M88,MEASURE 2.5,supporting,no,Shows whether a result holds beyond the cases the system was built or trained on.,Playbook MEASURE 2.5,external validity (results are generalizable beyond the training condition)
+M88,MEASURE 2.13,supporting,no,Tests the test: whether a score measures ability or familiarity with the cases.,,
+M89,MEASURE 2.13,supporting,no,"Compares what testing predicted with what happened, which is evidence on how well the testing works.",,
+M89,MEASURE 2.3,supporting,no,Shows how closely the test conditions stood in for real use.,Playbook MEASURE 2.3,Document differences between measurement setting and the deployment environment(s).

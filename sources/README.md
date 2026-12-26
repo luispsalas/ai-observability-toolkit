@@ -2,7 +2,7 @@
 
 Primary documents this toolkit quotes or maps against, kept here so every claim can be checked against the exact version it was built from.
 
-**Contents:** [Registry](#registry) · [NIST AI 100-1: AI Risk Management Framework (AI RMF 1.0)](#nist-ai-100-1-ai-risk-management-framework-ai-rmf-10) · [NIST AI 600-1: Generative AI Profile](#nist-ai-600-1-generative-ai-profile) · [NIST AI RMF Playbook](#nist-ai-rmf-playbook) · [EU AI Act](#eu-ai-act) · [Code of Practice and GDPR](#code-of-practice-and-gdpr) · [Code of Practice on marking AI-generated content](#code-of-practice-on-marking-ai-generated-content) · [The data quality pages](#sources-for-the-data-quality-pages) · [The ISO/IEC standards page](#sources-for-the-isoiec-standards-page) · [The AI-driven search use case](#sources-for-the-ai-driven-search-use-case) · [Improving what can't be graded](#sources-for-improving-what-cant-be-graded) · [The prompt evaluation use case](#sources-for-the-prompt-evaluation-use-case) · [The metrics taken from the Generative AI Profile](#sources-for-the-metrics-taken-from-the-generative-ai-profile) · [The runtime monitoring use case](#sources-for-the-runtime-monitoring-use-case) · [The metrics taken from the EU AI Act](#sources-for-the-metrics-taken-from-the-eu-ai-act) · [The metrics taken from the wiki's signals](#sources-for-the-metrics-taken-from-the-wikis-signals) · [Rater agreement, unanswerable questions, detection and stopping](#sources-for-rater-agreement-unanswerable-questions-detection-and-stopping) · [Agents and their monitoring](#sources-for-agents-and-their-monitoring)
+**Contents:** [Registry](#registry) · [NIST AI 100-1: AI Risk Management Framework (AI RMF 1.0)](#nist-ai-100-1-ai-risk-management-framework-ai-rmf-10) · [NIST AI 600-1: Generative AI Profile](#nist-ai-600-1-generative-ai-profile) · [NIST AI RMF Playbook](#nist-ai-rmf-playbook) · [EU AI Act](#eu-ai-act) · [Code of Practice and GDPR](#code-of-practice-and-gdpr) · [Code of Practice on marking AI-generated content](#code-of-practice-on-marking-ai-generated-content) · [The data quality pages](#sources-for-the-data-quality-pages) · [The ISO/IEC standards page](#sources-for-the-isoiec-standards-page) · [The AI-driven search use case](#sources-for-the-ai-driven-search-use-case) · [Improving what can't be graded](#sources-for-improving-what-cant-be-graded) · [The prompt evaluation use case](#sources-for-the-prompt-evaluation-use-case) · [The metrics taken from the Generative AI Profile](#sources-for-the-metrics-taken-from-the-generative-ai-profile) · [The runtime monitoring use case](#sources-for-the-runtime-monitoring-use-case) · [The metrics taken from the EU AI Act](#sources-for-the-metrics-taken-from-the-eu-ai-act) · [The metrics taken from the wiki's signals](#sources-for-the-metrics-taken-from-the-wikis-signals) · [Rater agreement, unanswerable questions, detection and stopping](#sources-for-rater-agreement-unanswerable-questions-detection-and-stopping) · [Agents and their monitoring](#sources-for-agents-and-their-monitoring) · [What a test score proves](#sources-for-what-a-test-score-proves)
 
 ## Registry
 
@@ -227,3 +227,14 @@ The audit rows of [M85](../data/catalog.md#m85) to [M87](../data/catalog.md#m87)
 - **S203**, a workshop paper on false reports of success: the abstract, the introduction and the limitations.
 - **S204**, a preprint on agents that recover from errors: the definitions of its measures. Its results come from planted faults, so they are not used here.
 - **S205**, a preprint on what logs show of an attack: the abstract, the main finding and the implications.
+
+## Sources for what a test score proves
+
+The page on [what a score proves](../score-evidence/) and the audit rows of [M88](../data/catalog.md#m88) and [M89](../data/catalog.md#m89) cite S206 to S212. They were read on December 25, 2026, each in part.
+
+- **S206**, the test based on the order of the questions: the abstract, the method and the limitations. Read as a preprint.
+- **S207**, a preprint by OpenAI on forecasting problems before release: the results on accuracy, the public data set and the limitations. The company is reporting on its own models.
+- **S208**, an audit of three tests for leaked cases: the abstract. Read as a preprint.
+- **S209**, a preprint that trained models with and without the test cases: the abstract and the setup. The tasks were built for the experiment.
+- **S210**, a preprint on leaked cases and rankings: the abstract and the conclusion.
+- **S211** and **S212**, two preprints on leaked and reworded cases: the abstracts.

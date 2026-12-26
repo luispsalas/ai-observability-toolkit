@@ -6,14 +6,14 @@ Start from the question you need answered, find the metrics that answer it, and 
 
 ## What this does not do (read first)
 
-- **The questions are a starting set, not a complete list.** There are 20, written so that every metric in the catalog answers at least one. Your system will raise questions of its own.
+- **The questions are a starting set, not a complete list.** There are 21, written so that every metric in the catalog answers at least one. Your system will raise questions of its own.
 - **The worked example is fictional.** "Atlas" shows how a filled-in scorecard reads. Its system, numbers and owners are invented, so it shows the format and none of the real difficulty. The toolkit has no scorecard from a real system yet.
 - **A metric's card gives a rule for its target, not your target.** Most cards say "set per system" and explain how. Your scorecard records the target you chose and why.
 - **The template does not measure anything.** It is a plan for who measures what, how often and against which target.
 
 ## Why it matters
 
-A dashboard of 86 metric names is hard to read for anyone outside the team that built the system, and hard to act on for anyone inside it. Starting from a question does three things. It limits the scorecard to metrics someone will use, it gives each metric a reader, and it makes clear when a number is good enough.
+A dashboard of 88 metric names is hard to read for anyone outside the team that built the system, and hard to act on for anyone inside it. Starting from a question does three things. It limits the scorecard to metrics someone will use, it gives each metric a reader, and it makes clear when a number is good enough.
 
 ## How to use it
 
@@ -52,6 +52,7 @@ Questions are grouped by the goal they serve: Business Value, Technical Quality,
 | Technical Quality | **Q18** When it classifies or scores, how often is it wrong, in which direction, and does it know? | [M60](../data/catalog.md#m60) False Positive Rate *(F)*<br>[M61](../data/catalog.md#m61) False Negative Rate *(F)*<br>[M62](../data/catalog.md#m62) Calibration Error |
 | Governance & Risk | **Q19** What does running it cost the environment? | [M59](../data/catalog.md#m59) Energy per Request |
 | Governance & Risk | **Q20** Would we notice if something went wrong? | [M85](../data/catalog.md#m85) Monitoring Coverage<br>[M86](../data/catalog.md#m86) Monitoring Tamper Test<br>[M73](../data/catalog.md#m73) Alert Check Coverage<br>[M83](../data/catalog.md#m83) Time to Detect |
+| Technical Quality | **Q21** Can we trust the test scores we are shown? | [M88](../data/catalog.md#m88) New Case Gap<br>[M81](../data/catalog.md#m81) Rater Agreement<br>[M68](../data/catalog.md#m68) Repeat Answer Agreement *(F)*<br>[M89](../data/catalog.md#m89) Pre-release Estimate Error |
 
 <!-- END GENERATED -->
 

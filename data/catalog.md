@@ -1,8 +1,8 @@
 # The metrics
 
-All 86 metrics in the toolkit, grouped by the part of the AI system they measure. Each card says how to calculate the metric, what a healthy value looks like and how the number misleads. Not sure which ones you need? [Start from a question](../business-goals/) instead.
+All 88 metrics in the toolkit, grouped by the part of the AI system they measure. Each card says how to calculate the metric, what a healthy value looks like and how the number misleads. Not sure which ones you need? [Start from a question](../business-goals/) instead.
 
-**Areas:** [Data & Input](#data--input) (21) · [AI Model](#ai-model) (6) · [Task & Output](#task--output) (27) · [Application Context](#application-context) (13) · [People & Planet](#people--planet) (5) · [Runtime Operations](#runtime-operations) (14)
+**Areas:** [Data & Input](#data--input) (21) · [AI Model](#ai-model) (6) · [Task & Output](#task--output) (29) · [Application Context](#application-context) (13) · [People & Planet](#people--planet) (5) · [Runtime Operations](#runtime-operations) (14)
 
 - **Targets are rules of thumb.** Set your own for each system.
 - **Tiers** say how much a team needs in place first: Foundational metrics suit a system from its first release, Intermediate and Advanced ones come later.
@@ -491,6 +491,8 @@ What the system does and produces: the quality and safety of its outputs and the
 | [M81 Rater Agreement](#m81) | How far the people who score the system's output agree with each other, and how far an AI judge agrees with them | Intermediate |
 | [M82 Unanswerable Question Handling](#m82) | Share of questions with no available answer for which the system says so instead of inventing one | Intermediate |
 | [M87 False Completion Rate](#m87) | Share of the tasks an agent reports as done that are not done | Intermediate |
+| [M88 New Case Gap](#m88) | How much lower a system scores on new cases than on cases it, or the people who built it, may have seen before | Intermediate |
+| [M89 Pre-release Estimate Error](#m89) | How far off the estimate made before release was, once the same thing is measured in real use | Advanced |
 
 ### <a id="m07"></a>M07 Faithfulness
 
@@ -896,6 +898,36 @@ Share of the tasks an agent reports as done that are not done.
 - **What it needs:** Success criteria that can be checked without the agent; access to the system where the result is stored; a clear signal for when the agent says it is done
 - **Where it is used:** Customer service agents, coding agents, any workflow where the next step starts because the agent said it finished
 - **Tools:** Scripts that compare the agent's report with the system of record, end-state checks such as those in τ-bench, sampled human review
+
+### <a id="m88"></a>M88 New Case Gap
+
+How much lower a system scores on new cases than on cases it, or the people who built it, may have seen before.
+
+*Intermediate · Technical Quality · counted by code*
+
+- **How to calculate it:** Score on the known cases − score on new cases of the same kind and difficulty, in percentage points, scored the same way. Known cases are public benchmark questions and any case used to build or adjust the system. New cases are written or collected afterwards and were never published. Give the number of cases in each set
+- **Example:** 92% on 200 public questions, 81% on 100 new ones written by the same team = a gap of 11 points
+- **Target:** Close to 0, within the margin that the number of cases allows. Report the score on the new cases as the main one
+- **How it misleads:** The gap has two possible causes, familiar cases or harder new ones, so have someone who has not seen the scores compare their difficulty. Rewording a public question does not make it new: in one experiment models trained on test cases still scored higher on reworded ones. A small gap on few cases proves little. New cases stop being new once their results shape a change, or once they are published. Do not send them to a service that may train on what it receives
+- **When to start:** Before relying on a score from a public benchmark, and at every change made in response to test results
+- **What it needs:** Two sets of comparable cases with agreed answers; a date for each case; the same scoring for both
+- **Where it is used:** Choosing a model from its published scores, changing a prompt or model, any score that will be quoted to others
+- **Tools:** A test script with the two sets kept apart, a private folder for new cases, a record of when each case was written and used
+
+### <a id="m89"></a>M89 Pre-release Estimate Error
+
+How far off the estimate made before release was, once the same thing is measured in real use.
+
+*Advanced · Technical Quality · counted by code*
+
+- **How to calculate it:** Write down the expected rate of a problem before release. After release, measure the real rate with the same definition and the same checker. Divide the larger rate by the smaller, and say whether the estimate was too low or too high. If no case was found on one side, report the counts and not a ratio
+- **Example:** Estimated 2 wrong refusals per 1,000 conversations, measured 5 after release = 2.5 times too low
+- **Target:** Set by the decision: the estimate has to be close enough that the real rate stays under the limit agreed for release
+- **How it misleads:** One good estimate can be luck, so keep the errors of several releases. Compare it with the simplest estimate, that nothing will change: in a 2026 OpenAI study the forecast for one release was not better than that overall, although it did better on the problems whose rate changed. In the same study estimates usually fell within 2 to 5 times the real rate, and one was 21 times too low. A problem rarer than the number of cases tested will not appear in the estimate at all. The same checker on both sides means that its mistakes are on both sides too
+- **When to start:** At every release whose approval relied on an estimate; measure as soon as there is enough real use to count the problem
+- **What it needs:** The estimate written down before release; permission to use past conversations, with personal data removed; the same definition and checker before and after
+- **Where it is used:** Systems released in versions, safety and quality estimates that a release decision depends on
+- **Tools:** A dated forecast file, replay of past conversations with the new version, sampling of real use, the checker used in testing
 
 [Back to the areas](#the-metrics)
 

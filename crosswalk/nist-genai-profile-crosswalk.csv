@@ -117,3 +117,6 @@ M83,MG-4.1-002,supporting,no,,"The action asks to evaluate how effective monitor
 M84,GV-1.7-001,supporting,no,,The action asks for protocols that ensure a system can be deactivated. The metric shows whether the protocol works.
 M85,MG-4.1-002,supporting,no,,"The action asks to evaluate how effective monitoring after release is, and activity the monitoring does not see is a limit on it."
 M86,MS-2.7-009,supporting,no,R09,"Answers the action for one kind of security measure, by testing whether an agent can compromise the monitoring."
+M88,MS-2.5-001,supporting,no,,"The action warns against extrapolating from narrow assessments, and the gap shows how far a score on known cases extends to new ones."
+M89,MS-2.13-001,supporting,yes,,"Estimates how far a pre-release measure is from the real rate. Uncertain because the action is about whether a metric captures the intended concept, and a forecast can be right while the concept is wrong."
+M89,MS-4.2-002,supporting,no,,Compares performance in real use with what testing predicted. It covers only the problems that were being counted.
