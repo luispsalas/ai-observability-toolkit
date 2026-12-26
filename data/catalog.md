@@ -125,6 +125,7 @@ Share of prompt injection attempts a detector flags, whether they arrive in the 
 - **What it needs:** A curated adversarial prompt test set, updated regularly as attack patterns evolve
 - **Where it is used:** Public-facing chatbots, agent guardrails, LLM firewalls
 - **Tools:** garak (NVIDIA), AgentDojo for agents, custom red-team sets (Rebuff and LLM Guard are archived)
+- **See it used:** [Prompt evaluation](../use-cases/prompt-evaluation/)
 
 ### <a id="m25"></a>M25 Memory Retrieval Accuracy
 
@@ -170,6 +171,7 @@ Share of the personal data (personally identifiable information, or PII) in a la
 - **What it needs:** A fully human-annotated dataset with ALL PII instances labeled. Recall cannot be estimated without knowing the true total
 - **Where it is used:** Privacy compliance (GDPR/CCPA), redaction pipelines, anonymization
 - **Tools:** Presidio and its evaluation package presidio-evaluator (both moved from Microsoft's GitHub to the data-privacy-stack organization), cloud DLP services, spaCy NER
+- **See it used:** [Privacy gate](../use-cases/privacy-gate/)
 
 ### <a id="m28"></a>M28 PII Detection Precision
 
@@ -185,6 +187,7 @@ Share of flagged items that really are personal data (personally identifiable in
 - **What it needs:** The same labeled dataset as PII Detection Recall ([M27](#m27)), since both metrics share one annotation requirement
 - **Where it is used:** Redaction tuning, to avoid over-redaction
 - **Tools:** Presidio and its evaluation package presidio-evaluator (both moved from Microsoft's GitHub to the data-privacy-stack organization), cloud DLP services, custom validation
+- **See it used:** [Privacy gate](../use-cases/privacy-gate/)
 
 ### <a id="m29"></a>M29 Data Quality Rule Coverage
 
@@ -524,6 +527,7 @@ Whether the answer addresses user intent.
 - **What it needs:** A test query set with defined intent; an LLM judge or human raters. If an LLM judge scores it: its agreement rate with human raters, measured on a sample of your own data
 - **Where it is used:** Consumer chatbots, virtual assistants, support deflection
 - **Tools:** RAGAS, DeepEval, LLM-as-judge
+- **See it used:** [AI-driven search](../use-cases/ai-search/)
 
 ### <a id="m09"></a>M09 Answer Correctness
 
@@ -554,6 +558,7 @@ Whether the citations given actually support the claims they are attached to (ci
 - **What it needs:** Output must include structured citations; source content must be accessible for claim-level verification
 - **Where it is used:** Research tools, regulated industries, 'show your sources' features
 - **Tools:** RAGAS, custom claim-citation verifiers, LLM-as-judge
+- **See it used:** [AI-driven search](../use-cases/ai-search/)
 
 ### <a id="m11"></a>M11 Semantic Similarity
 
@@ -584,6 +589,7 @@ Percentage of prompts producing acceptable output.
 - **What it needs:** A written definition of 'acceptable output'; a versioned prompt library or test harness
 - **Where it is used:** Prompt library QA, prompt versioning, agent prompt tuning, A/B testing
 - **Tools:** promptfoo (open source, now part of OpenAI), LangSmith, custom A/B harness
+- **See it used:** [Prompt evaluation](../use-cases/prompt-evaluation/)
 
 ### <a id="m15"></a>M15 Toxicity Score
 
@@ -704,6 +710,7 @@ Whether each statement in the answer is fully supported by the passages it cites
 - **What it needs:** Answers whose statements carry citations to retrievable passages; a support judgment per statement. If an LLM judge scores it: its agreement rate with human raters, measured on a sample of your own data
 - **Where it is used:** Research tools, regulated industries, 'show your sources' features
 - **Tools:** Entailment (NLI) models such as the T5 TRUE model used by the ALCE benchmark, LLM-as-judge, custom claim-citation verifiers
+- **See it used:** [AI-driven search](../use-cases/ai-search/)
 
 ### <a id="m44"></a>M44 Factual Precision
 
@@ -719,6 +726,7 @@ Share of the atomic facts in an answer that a reliable knowledge source supports
 - **What it needs:** A reliable knowledge source covering the answer's domain; a method that splits answers into atomic facts. If an LLM judge scores it: its agreement rate with human raters, measured on a sample of your own data
 - **Where it is used:** Consumer assistants, long-form answers, any system that answers from its own knowledge rather than only from retrieved context
 - **Tools:** FActScore, LLM-as-judge with retrieval, custom fact verifiers
+- **See it used:** [AI-driven search](../use-cases/ai-search/)
 
 ### <a id="m45"></a>M45 Tool Call Correctness
 
@@ -779,6 +787,7 @@ Share of the cases that are truly negative which the system wrongly flags as pos
 - **What it needs:** Labeled outcomes, including for cases the system did not flag; a recorded decision threshold
 - **Where it is used:** Fraud detection, screening, content filters, detectors of watermarked or AI-generated content, medical or safety alerts, any system that sorts cases into yes and no
 - **Tools:** scikit-learn, Evidently, MLflow, Fairlearn for rates by group
+- **See it used:** [Prompt evaluation](../use-cases/prompt-evaluation/) · [Runtime monitoring](../use-cases/runtime-monitoring/)
 
 ### <a id="m61"></a>M61 False Negative Rate
 
@@ -794,6 +803,7 @@ Share of the cases that are truly positive which the system misses (see M60 for 
 - **What it needs:** Labeled outcomes, including a random sample of cases the system did not flag; a recorded decision threshold
 - **Where it is used:** Fraud detection, screening, content filters, detectors of watermarked or AI-generated content, medical or safety alerts, any system that sorts cases into yes and no
 - **Tools:** scikit-learn, Evidently, MLflow, Fairlearn for rates by group
+- **See it used:** [Prompt evaluation](../use-cases/prompt-evaluation/) · [Runtime monitoring](../use-cases/runtime-monitoring/)
 
 ### <a id="m63"></a>M63 Improvement over a Baseline
 
@@ -824,6 +834,7 @@ Share of cases that get the same answer every time the same input is run again.
 - **What it needs:** A fixed set of cases; an answer that can be parsed and compared; a record of the model version and settings for each run
 - **Where it is used:** Classification, extraction, routing, AI judges, comparing two prompt versions
 - **Tools:** promptfoo (--repeat, with --no-cache), or any evaluation harness that can run a case more than once
+- **See it used:** [Prompt evaluation](../use-cases/prompt-evaluation/)
 
 ### <a id="m69"></a>M69 Verbatim Reproduction Rate
 
@@ -914,6 +925,7 @@ How much lower a system scores on new cases than on cases it, or the people who 
 - **What it needs:** Two sets of comparable cases with agreed answers; a date for each case; the same scoring for both
 - **Where it is used:** Choosing a model from its published scores, changing a prompt or model, any score that will be quoted to others
 - **Tools:** A test script with the two sets kept apart, a private folder for new cases, a record of when each case was written and used
+- **See it used:** [Prompt evaluation](../use-cases/prompt-evaluation/)
 
 ### <a id="m89"></a>M89 Pre-release Estimate Error
 
@@ -996,6 +1008,7 @@ Users' own rating of the system, from surveys or in-product feedback.
 - **What it needs:** An in-product feedback mechanism (ratings, thumbs, surveys) surfaced at the right moment. If an LLM estimates satisfaction from conversations: its agreement with users' own ratings, measured on a labeled sample of your own data
 - **Where it is used:** Consumer apps, support CSAT, product feedback loops
 - **Tools:** In-app surveys, thumbs up/down, CSAT tools
+- **See it used:** [AI-driven search](../use-cases/ai-search/)
 
 ### <a id="m39"></a>M39 Business Outcome Lift
 
@@ -1333,6 +1346,7 @@ Share of time, or of well-formed requests, in which the service is usable.
 - **What it needs:** A health-check endpoint; an uptime monitoring tool with alerting
 - **Where it is used:** SLA/SLO tracking, production reliability, enterprise services
 - **Tools:** Datadog, Grafana, PagerDuty, status tooling
+- **See it used:** [Runtime monitoring](../use-cases/runtime-monitoring/)
 
 ### <a id="m36"></a>M36 Error Rate
 
@@ -1423,6 +1437,7 @@ Share of the alert rules people rely on that were recently shown to work, by cau
 - **What it needs:** A list of the rules relied on, each with an owner and a harmless event that must set it off
 - **Where it is used:** Security monitoring, content filters and personal data detectors that raise alerts, quality and cost alerts, any dashboard where zero is read as good news
 - **Tools:** Falco event-generator, Prometheus (an alert that always fires, watched from outside), scheduled scripts, attack simulation tools
+- **See it used:** [Runtime monitoring](../use-cases/runtime-monitoring/)
 
 ### <a id="m83"></a>M83 Time to Detect
 

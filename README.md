@@ -77,7 +77,7 @@ Traditional data quality and software testing assume that the same input gives t
 python3 tools/test_check_data.py
 ```
 
-This proves the checker works: each of its 36 rules must catch a planted error, and miss it when switched off. It should end with `ALL PASSED`. Then check the data and the crosswalks:
+This proves the checker works: each of its 37 rules must catch a planted error, and miss it when switched off. It should end with `ALL PASSED`. Then check the data and the crosswalks:
 
 ```bash
 python3 tools/check_data.py
@@ -100,7 +100,17 @@ python3 tools/check_data.py
 
 - **Sources.** The NIST and EU texts are quoted word for word and kept in the repository. Every link gives its reason, and the ones that could go either way are marked uncertain.
 - **Checks.** Every rule in the check script has been seen to catch a planted error, and to miss it when switched off.
-- **Authorship.** Written in plain Markdown, with data in CSV. AI-assisted: an AI coding agent drafts from briefs I write, and I review and edit the result. For the crosswalks, the agent extracted the NIST and EU texts, proposed every link with its reason, and wrote the checks. I review every link before it is published.
+- **Authorship.** Written in plain Markdown, with data in CSV. An AI coding agent reads the sources, drafts the text, data and code, proposes every link with its reason, and writes and runs the checks. I choose the work, decide between the options it brings me, and approve each release, mostly from a summary and not by rereading every line. The [authorship declaration](#authorship) shows this stage by stage.
+
+## Authorship
+
+How much of this toolkit came from a person and how much from an AI model, for each stage of the work:
+
+<a href="https://luispsalas.github.io/authorship-meter/declarations/ai-observability-toolkit.html">
+  <img src="https://luispsalas.github.io/authorship-meter/declarations/ai-observability-toolkit.svg" width="460" alt="Current Authorship Meter reading for the AI Observability Toolkit. Click for the interactive version with the reason for each stage.">
+</a>
+
+**[See the reason for each stage →](https://luispsalas.github.io/authorship-meter/declarations/ai-observability-toolkit.html)** The [Authorship Meter](https://github.com/luispsalas/authorship-meter) is a format for disclosing AI involvement, made by the same author. The reading is a statement by the author, and nobody has verified it independently.
 
 ## Companion projects
 

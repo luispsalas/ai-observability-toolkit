@@ -14,7 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_data  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ["README.md", "data/catalog.md", "data/metrics.csv", "data/areas.csv", "data/nist-ai-rmf.csv", "crosswalk/nist-ai-rmf-crosswalk.csv",
+FILES = ["use-cases/ai-search/README.md", "use-cases/privacy-gate/README.md", "use-cases/prompt-evaluation/README.md", "use-cases/runtime-monitoring/README.md",
+         "README.md", "data/catalog.md", "data/metrics.csv", "data/areas.csv", "data/nist-ai-rmf.csv", "crosswalk/nist-ai-rmf-crosswalk.csv",
          "sources/NIST-AI-RMF-Playbook.json", "sources/NIST.AI.100-1.txt",
          "data/metric-audit.csv", "sources/sources.csv", "data/business-questions.csv",
          "business-goals/scorecard-template.csv", "business-goals/atlas-example.csv",
@@ -114,6 +115,8 @@ FAULTS = {
              edit_rows("atlas-example.csv", lambda r: [r.remove(x) for x in [x for x in r if x[1] == LAST]])(d))),
     "r03": ("a row with an extra field", edit_rows("metrics.csv", lambda r: r[5].append("stray"))),
     "r04": ("a duplicated id, with its links renamed and its audit row removed", lambda d: (
+             edit_text("use-cases/prompt-evaluation/README.md", "catalog.md#m13", "catalog.md")(d),
+             edit_rows("metrics.csv", lambda r: [x.__setitem__(-1, "") for x in r if x[0] == "M13"])(d),  # its use case tag
              edit_rows("metrics.csv", lambda r: [x.__setitem__(0, "M01") for x in r if x[0] == "M13"])(d),
              edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [x.__setitem__(0, "M01") for x in r if x[0] == "M13"])(d),
              edit_rows("nist-genai-profile-crosswalk.csv", lambda r: [x.__setitem__(0, "M01") for x in r if x[0] == "M13"])(d),
@@ -126,7 +129,7 @@ FAULTS = {
     "r07": ("an area that does not exist", set_cell("metrics.csv", 5, "area", "Retrieval")),
     "r08": ("a tier outside the scale", set_cell("metrics.csv", 6, "tier", "Expert")),
     "r09": ("an area left with no metrics", edit_rows("metrics.csv", lambda r: [row.__setitem__(2, "AI Model") for row in r[1:] if row[2] == "Runtime Operations"])),
-    "r10": ("an unknown use-case tag", set_cell("metrics.csv", 7, "toolkit_use_cases", "privacy-gate;search")),
+    "r10": ("an unknown use-case tag", set_cell("metrics.csv", 26, "toolkit_use_cases", "privacy-gate;search")),
     "r11": ("a line break inside a field", set_cell("metrics.csv", 8, "example", "two\nlines")),
     # Every subcategory appears in the ISO/IEC 42001 clause table, so the fixture takes it out of there too.
     "r12": ("a subcategory that nothing else refers to, deleted", lambda d: (
@@ -165,6 +168,7 @@ FAULTS = {
              lambda r: [x.__setitem__(2, "Measure 9.2") for x in r if x[0] == "M58" and x[2] == "Measure 9.3"])),
     "r34": ("a planned item marked available without updating the README's count", edit_text("README.md", "| Retrieval pipeline *(planned)* |", "| [**Retrieval pipeline**](use-cases/) |")),
     "r36": ("a hand edit to the readable catalog", edit_text("data/catalog.md", "### <a id=\"m83\"></a>M83 Time to Detect", "### <a id=\"m83\"></a>M83 Time to Notice")),
+    "r37": ("a metric used on a use case page and not tagged", set_cell("metrics.csv", 26, "toolkit_use_cases", "")),
     "r16": ("a metric's only link deleted", edit_rows("nist-ai-rmf-crosswalk.csv", lambda r: [r.remove(x) for x in [x for x in r if x[0] == "M11"]])),
 }
 
@@ -182,7 +186,7 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
             for f in FILES:
-                (d / f).parent.mkdir(exist_ok=True)
+                (d / f).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(ROOT / f, d / f)
             plant(d)
             if rid != "r24":

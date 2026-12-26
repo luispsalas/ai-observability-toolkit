@@ -100,10 +100,11 @@ AUDIT_STATUSES = {"pending", "proposed", "assessed"}  # proposed = a split, merg
 AUDIT_OUTCOMES = {"keep", "revise", "split", "merge", "retire"}
 SOURCE_COLUMNS = ["id", "title", "authors", "year", "identifier", "url", "kind"]
 SOURCE_KINDS = {"standard", "preprint", "paper", "regulation", "documentation", "report"}
-TOOLKIT_USE_CASES = {
-    "privacy-gate", "ai-search", "prompt-evaluation",
-    "retrieval-pipeline", "runtime-monitoring", "agent-observability",
+TOOLKIT_USE_CASES = {  # folder in use-cases/ -> the name readers see
+    "privacy-gate": "Privacy gate", "ai-search": "AI-driven search", "prompt-evaluation": "Prompt evaluation",
+    "retrieval-pipeline": "Retrieval pipeline", "runtime-monitoring": "Runtime monitoring", "agent-observability": "Agent observability",
 }
+NOT_MEASURED = "not measured here"  # marks a metric a use case recommends and did not try
 
 QUESTION_COLUMNS = ["id", "goal", "question", "metric_ids", "how_the_metrics_answer"]
 # The scorecard template is derived from metrics.csv and business-questions.csv by
@@ -520,6 +521,8 @@ def catalog_page(metrics, areas):
                     f"*{m.get('tier')} · {m.get('goal')} · {methods}*", ""]
             out += [f"- **{label}:** " + re.sub(r"\bM\d{2}\b", lambda x: f"[{x[0]}](#{x[0].lower()})" if x[0] in known else x[0], m.get(field) or "")
                     for label, field in CARD_FIELDS]
+            used = [f"[{TOOLKIT_USE_CASES[t]}](../use-cases/{t}/)" for t in m.get("toolkit_use_cases", "").split(";") if t in TOOLKIT_USE_CASES]
+            out += ["- **See it used:** " + " · ".join(used)] if used else []
         out += ["", "[Back to the areas](#the-metrics)"]
     return "\n".join(out) + "\n"
 
@@ -892,6 +895,25 @@ def r36_catalog_page(d):
         yield "data/catalog.md differs from the data: run tools/build_catalog.py"
 
 
+def r37_use_case_tags(d):
+    """A metric is tagged with a use case exactly when that page's "What to measure" section links to it, unless the line says it was not measured."""
+    if "toolkit_use_cases" not in d["mh"]:
+        return  # r01 reports the missing column
+    tagged = {(r.get("id"), t) for r in d["m"] for t in r.get("toolkit_use_cases", "").split(";") if t in TOOLKIT_USE_CASES}
+    used = set()
+    for case, text in d["use_cases"].items():
+        section = re.search(r"^## What to measure\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+        lines = section.group(1).splitlines() if section else []
+        found = {("M" + i, case) for line in lines if NOT_MEASURED not in line for i in re.findall(r"catalog\.md#m(\d+)", line)}
+        if not found:
+            yield f"use-cases/{case}/README.md names no metric under 'What to measure'"
+        used |= found
+    for mid, case in sorted(used - tagged):
+        yield f"{mid} is used in use-cases/{case}/ and not tagged with it in metrics.csv"
+    for mid, case in sorted(tagged - used):
+        yield f"{mid} is tagged {case} and that page does not use it"
+
+
 RULES = {f.__name__.split("_")[0]: f for f in (
     r01_headers, r02_row_counts, r03_row_width, r04_ids, r05_unique_names, r06_required_fields,
     r07_area_known, r08_goal_and_tier, r09_areas_used_or_known_gaps, r10_toolkit_use_cases, r11_clean_whitespace,
@@ -900,7 +922,7 @@ RULES = {f.__name__.split("_")[0]: f for f in (
     r21_metric_audit, r22_sources_registry, r23_business_questions, r24_scorecard_template, r25_atlas_example,
     r26_profile_tables, r27_profile_crosswalk, r28_wording_only_primary,
     r29_evidence_records, r30_evidence_record_links, r31_eu_application_dates, r32_eu_ai_act_crosswalk, r33_iso_42001_crosswalk,
-    r34_readme_item_count, r35_eu_code_and_gdpr_crosswalk, r36_catalog_page,
+    r34_readme_item_count, r35_eu_code_and_gdpr_crosswalk, r36_catalog_page, r37_use_case_tags,
 )}
 
 
@@ -933,6 +955,7 @@ def check(root, disabled=()):
     d["gdpr_articles"] = _eu_articles((root / GDPR_CONSOLIDATED).read_text(encoding="utf-8"))
     d["catalog"] = (root / "data/catalog.md").read_text(encoding="utf-8")
     d["readme"] = (root / "README.md").read_text(encoding="utf-8")
+    d["use_cases"] = {p.parent.name: p.read_text(encoding="utf-8") for p in sorted((root / "use-cases").glob("*/README.md"))}
     d["eu_acts"] = {k: _xhtml_text((root / v).read_text(encoding="utf-8")) for k, v in EU_ACTS.items()}
     consolidated = (root / EU_CONSOLIDATED).read_text(encoding="utf-8")
     d["eu_consolidated"], d["eu_articles"] = _xhtml_text(consolidated), _eu_articles(consolidated)
