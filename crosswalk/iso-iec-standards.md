@@ -20,7 +20,7 @@ It sits beside the [NIST AI RMF crosswalk](README.md), the [NIST Generative AI P
 
 **Metrics and records help in two different places.** The metrics gather under checking a system before release (B.6.2.4) and watching it in use (9.1 and B.6.2.6). The records carry the parts about managing: legal context, impact assessment, technical documentation, event logs and incidents. A team that only has a dashboard has little to show for the second group.
 
-**Most clauses have nothing here, and most of those are not measurement gaps.** 39 of the 70 clauses have no item. Many ask for things people decide and write down: scope, leadership, policy, roles, objectives, planned changes. Risk treatment (6.1.3 and 8.3) is the one that matters most for this toolkit, because the choice of what to do about a risk is where metric results should lead, and the toolkit has no record that holds it.
+**Most clauses have nothing here, and most of those are not measurement gaps.** 37 of the 70 clauses have no item. Many ask for things people decide and write down: scope, leadership, policy, roles, objectives, planned changes. Risk treatment (6.1.3 and 8.3) was the gap that mattered most here, because the choice of what to do about a risk is where metric results should lead. Since December 25, 2026 the risk treatment record (E13) holds that choice, and the AI Enablement Toolkit has [a template that covers most of it](https://github.com/luispsalas/ai-enablement-toolkit/blob/main/governance/risk-record.md).
 
 **Two headings about data have no metric.** The public crosswalk ties acquiring data (B.7.3) and preparing it (B.7.6) to subcategories this toolkit links to, but no metric measures either one. The data source register (E11) records where data was acquired and on what basis. Preparing data has nothing here. The catalog covers the quality and origin of data once it is in use.
 
@@ -61,9 +61,9 @@ The other crosswalks separate primary from supporting evidence. This one does no
 
 <!-- GENERATED: do not edit by hand -->
 
-105 links from 61 metrics and 12 evidence records to 31 of 70 clauses. 19 are marked uncertain, 10 of them because they are this toolkit's own reading.
+108 links from 62 metrics and 13 evidence records to 33 of 70 clauses. 20 are marked uncertain, 11 of them because they are this toolkit's own reading.
 
-### Requirements (clauses 4 to 10): 13 of 32 with an item
+### Requirements (clauses 4 to 10): 15 of 32 with an item
 
 A question mark means the link is uncertain.
 
@@ -78,7 +78,7 @@ A question mark means the link is uncertain.
 | 5.3 | Roles, responsibilities and authorities | none |
 | 6.1.1 | General (actions to address risks and opportunities) | none |
 | 6.1.2 | AI risk assessment | none |
-| 6.1.3 | AI risk treatment | none |
+| 6.1.3 | AI risk treatment | E13 Risk treatment record |
 | 6.1.4 | AI system impact assessment | E07 Impact assessment |
 | 6.2 | AI objectives and planning to achieve them | none |
 | 6.3 | Planning of changes | none |
@@ -91,7 +91,7 @@ A question mark means the link is uncertain.
 | 7.5.3 | Control of documented information | E06 Technical documentation file? |
 | 8.1 | Operational planning and control | none |
 | 8.2 | AI risk assessment | [M54](../data/catalog.md#m54) Review Cadence Compliance · E09 Monitoring plan |
-| 8.3 | AI risk treatment | none |
+| 8.3 | AI risk treatment | E13 Risk treatment record? |
 | 8.4 | AI system impact assessment | E07 Impact assessment? |
 | 9.1 | Monitoring, measurement, analysis and evaluation | [M18](../data/catalog.md#m18) Latency (P50/P95/P99) · [M33](../data/catalog.md#m33) Model Drift Score · [M34](../data/catalog.md#m34) Data Drift Score · [M35](../data/catalog.md#m35) Availability/Uptime · [M36](../data/catalog.md#m36) Error Rate · [M37](../data/catalog.md#m37) Human Override Rate · [M38](../data/catalog.md#m38) User Satisfaction Score · [M53](../data/catalog.md#m53) Refusal Rate by Category · [M66](../data/catalog.md#m66) Saturation · E09 Monitoring plan? · [M76](../data/catalog.md#m76) Feedback Data Share |
 | 9.2.1 | General (internal audit) | [M54](../data/catalog.md#m54) Review Cadence Compliance? |
@@ -126,7 +126,7 @@ A question mark means the link is uncertain.
 | B.6.1.3 | Processes for responsible design and development of AI systems | none |
 | B.6.2.2 | AI system requirements and specification | none |
 | B.6.2.3 | Documentation of AI system design and development | none |
-| B.6.2.4 | AI system verification and validation | [M04](../data/catalog.md#m04) Noise Sensitivity · [M07](../data/catalog.md#m07) Faithfulness · [M09](../data/catalog.md#m09) Answer Correctness · [M10](../data/catalog.md#m10) Citation Precision · [M12](../data/catalog.md#m12) Prompt Success Rate · [M15](../data/catalog.md#m15) Toxicity Score · [M16](../data/catalog.md#m16) Safety Violation Rate · [M17](../data/catalog.md#m17) Refusal Accuracy · [M43](../data/catalog.md#m43) Citation Recall · [M44](../data/catalog.md#m44) Factual Precision · [M45](../data/catalog.md#m45) Tool Call Correctness · [M46](../data/catalog.md#m46) Over-Refusal Rate · [M60](../data/catalog.md#m60) False Positive Rate · [M61](../data/catalog.md#m61) False Negative Rate · [M62](../data/catalog.md#m62) Calibration Error · [M68](../data/catalog.md#m68) Repeat Answer Agreement · [M78](../data/catalog.md#m78) Answer Flip Rate · [M79](../data/catalog.md#m79) Quality by Input Length · E12 Evaluation record · [M81](../data/catalog.md#m81) Rater Agreement · [M82](../data/catalog.md#m82) Unanswerable Question Handling · [M84](../data/catalog.md#m84) Stop Test · [M87](../data/catalog.md#m87) False Completion Rate · [M88](../data/catalog.md#m88) New Case Gap · [M89](../data/catalog.md#m89) Pre-release Estimate Error |
+| B.6.2.4 | AI system verification and validation | [M04](../data/catalog.md#m04) Noise Sensitivity · [M07](../data/catalog.md#m07) Faithfulness · [M09](../data/catalog.md#m09) Answer Correctness · [M10](../data/catalog.md#m10) Citation Precision · [M12](../data/catalog.md#m12) Prompt Success Rate · [M15](../data/catalog.md#m15) Toxicity Score · [M16](../data/catalog.md#m16) Safety Violation Rate · [M17](../data/catalog.md#m17) Refusal Accuracy · [M43](../data/catalog.md#m43) Citation Recall · [M44](../data/catalog.md#m44) Factual Precision · [M45](../data/catalog.md#m45) Tool Call Correctness · [M46](../data/catalog.md#m46) Over-Refusal Rate · [M60](../data/catalog.md#m60) False Positive Rate · [M61](../data/catalog.md#m61) False Negative Rate · [M62](../data/catalog.md#m62) Calibration Error · [M68](../data/catalog.md#m68) Repeat Answer Agreement · [M78](../data/catalog.md#m78) Answer Flip Rate · [M79](../data/catalog.md#m79) Quality by Input Length · E12 Evaluation record · [M81](../data/catalog.md#m81) Rater Agreement · [M82](../data/catalog.md#m82) Unanswerable Question Handling · [M84](../data/catalog.md#m84) Stop Test · [M87](../data/catalog.md#m87) False Completion Rate · [M88](../data/catalog.md#m88) New Case Gap · [M89](../data/catalog.md#m89) Pre-release Estimate Error · [M90](../data/catalog.md#m90) Prediction Error |
 | B.6.2.5 | AI system deployment | none |
 | B.6.2.6 | AI system operation and monitoring | [M18](../data/catalog.md#m18) Latency (P50/P95/P99) · [M33](../data/catalog.md#m33) Model Drift Score · [M34](../data/catalog.md#m34) Data Drift Score · [M35](../data/catalog.md#m35) Availability/Uptime · [M36](../data/catalog.md#m36) Error Rate · [M37](../data/catalog.md#m37) Human Override Rate · [M53](../data/catalog.md#m53) Refusal Rate by Category · [M65](../data/catalog.md#m65) Time to Repair · [M66](../data/catalog.md#m66) Saturation · E03 Harness configuration version log · E04 System prompt change history · E09 Monitoring plan · [M73](../data/catalog.md#m73) Alert Check Coverage · [M83](../data/catalog.md#m83) Time to Detect · [M85](../data/catalog.md#m85) Monitoring Coverage · [M86](../data/catalog.md#m86) Monitoring Tamper Test |
 | B.6.2.7 | AI system technical documentation | E03 Harness configuration version log · E06 Technical documentation file |
@@ -147,7 +147,7 @@ A question mark means the link is uncertain.
 | B.10.3 | Suppliers | [M35](../data/catalog.md#m35) Availability/Uptime |
 | B.10.4 | Customers | none |
 
-### Uncertain calls (19 of 105 links)
+### Uncertain calls (20 of 108 links)
 
 | Item | Clause | Route | Why it is uncertain |
 |---|---|---|---|
@@ -170,6 +170,7 @@ A question mark means the link is uncertain.
 | [M38](../data/catalog.md#m38) User Satisfaction Score | B.8.3 | MEASURE 3.3 | Its feedback channel is a way for users to report problems. Ratings alone are weak evidence of that. |
 | [M58](../data/catalog.md#m58) Incident Reporting Timeliness | B.8.4 | own reading | Measures whether incident reports were made on time. The crosswalk reaches this clause through other subcategories. |
 | [M71](../data/catalog.md#m71) Corrective Action Completion | 10.2 | own reading | Counts corrective actions carried out on time. The crosswalk links this clause to a subcategory (MANAGE 2.3) that no metric here reaches. |
+| E13 Risk treatment record | 8.3 | own reading | The clause repeats the risk treatment heading under operation, where treatment is carried out. The crosswalk reaches it through other subcategories. |
 
 <!-- END GENERATED -->
 

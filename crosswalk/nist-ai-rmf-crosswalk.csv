@@ -158,3 +158,5 @@ M88,MEASURE 2.5,supporting,no,Shows whether a result holds beyond the cases the 
 M88,MEASURE 2.13,supporting,no,Tests the test: whether a score measures ability or familiarity with the cases.,,
 M89,MEASURE 2.13,supporting,no,"Compares what testing predicted with what happened, which is evidence on how well the testing works.",,
 M89,MEASURE 2.3,supporting,no,Shows how closely the test conditions stood in for real use.,Playbook MEASURE 2.3,Document differences between measurement setting and the deployment environment(s).
+M90,MEASURE 2.3,primary,no,The error of its predictions is the performance measure of a system that predicts a number.,,
+M90,MEASURE 2.5,supporting,no,"Measured on a period the system has not seen, it shows whether the predictions hold beyond the training data.",,

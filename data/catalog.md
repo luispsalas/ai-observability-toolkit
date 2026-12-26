@@ -1,8 +1,8 @@
 # The metrics
 
-All 88 metrics in the toolkit, grouped by the part of the AI system they measure. Each card says how to calculate the metric, what a healthy value looks like and how the number misleads. Not sure which ones you need? [Start from a question](../business-goals/) instead.
+All 89 metrics in the toolkit, grouped by the part of the AI system they measure. Each card says how to calculate the metric, what a healthy value looks like and how the number misleads. Not sure which ones you need? [Start from a question](../business-goals/) instead.
 
-**Areas:** [Data & Input](#data--input) (21) · [AI Model](#ai-model) (6) · [Task & Output](#task--output) (29) · [Application Context](#application-context) (13) · [People & Planet](#people--planet) (5) · [Runtime Operations](#runtime-operations) (14)
+**Areas:** [Data & Input](#data--input) (21) · [AI Model](#ai-model) (6) · [Task & Output](#task--output) (30) · [Application Context](#application-context) (13) · [People & Planet](#people--planet) (5) · [Runtime Operations](#runtime-operations) (14)
 
 - **Targets are rules of thumb.** Set your own for each system.
 - **Tiers** say how much a team needs in place first: Foundational metrics suit a system from its first release, Intermediate and Advanced ones come later.
@@ -493,6 +493,7 @@ What the system does and produces: the quality and safety of its outputs and the
 | [M87 False Completion Rate](#m87) | Share of the tasks an agent reports as done that are not done | Intermediate |
 | [M88 New Case Gap](#m88) | How much lower a system scores on new cases than on cases it, or the people who built it, may have seen before | Intermediate |
 | [M89 Pre-release Estimate Error](#m89) | How far off the estimate made before release was, once the same thing is measured in real use | Advanced |
+| [M90 Prediction Error](#m90) | How far the numbers a system predicts are from what really happened, on average | Foundational |
 
 ### <a id="m07"></a>M07 Faithfulness
 
@@ -928,6 +929,21 @@ How far off the estimate made before release was, once the same thing is measure
 - **What it needs:** The estimate written down before release; permission to use past conversations, with personal data removed; the same definition and checker before and after
 - **Where it is used:** Systems released in versions, safety and quality estimates that a release decision depends on
 - **Tools:** A dated forecast file, replay of past conversations with the new version, sampling of real use, the checker used in testing
+
+### <a id="m90"></a>M90 Prediction Error
+
+How far the numbers a system predicts are from what really happened, on average.
+
+*Foundational · Technical Quality · counted by code*
+
+- **How to calculate it:** Mean absolute error (MAE): the size of each miss, ignoring its direction, added up ÷ number of predictions, in the unit people use. Report two figures beside it. Direction: the average of prediction − real value, which shows whether the system tends to be too high or too low. Comparison: the MAE of a simple guess, such as last week's number, on the same cases
+- **Example:** Predicted deliveries of 100, 120 and 90; real 110, 115 and 105. Misses of 10, 5 and 15 = MAE of 10 deliveries. Direction: 6.7 too low on average. Guessing the previous week's number gave an MAE of 14
+- **Target:** Clearly below the error of the simple guess, and small enough for the decision that uses the number
+- **How it misleads:** One average hides the misses that hurt, so look at the largest ones too. If a large miss costs far more than several small ones, use the root mean squared error (RMSE), which gives large misses more weight. Choose the measure before training or comparing systems, because each one rewards a different kind of prediction. A percentage error is easy to explain, but it cannot be computed when the real value is zero and becomes huge when it is close to zero. Errors in different units cannot be averaged together: divide each by the error of the simple guess first. A good average can also hide one product, place or group that is predicted badly
+- **When to start:** Before release on a period the system has not seen, then every time the real numbers arrive
+- **What it needs:** Predictions saved with the date they were made; the real values, matched to them; a simple guess to compare with
+- **Where it is used:** Demand and staffing forecasts, prices, waiting times, any system whose output is a number that later turns out right or wrong
+- **Tools:** A spreadsheet, scikit-learn, any statistics library
 
 [Back to the areas](#the-metrics)
 

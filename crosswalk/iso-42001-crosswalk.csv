@@ -104,3 +104,6 @@ M86,B.6.2.6,MANAGE 4.1,no,Tests whether monitoring in operation can be switched 
 M87,B.6.2.4,MEASURE 2.5,no,Compares what the agent reports with the real result.
 M88,B.6.2.4,MEASURE 2.5,no,Shows whether a verification result holds on new cases.
 M89,B.6.2.4,MEASURE 2.13,no,Compares what verification predicted with what happened in use.
+M90,B.6.2.4,MEASURE 2.5,no,Verifies predictions against what happened.
+E13,6.1.3,MANAGE 1.3,no,Holds the treatment decided for each risk.
+E13,8.3,own reading,yes,"The clause repeats the risk treatment heading under operation, where treatment is carried out. The crosswalk reaches it through other subcategories."

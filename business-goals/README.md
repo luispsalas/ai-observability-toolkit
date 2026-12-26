@@ -13,7 +13,7 @@ Start from the question you need answered, find the metrics that answer it, and 
 
 ## Why it matters
 
-A dashboard of 88 metric names is hard to read for anyone outside the team that built the system, and hard to act on for anyone inside it. Starting from a question does three things. It limits the scorecard to metrics someone will use, it gives each metric a reader, and it makes clear when a number is good enough.
+A dashboard of 89 metric names is hard to read for anyone outside the team that built the system, and hard to act on for anyone inside it. Starting from a question does three things. It limits the scorecard to metrics someone will use, it gives each metric a reader, and it makes clear when a number is good enough.
 
 ## How to use it
 
@@ -49,7 +49,7 @@ Questions are grouped by the goal they serve: Business Value, Technical Quality,
 | Governance & Risk | **Q15** Do people stay in control of the decisions that matter? | [M77](../data/catalog.md#m77) Human Review Coverage<br>[M37](../data/catalog.md#m37) Human Override Rate<br>[M64](../data/catalog.md#m64) Appeal Rate<br>[M70](../data/catalog.md#m70) Over-Reliance Rate<br>[M84](../data/catalog.md#m84) Stop Test |
 | Governance & Risk | **Q16** Does it treat groups of people differently? | [M49](../data/catalog.md#m49) Performance Disparity Across Groups<br>[M47](../data/catalog.md#m47) Demographic Parity Difference<br>[M48](../data/catalog.md#m48) Equalized Odds Difference<br>[M50](../data/catalog.md#m50) Stereotype Bias Score |
 | Governance & Risk | **Q17** Is the governance around it actually happening? | [M54](../data/catalog.md#m54) Review Cadence Compliance *(F)*<br>[M55](../data/catalog.md#m55) Obligation Register Freshness<br>[M57](../data/catalog.md#m57) AI Literacy Training Coverage *(F)*<br>[M58](../data/catalog.md#m58) Incident Reporting Timeliness |
-| Technical Quality | **Q18** When it classifies or scores, how often is it wrong, in which direction, and does it know? | [M60](../data/catalog.md#m60) False Positive Rate *(F)*<br>[M61](../data/catalog.md#m61) False Negative Rate *(F)*<br>[M62](../data/catalog.md#m62) Calibration Error |
+| Technical Quality | **Q18** When it classifies, scores or predicts a number, how often is it wrong, in which direction, and does it know? | [M60](../data/catalog.md#m60) False Positive Rate *(F)*<br>[M61](../data/catalog.md#m61) False Negative Rate *(F)*<br>[M62](../data/catalog.md#m62) Calibration Error<br>[M90](../data/catalog.md#m90) Prediction Error *(F)* |
 | Governance & Risk | **Q19** What does running it cost the environment? | [M59](../data/catalog.md#m59) Energy per Request |
 | Governance & Risk | **Q20** Would we notice if something went wrong? | [M85](../data/catalog.md#m85) Monitoring Coverage<br>[M86](../data/catalog.md#m86) Monitoring Tamper Test<br>[M73](../data/catalog.md#m73) Alert Check Coverage<br>[M83](../data/catalog.md#m83) Time to Detect |
 | Technical Quality | **Q21** Can we trust the test scores we are shown? | [M88](../data/catalog.md#m88) New Case Gap<br>[M81](../data/catalog.md#m81) Rater Agreement<br>[M68](../data/catalog.md#m68) Repeat Answer Agreement *(F)*<br>[M89](../data/catalog.md#m89) Pre-release Estimate Error |

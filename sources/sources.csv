@@ -211,3 +211,6 @@ S209,LeakScale: Estimating the Causal Effect of Benchmark Exposure,Divyansh Sing
 S210,Contamination Inflates Scores but Rarely Reorders Large Language Model Leaderboards,"Xingyao Xiao, Yihong Cheng",2026,arXiv:2609.02899,https://arxiv.org/abs/2609.02899,preprint
 S211,Benchleaking Is Accelerating: Benchmark contamination has worsened sharply in the past month -- from post-training down to pre-training base models,Yiwei Qin et al.,2026,arXiv:2611.21315,https://arxiv.org/abs/2611.21315,preprint
 S212,Rethinking Benchmark and Contamination for Language Models with Rephrased Samples,Shuo Yang et al.,2023,arXiv:2311.04850,https://arxiv.org/abs/2311.04850,preprint
+S213,Another look at measures of forecast accuracy,"Rob J. Hyndman, Anne B. Koehler",2006,International Journal of Forecasting 22(4); doi:10.1016/j.ijforecast.2006.03.001,https://robjhyndman.com/papers/mase.pdf,paper
+S214,Root-mean-square error (RMSE) or mean absolute error (MAE): when to use them or not,Timothy O. Hodson,2022,Geoscientific Model Development 15; doi:10.5194/gmd-15-5481-2022,https://gmd.copernicus.org/articles/15/5481/2022/,paper
+S215,Making and Evaluating Point Forecasts,Tilmann Gneiting,2011,Journal of the American Statistical Association 106(494); arXiv:0912.0902,https://arxiv.org/abs/0912.0902,paper

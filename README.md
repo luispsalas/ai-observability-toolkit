@@ -7,7 +7,7 @@
 | Choose what to measure | See how it works |
 |---|---|
 | **[Start from a question →](business-goals/)**<br>21 questions people ask about an AI system, each with the metrics that answer it. | **[Quiet, or blind? →](use-cases/runtime-monitoring/)**<br>A security monitor broken in six ways, and which checks noticed. |
-| **[Browse the metrics →](data/catalog.md)**<br>88 metrics by area, each with its formula, its target and how it misleads. | **[Improve what can't be graded →](improving/)**<br>What to do when no score says which answer is better. |
+| **[Browse the metrics →](data/catalog.md)**<br>89 metrics by area, each with its formula, its target and how it misleads. | **[Improve what can't be graded →](improving/)**<br>What to do when no score says which answer is better. |
 
 > [!IMPORTANT]
 > **Nothing here certifies a system or gives legal advice,** and the tests are small. [What this does not do →](#what-this-does-not-do)
@@ -20,7 +20,7 @@
 
 | Item | What it does |
 |---|---|
-| [**Metric catalog**](data/) | The 88 metrics as a [page to read](data/catalog.md) and a data file, plus 12 records a system has to keep, such as logs and registers |
+| [**Metric catalog**](data/) | The 89 metrics as a [page to read](data/catalog.md) and a data file, plus 13 records a system has to keep, such as logs and registers |
 | [**Metrics and business goals**](business-goals/) | Goes from the questions people ask to a scorecard with an owner, a target and a review date for each metric |
 | [**What does this score prove?**](score-evidence/) | Five questions to ask before relying on a benchmark or test result, and what a forecast made before release is worth |
 | [**Improving what can't be graded**](improving/) | A method taken from book editing, with a [comparison tool](https://luispsalas.github.io/ai-observability-toolkit/improving/) that runs in the browser |
@@ -63,7 +63,7 @@ Traditional data quality and software testing assume that the same input gives t
 
 - **It is not a compliance checklist, and it is not legal advice.** The crosswalks show where metrics can supply evidence. Metrics reach 31 of the NIST framework's 72 subcategories and 64 of the Generative AI Profile's 212 suggested actions, and meeting either takes policies, roles and documentation as well. The EU AI Act crosswalk links items to 44 provisions of the Act and gives no verdict on whether any system complies. The ISO/IEC 42001 links rest on clause headings, not on the text of the standard.
 - **The use cases are small.** None ran on a production system. Two were tested in a lab, one reads the results of earlier prompt tests, and one is a method with an invented example. Each page says how much was tested and what that cannot show.
-- **The metrics were checked against research and tools as of October to December 2026.** All 88 have an audit result with its sources ([`data/metric-audit.csv`](data/metric-audit.csv)). Tools in this area change quickly, so each row's date matters. The ISO/IEC quality models for AI systems and data are not mapped yet.
+- **The metrics were checked against research and tools as of October to December 2026.** All 89 have an audit result with its sources ([`data/metric-audit.csv`](data/metric-audit.csv)). Tools in this area change quickly, so each row's date matters. The ISO/IEC quality models for AI systems and data are not mapped yet.
 
 ## Quick start
 
