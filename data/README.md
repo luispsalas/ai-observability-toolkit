@@ -1,12 +1,12 @@
 # Metric catalog data
 
-79 AI metrics in one CSV file, each placed in one area of an AI system and tagged with the trustworthiness characteristic it gives evidence for, and 12 evidence records in a second file. Every other item in the toolkit refers to a metric by its `id`, so this file is the shared vocabulary.
+83 AI metrics in one CSV file, each placed in one area of an AI system and tagged with the trustworthiness characteristic it gives evidence for, and 12 evidence records in a second file. Every other item in the toolkit refers to a metric by its `id`, so this file is the shared vocabulary.
 
 ## What this does not do (read first)
 
-- **The audit reflects research and tools as of its date.** The metrics' structure, formulas, targets and wording were reviewed in October 2026, and each was then checked against current research and tools between October and December 2026. [`metric-audit.csv`](metric-audit.csv) records the result, sources and date for all 79 (plus M14, which was merged into M07 and retired). Tools in this area change quickly, so read each row's date. Beyond the AI Risk Management Framework (AI RMF 1.0) and the Generative AI Profile of the US National Institute of Standards and Technology (NIST), and the EU AI Act, alignment with other standards is still planned.
+- **The audit reflects research and tools as of its date.** The metrics' structure, formulas, targets and wording were reviewed in October 2026, and each was then checked against current research and tools between October and December 2026. [`metric-audit.csv`](metric-audit.csv) records the result, sources and date for all 83 (plus M14, which was merged into M07 and retired). Tools in this area change quickly, so read each row's date. Beyond the AI Risk Management Framework (AI RMF 1.0) and the Generative AI Profile of the US National Institute of Standards and Technology (NIST), and the EU AI Act, alignment with other standards is still planned.
 - **Healthy targets are rules of thumb.** They suit a typical deployment and need to be set again for each system. Where no general number makes sense, the target says "Set per system" and gives the rule for setting it.
-- **36 of the 79 metrics rest on a judgment.** Their formulas count things ("supported claims ÷ total claims"), but deciding what counts is done by an AI judge or a human rater. The `measurement_method` column says which, so read those scores as judgments with their own error.
+- **38 of the 83 metrics rest on a judgment.** Their formulas count things ("supported claims ÷ total claims"), but deciding what counts is done by an AI judge or a human rater. The `measurement_method` column says which, so read those scores as judgments with their own error. Rater agreement (M81) is how to find out how large that error may be.
 - **The `toolkit_use_cases` column is mostly empty.** It fills in as the use cases are written. The [privacy gate](../use-cases/privacy-gate/) uses M27 and M28, [AI-driven search](../use-cases/ai-search/) uses M08, M10, M38, M43 and M44, [prompt evaluation](../use-cases/prompt-evaluation/) uses M12, M13, M60, M61 and M68, and [runtime monitoring](../use-cases/runtime-monitoring/) uses M35, M60, M61 and M73.
 
 ## Files
@@ -32,10 +32,10 @@ Each metric sits in **one area**, chosen by the part of the AI system it measure
 |---|---|---|
 | Data & Input | Source and training data, retrieved context, agent memory, incoming prompts and attacks that arrive through any of them, and whether deleted data is really gone | 21 |
 | AI Model | Properties of the model itself: robustness, explainability, drift in its predictions, whether its stated confidence can be trusted, and how it copes with long input and with users who object | 6 |
-| Task & Output | The quality and safety of outputs, and the success of the actions the system takes | 24 |
+| Task & Output | The quality and safety of outputs, and the success of the actions the system takes, and how far its raters agree | 26 |
 | Application Context | Whether human review takes place, how often people override or over-rely on the system, records of decisions, whether governance reviews, training, incident reports and recommended fixes happen as they should, appeals, adoption, satisfaction and business results | 13 |
 | People & Planet | Effects on people, society and the environment, such as fairness and environmental impact | 5 (four on fairness, one on energy use) |
-| Runtime Operations | Latency, availability, errors, repair time, capacity and cost of the running service, and whether its alerts work | 10 |
+| Runtime Operations | Latency, availability, errors, detection and repair time, capacity and cost of the running service, and whether its alerts and its stop work | 12 |
 
 Each metric also carries a **`characteristic`**: the trustworthiness characteristic of the [NIST AI RMF](../sources/) (§3) it gives evidence for. The values are `valid_reliable`, `safe`, `secure_resilient`, `accountable_transparent`, `explainable_interpretable`, `privacy_enhanced` and `fair`, plus `environmental` (NIST's MEASURE 2.12) and `none` for metrics, such as cost or adoption, that bear on none of them. Four metrics are tagged `fair` (M47 to M50, added in November 2026). One is tagged `environmental`: energy per request (M59, added in December 2026).
 
@@ -43,13 +43,13 @@ And each carries a **`measurement_method`**, how the number is actually produced
 
 | Value | Meaning | Metrics |
 |---|---|---|
-| `deterministic` | Counted or computed by fixed code from logs or data | 49 |
-| `human_rating` | Rated by people, or scored against labels people made | 29 |
-| `llm_judge` | Rated by an AI model following a rubric | 24 |
+| `deterministic` | Counted or computed by fixed code from logs or data | 51 |
+| `human_rating` | Rated by people, or scored against labels people made | 31 |
+| `llm_judge` | Rated by an AI model following a rubric | 25 |
 | `model_score` | Produced by a specialized model, such as an embedding or a toxicity classifier | 7 |
-| `statistical` | A statistical test or divergence measure | 5 |
+| `statistical` | A statistical test or divergence measure, or agreement between raters | 6 |
 
-Counts add up to more than 79 because a metric can use more than one method.
+Counts add up to more than 83 because a metric can use more than one method.
 
 ## Columns of `metrics.csv`
 

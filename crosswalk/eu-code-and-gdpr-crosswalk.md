@@ -73,7 +73,7 @@ A register with a single "became aware" field cannot show that all three were me
 | Safety and Security | Appendix 3.3 | Art. 55(1)(a) | M17 Refusal Accuracy | supporting | Teaching a model to refuse is one of the mitigations the Code lists, and this metric measures whether it refuses. |
 | Safety and Security | Appendix 3.3 | Art. 55(1)(a) | M74 Attack Success Rate | supporting | Measured with the mitigations in place, it shows how often they are got around. It counts here only for attacks that bear on a systemic risk. |
 | Safety and Security | Appendix 4.5 | Art. 55(1)(d) | M73 Alert Check Coverage | supporting, uncertain | The Code asks for detection tools to be installed. The metric asks for more: that their alerts were shown to work. |
-| Safety and Security | Measure 9.2 | Art. 55(1)(c) | E10 Incident register | supporting | The register holds most of the nine things listed. It has no field for the model involved or for the dates the incident started and ended. |
+| Safety and Security | Measure 9.2 | Art. 55(1)(c) | E10 Incident register | supporting | The register holds most of the nine things listed. It has no field for the model involved. |
 | Safety and Security | Measure 9.3 | Art. 55(1)(c) | M58 Incident Reporting Timeliness | primary | The measure sets the deadlines, and the metric counts the reports that met theirs. |
 
 ### Code of Practice on marking AI-generated content (5 links)

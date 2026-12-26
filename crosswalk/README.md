@@ -1,6 +1,6 @@
 # NIST AI RMF crosswalk
 
-The toolkit's 79 metrics mapped onto the 72 subcategories of the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST). It shows where each metric can serve as evidence for the framework, and where the framework asks for something no metric in the catalog provides.
+The toolkit's 83 metrics mapped onto the 72 subcategories of the AI Risk Management Framework (AI RMF 1.0) of the US National Institute of Standards and Technology (NIST). It shows where each metric can serve as evidence for the framework, and where the framework asks for something no metric in the catalog provides.
 
 **Files:** [`nist-ai-rmf-crosswalk.csv`](nist-ai-rmf-crosswalk.csv) (one row per metric and subcategory) · [`../data/nist-ai-rmf.csv`](../data/nist-ai-rmf.csv) (the framework's 19 categories and 72 subcategories, verbatim) · [`../data/metrics.csv`](../data/metrics.csv) (the metrics) · [`evidence-records-crosswalk.csv`](evidence-records-crosswalk.csv) (links from the toolkit's [evidence records](../data/README.md#evidence-records) to subcategories) · [the framework itself](../sources/)
 
@@ -36,7 +36,8 @@ To find the evidence for a subcategory, filter the CSV by `subcategory_id`. To f
 7. Three metrics and five evidence records were added on December 24, 2026. The records and two of the metrics came from duties in the [EU AI Act](eu-ai-act-crosswalk.md) that had nothing in the toolkit to link to, and were then read against the NIST framework like the rest.
 8. Four metrics were added on December 25, 2026 from measures the [Generative AI Profile](nist-genai-profile-crosswalk.md) names (M69 to M72). Their links here are all supporting, because the framework's wording is broader than what each one counts.
 9. Four metrics (M77 to M80) and two evidence records (E11 and E12) were added the same day, after the rest of the wiki's signals were assessed. Another 17 signals were left out, most of them because an existing metric already gives the result or because they belong to a use case on agents that is not written yet.
-10. The tables below are generated from the CSV files by `tools/build_crosswalk_summary.py`, and `tools/check_data.py` checks that every link points at a real metric and a real subcategory.
+10. Four more metrics (M81 to M84) were added that day, from gaps found while reviewing the author's other projects on AI and the published reports of AI incidents. The monitoring plan (E09) and the incident register (E10) were extended in the same review.
+11. The tables below are generated from the CSV files by `tools/build_crosswalk_summary.py`, and `tools/check_data.py` checks that every link points at a real metric and a real subcategory.
 
 ## Findings
 
@@ -44,26 +45,26 @@ To find the evidence for a subcategory, filter the CSV by `subcategory_id`. To f
 
 **The 41 subcategories with no metric are mostly not missing metrics.** The framework describes itself as "outcome-focused and non-prescriptive": it lists outcomes to achieve and defines no metrics of its own, and many of those outcomes are not measurable things. Sorted by what they actually ask for, the 41 fall into two groups:
 
-- **40 ask for something other than a metric:** policies, assigned roles, documented context, risk tolerances, consultation. That is 16 GOVERN subcategories, 13 in MAP, 5 in MANAGE and 6 in MEASURE (1.1 to 1.3, 2.1, 2.2 and 4.1). They are met with other kinds of assets, such as templates, procedures and documented decisions, which this toolkit can offer but a metric catalog cannot. The first assets of that kind here are twelve evidence records, listed at the end of the summary tables. They give evidence for 17 subcategories, and 7 of those have no metric: the documentation file (GOVERN 1.4 and MEASURE 2.1), the system inventory (GOVERN 1.6), the impact assessment (GOVERN 4.2 and MAP 5.1), the incident register (GOVERN 4.3) and the data source register (MAP 2.2).
+- **40 ask for something other than a metric:** policies, assigned roles, documented context, risk tolerances, consultation. That is 16 GOVERN subcategories, 13 in MAP, 5 in MANAGE and 6 in MEASURE (1.1 to 1.3, 2.1, 2.2 and 4.1). They are met with other kinds of assets, such as templates, procedures and documented decisions, which this toolkit can offer but a metric catalog cannot. The first assets of that kind here are twelve evidence records, listed at the end of the summary tables. They give evidence for 18 subcategories, and 7 of those have no metric: the documentation file (GOVERN 1.4 and MEASURE 2.1), the system inventory (GOVERN 1.6), the impact assessment (GOVERN 4.2 and MAP 5.1), the incident register (GOVERN 4.3) and the data source register (MAP 2.2).
 - **1 is hard by nature:** MEASURE 3.2 covers risks for which "metrics are not yet available".
 
 So "metrics reach 31 of 72 subcategories" is a map of where metrics belong, not a coverage score. Three subcategories that had only weak links gained primary evidence on December 24, 2026, from metrics NIST's Playbook names: energy use (M59, MEASURE 2.12), appeals (M64, MEASURE 3.3), and comparison with a simpler alternative or a person (M63, MEASURE 3.1). MEASURE 2.13 was first reached on December 25, 2026, by an uncertain, supporting link.
 
-**The catalog is weighted toward performance, measured on test sets.** 24 of the 79 metrics link to MEASURE 2.3 (performance measured in conditions like deployment), and 10 of them link to nothing else. NIST's guidance for that subcategory warns that performance measured on test data alone is insufficient, and asks for measurement in the deployment context with the people who use the system, and for the differences between the test setting and deployment to be documented. Retrieval and agent metrics in particular say a great deal about how well the system works on a test set and little about its other trustworthiness characteristics.
+**The catalog is weighted toward performance, measured on test sets.** 24 of the 83 metrics link to MEASURE 2.3 (performance measured in conditions like deployment), and 10 of them link to nothing else. NIST's guidance for that subcategory warns that performance measured on test data alone is insufficient, and asks for measurement in the deployment context with the people who use the system, and for the differences between the test setting and deployment to be documented. Retrieval and agent metrics in particular say a great deal about how well the system works on a test set and little about its other trustworthiness characteristics.
 
 **The comparison with not using AI is one metric, and it covers performance only.** The Playbook's guidance for MEASURE 3.1 asks to compare the risks of an AI system with those of simpler or traditional models and with human performance. Improvement over a baseline (M63) compares how well each does the task. Whether the simpler alternative is also safer, fairer or easier to explain takes the other metrics, run on both.
 
 **One gap inside MEASURE remains, and two are only partly closed:**
 
 - **Fairness and bias (MEASURE 2.11) has four metrics, and they cover only what a general number can.** Until November 2026 this was the clearest gap in the catalog. It now measures the gap between groups in outcomes, in error rates and in quality, and stereotyping on a benchmark (M47 to M50). NIST's guidance asks for more than that: context-specific metrics developed with affected communities, attention to small and intersecting groups, and disability inclusion. No general metric supplies those, and the cards say so.
-- **Whether the measurement itself works (MEASURE 2.13) has one metric, and it covers alerts only.** Alert check coverage (M73) tests whether a rule that reports nothing is still able to report. The link is uncertain, because many alert rules watch the system around the AI and not the AI. Whether the other metrics in the catalog measure what they claim to is still a question for a person, and each card's pitfalls are where to start. The evaluation record (E12) keeps what that person needs: who made the reference answers, how far they agreed and what the test leaves out.
+- **Whether the measurement itself works (MEASURE 2.13) has two metrics, and both are supporting.** Rater agreement (M81) shows whether a judged score depends on who gives it. Alert check coverage (M73) tests whether a rule that reports nothing is still able to report. That link is uncertain, because many alert rules watch the system around the AI and not the AI. Whether the other metrics in the catalog measure what they claim to is still a question for a person, and each card's pitfalls are where to start. The evaluation record (E12) keeps what that person needs: who made the reference answers, how far they agreed and what the test leaves out.
 - **Risks that current techniques cannot measure (MEASURE 3.2) have no metric,** by definition. This is the question behind the page on [improving what can't be graded](../improving/).
 
 **Environmental impact (MEASURE 2.12) has one metric, for use and not for training.** NIST asks for indicators of energy and water consumption and emissions, and its subcategory names model training. Energy per request (M59) measures what it takes to run a system, with water and emissions derived from it. A team that uses a hosted model depends on what the provider publishes. Token consumption stays as an uncertain, supporting link.
 
 **Content safety was settled with the Generative AI Profile.** The framework defines safety as not endangering human life, health, property or the environment, which left it open whether toxicity, policy violations and refusals belong under MEASURE 2.6. The Profile answers it: under that subcategory it asks to verify that systems properly handle inappropriate, malicious or illegal requests, and to review outputs for safety. Policy violations and refusals are direct evidence for the first. The toxicity score supports the second, because it is one input to that review. Each link quotes the Profile action it rests on. The Profile also places hateful content under fairness (MEASURE 2.11), which is recorded in [its own crosswalk](nist-genai-profile-crosswalk.md) and not added here.
 
-**Every metric links somewhere.** All 79 have at least one link, and 57 provide primary evidence for at least one subcategory. The other 22 only support.
+**Every metric links somewhere.** All 83 have at least one link, and 57 provide primary evidence for at least one subcategory. The other 26 only support.
 
 ## Summary tables
 
@@ -110,12 +111,12 @@ Each subcategory is shown as its id, marked **bold** where at least one metric i
 | Subcategory | Metrics linked | Of which primary |
 |---|---|---|
 | MEASURE 2.3 | 24 | 21 |
-| MEASURE 2.5 | 19 | 8 |
+| MEASURE 2.5 | 20 | 8 |
 | MEASURE 2.4 | 14 | 11 |
-| MEASURE 2.6 | 8 | 2 |
+| MEASURE 2.6 | 11 | 2 |
 | MEASURE 2.7 | 7 | 2 |
 
-### Uncertain calls (4 of 143 links)
+### Uncertain calls (5 of 150 links)
 
 | Metric | Subcategory | Relation | Why it is uncertain |
 |---|---|---|---|
@@ -123,8 +124,9 @@ Each subcategory is shown as its id, marked **bold** where at least one metric i
 | M35 Availability/Uptime | MANAGE 3.1 | supporting | When the model is a third-party service its availability is one risk to monitor, but NIST frames the monitoring around trustworthiness characteristics, not uptime. |
 | M38 User Satisfaction Score | MEASURE 3.3 | supporting | NIST asks to measure participation in feedback and appeal processes; a satisfaction score is feedback but not a problem-reporting or appeal channel. |
 | M73 Alert Check Coverage | MEASURE 2.13 | supporting | Tests part of the measurement itself: whether a rule that reports nothing is still able to report. Uncertain because the subcategory is about the metrics and processes used to evaluate the AI system, and many alert rules watch the system around it. |
+| M82 Unanswerable Question Handling | MEASURE 2.6 | supporting | The subcategory asks whether a system can fail safely when it operates beyond its knowledge limits, and saying that it cannot answer is a safe way to fail. Uncertain because NIST defines safety by harm to people, property or the environment. |
 
-### Evidence records (12 records, 17 subcategories)
+### Evidence records (12 records, 18 subcategories)
 
 Logs, registers and documents that give evidence without being metrics. A subcategory marked ~~struck~~ has no metric, so the record is the only evidence the toolkit offers for it.
 
@@ -138,8 +140,8 @@ Logs, registers and documents that give evidence without being metrics. A subcat
 | E06 Technical documentation file | For each AI system: what it is for, how it was built and tested, the data and metrics used, its known limits, and the version of the system each part describes | ~~GOVERN 1.4~~ · ~~MEASURE 2.1~~ | none |
 | E07 Impact assessment | For each use of an AI system: the process it is used in, who is affected and how they could be harmed, the human oversight in place, and what happens if a harm occurs | ~~GOVERN 4.2~~ · ~~MAP 5.1~~ | none |
 | E08 AI system inventory | Every AI system the organization builds or uses: its owner, purpose, risk level, status, version, the base model it runs on, and whether it had to be registered with an authority and was | ~~GOVERN 1.6~~ | M54 · M55 · M57 |
-| E09 Monitoring plan | For each system in use: which metrics are watched, where the data comes from, how often each is reviewed and by whom, and what value triggers action | GOVERN 1.5 · MANAGE 4.1 | M54 |
-| E10 Incident register | For each incident or near miss: what happened, when someone became aware of it (one time for each report owed, since each deadline can count from a different moment), its severity, who was affected, what was reported to whom and by which deadline, the cause and the correction | ~~GOVERN 4.3~~ · MANAGE 4.3 | M58 |
+| E09 Monitoring plan | For each system in use: which metrics are watched, where the data comes from, how often each is reviewed and by whom, what value triggers action, and who may stop the system, restart it and retire it | GOVERN 1.5 · MANAGE 2.4 · MANAGE 4.1 | M54 |
+| E10 Incident register | For each incident or near miss: what happened, when it started and ended, when someone became aware of it (one time for each report owed, since each deadline can count from a different moment), its severity, who was affected, when each affected party was identified and when they were told (whether or not a rule requires it), what was reported to whom and by which deadline, the cause and the correction | ~~GOVERN 4.3~~ · MANAGE 4.3 | M58 · M65 · M83 |
 | E11 Data source register | For each source used for training or retrieval: where it came from, what it was collected for, the legal basis or license for using it, who can add to or change it, and every copy made from it, such as search indexes, embedding stores, caches and fine-tuning sets | ~~MAP 2.2~~ · MAP 2.3 · MEASURE 2.10 | M80 |
 | E12 Evaluation record | For each quality figure that is reported: the version of the system tested, the test set and its date, who produced the reference answers and how far they agreed, the threshold used, who owns the criteria, when the test was last run, and the uses the test does not cover | ~~MEASURE 2.1~~ · MEASURE 2.3 · MEASURE 2.13 | M54 |
 

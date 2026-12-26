@@ -201,3 +201,16 @@ The audit rows of M77 to M80 cite S167 and S180 to S188, and those of M10 and M4
 - **S187**, the European Data Protection Board's report on the right to erasure: the summary and the section on backups.
 - **S188**, on recovering text from embeddings: the abstract only.
 - **S189**, a preprint on tracing extracted data: the definition of its five levels and the results on figures missing from quotations.
+
+## Sources for rater agreement, unanswerable questions, detection and stopping
+
+The audit rows of M81 to M84 cite S06, S07, S110 and S190 to S198. S190 to S198 were read on December 25, 2026, each in part.
+
+- **S190**, a survey of agreement coefficients: the sections on chance agreement and on what value is good enough.
+- **S191**, a preprint on correcting an AI judge's scores: the abstract only.
+- **S192** and **S194**, two benchmarks: the abstract and the definitions of the measures. Both were read as preprints.
+- **S193**, a preprint on why models invent answers: the abstract only.
+- **S195**, Mandiant's yearly report on intrusions: the summary on Google Cloud's website. Its figures cover security intrusions in general and not AI systems.
+- **S196**, the UK AI Security Institute's incident report: the timeline and the section on detection.
+- **S197**, Anthropic's review of its own incidents: the passages on the incident of January 2026. The company is reporting on its own model.
+- **S198**, an experiment on shutdown: the abstract and the setup.

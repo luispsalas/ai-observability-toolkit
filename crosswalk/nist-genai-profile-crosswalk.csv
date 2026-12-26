@@ -112,3 +112,6 @@ M77,MP-3.4-005,supporting,no,R07,"Whether reviews took place, and how long they 
 M78,MS-4.2-002,supporting,yes,R02;R07,"People do push back in real conversations, and this imitates it. It is still a scripted test and not observation of real use, which is what the action asks for."
 M79,MS-2.5-001,supporting,no,R02,"A result at one input length says little about another, so results by length guard against the extrapolation the action warns of."
 M80,MG-4.1-006,supporting,yes,,"The action asks to monitor data deletions, for the sake of tracing where content came from. The metric checks that a deletion was completed, which serves privacy first."
+M81,MS-2.13-001,supporting,no,,"The action asks to estimate the variance in structured human feedback, and disagreement between raters is that variance. It does not show that the metric captures the right concept."
+M83,MG-4.1-002,supporting,no,,"The action asks to evaluate how effective monitoring after release is, and the time a problem goes unnoticed is one result to judge it by."
+M84,GV-1.7-001,supporting,no,,The action asks for protocols that ensure a system can be deactivated. The metric shows whether the protocol works.

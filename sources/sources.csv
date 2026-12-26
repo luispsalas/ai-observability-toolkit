@@ -188,3 +188,12 @@ S186,RULER: What's the Real Context Size of Your Long-Context Language Models?,C
 S187,2025 Coordinated Enforcement Action: Implementation of the right to erasure by controllers,European Data Protection Board,2026,adopted 2026-02-10,https://www.edpb.europa.eu/system/files/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf,report
 S188,Text Embeddings Reveal (Almost) As Much As Text,John X. Morris et al.,2023,EMNLP 2023; arXiv:2310.06816,https://arxiv.org/abs/2310.06816,paper
 S189,gTrex: Making LLM Extractions Auditable. Compliance-Grade Provenance with Five Levels of Grounding and Guarded Repair,"A. Orhun Gun, Pierre Jinghong Liang",2026,arXiv:2612.09958,https://arxiv.org/abs/2612.09958,preprint
+S190,Inter-Coder Agreement for Computational Linguistics,"Ron Artstein, Massimo Poesio",2008,Computational Linguistics; doi:10.1162/coli.07-034-R2,https://aclanthology.org/J08-4004/,paper
+S191,How to Correctly Report LLM-as-a-Judge Evaluations,Chungpa Lee et al.,2025,arXiv:2511.21140,https://arxiv.org/abs/2511.21140,preprint
+S192,AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions,Polina Kirichenko et al.,2025,arXiv:2506.09038,https://arxiv.org/abs/2506.09038,preprint
+S193,Why Language Models Hallucinate,Adam Tauman Kalai et al.,2025,arXiv:2509.04664,https://arxiv.org/abs/2509.04664,preprint
+S194,Measuring short-form factuality in large language models,Jason Wei et al.,2024,arXiv:2411.04368,https://arxiv.org/abs/2411.04368,preprint
+S195,"M-Trends 2026: Data, Insights, and Strategies From the Frontlines",Google Cloud (Mandiant),2026,cloud.google.com/blog/topics/threat-intelligence/m-trends-2026,https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026,report
+S196,Security Incident INC-2026-07-28-01,UK AI Security Institute,2026,"technical incident report, 2026-08-04",https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf,report
+S197,An alignment assessment of recent cybersecurity incidents,Anthropic,2026,published 2026-09-09,https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents,report
+S198,Incomplete Tasks Induce Shutdown Resistance in Some Frontier LLMs,Jeremy Schlatter et al.,2025,TMLR 2026; arXiv:2509.14260,https://arxiv.org/abs/2509.14260,paper

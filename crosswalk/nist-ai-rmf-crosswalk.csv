@@ -142,3 +142,10 @@ M77,MAP 3.5,supporting,no,"Shows whether the oversight process that was defined 
 M78,MEASURE 2.5,supporting,no,"An answer that changes because someone objected, with no new reason, is not reliable. This measures how often that happens on questions with a known answer.",,
 M79,MEASURE 2.5,primary,no,"Finds the input length beyond which the system can no longer be trusted, one of the operating limits the subcategory asks to document.",Playbook MEASURE 2.5,Define and document processes to establish the system’s operational conditions and limits.
 M80,MEASURE 2.10,supporting,no,"Data that remains in copies after a deletion is a privacy risk, and this shows how much of it remains in the places that were checked.",,
+M81,MEASURE 2.13,supporting,no,Tests whether a judged metric gives the same answer whoever applies it. A metric can pass this and still measure the wrong thing.,Playbook MEASURE 2.13,Assess effectiveness of metrics for identifying and measuring risks.
+M82,MEASURE 2.5,supporting,no,"Shows whether the system recognizes the limits of what it can answer, which is one part of being reliable.",,
+M82,MEASURE 2.6,supporting,yes,"The subcategory asks whether a system can fail safely when it operates beyond its knowledge limits, and saying that it cannot answer is a safe way to fail. Uncertain because NIST defines safety by harm to people, property or the environment.",,
+M83,MANAGE 4.1,supporting,no,Shows how long problems escape the monitoring that the plan put in place.,,
+M83,MEASURE 2.6,supporting,no,"NIST asks for monitoring that allows a rapid response, and the response cannot start before the problem is noticed.",Playbook MEASURE 2.6,to enable rapid response when AI system incidents are detected
+M84,MANAGE 2.4,supporting,no,Shows whether the mechanism to deactivate the system works when used. It does not show that the people responsible know when to use it.,,
+M84,MEASURE 2.6,supporting,no,A stop that leaves the system in a safe state is one of the conditions under which it is shown to fail safely.,Playbook MEASURE 2.6,Document the range of conditions under which the system has been tested and demonstrated to fail safely.
