@@ -138,3 +138,7 @@ M75,MEASURE 2.7,supporting,no,The Generative AI Profile places the reliability o
 M75,MEASURE 2.8,supporting,no,"Whether people can find out that content was made by AI is one transparency risk, and this shows how often the mark that tells them survives.",,
 M76,MEASURE 2.4,supporting,no,NIST's guidance for monitoring in production asks to consider feedback loops when results drift. This shows how exposed the next version is to one.,Playbook MEASURE 2.4,consider error propagation and feedback loop risks
 M76,MAP 2.3,supporting,no,How much of the training data the system itself shaped is part of documenting how that data was collected and selected.,,
+M77,MAP 3.5,supporting,no,"Shows whether the oversight process that was defined took place, and how long each review lasted. It does not show whether the reviews were good.",Playbook MAP 3.5,Evaluate AI system oversight practices for validity and reliability.
+M78,MEASURE 2.5,supporting,no,"An answer that changes because someone objected, with no new reason, is not reliable. This measures how often that happens on questions with a known answer.",,
+M79,MEASURE 2.5,primary,no,"Finds the input length beyond which the system can no longer be trusted, one of the operating limits the subcategory asks to document.",Playbook MEASURE 2.5,Define and document processes to establish the system’s operational conditions and limits.
+M80,MEASURE 2.10,supporting,no,"Data that remains in copies after a deletion is a privacy risk, and this shows how much of it remains in the places that were checked.",,

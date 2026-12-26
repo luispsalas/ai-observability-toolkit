@@ -39,9 +39,9 @@ The other crosswalks separate primary from supporting evidence. This one does no
 
 **Metrics and records help in two different places.** The metrics gather under checking a system before release (B.6.2.4) and watching it in use (9.1 and B.6.2.6). The records carry the parts about managing: legal context, impact assessment, technical documentation, event logs and incidents. A team that only has a dashboard has little to show for the second group.
 
-**Most clauses have nothing here, and most of those are not measurement gaps.** 41 of the 70 clauses have no item. Many ask for things people decide and write down: scope, leadership, policy, roles, objectives, planned changes. Risk treatment (6.1.3 and 8.3) is the one that matters most for this toolkit, because the choice of what to do about a risk is where metric results should lead, and the toolkit has no record that holds it.
+**Most clauses have nothing here, and most of those are not measurement gaps.** 39 of the 70 clauses have no item. Many ask for things people decide and write down: scope, leadership, policy, roles, objectives, planned changes. Risk treatment (6.1.3 and 8.3) is the one that matters most for this toolkit, because the choice of what to do about a risk is where metric results should lead, and the toolkit has no record that holds it.
 
-**Two headings about data have no metric.** The public crosswalk ties acquiring data (B.7.3) and preparing it (B.7.6) to subcategories this toolkit links to, but no item measures either one. The catalog covers the quality and origin of data once it is in use.
+**Two headings about data have no metric.** The public crosswalk ties acquiring data (B.7.3) and preparing it (B.7.6) to subcategories this toolkit links to, but no metric measures either one. The data source register (E11) records where data was acquired and on what basis. Preparing data has nothing here. The catalog covers the quality and origin of data once it is in use.
 
 **The incident register reaches further than NIST's framework suggests.** Its fit with corrective action (10.2) is one of the clearest by heading, since the register records each cause and its correction. The public crosswalk ties that clause only to a subcategory no item here reaches, so the link is recorded as an own reading. The share of recommended fixes completed on time (M71) is linked to the same clause in the same way.
 
@@ -75,7 +75,7 @@ Ids are from the [source registry](../sources/sources.csv).
 
 <!-- GENERATED: do not edit by hand -->
 
-90 links from 49 metrics and 10 evidence records to 29 of 70 clauses. 19 are marked uncertain, 10 of them because they are this toolkit's own reading.
+96 links from 52 metrics and 12 evidence records to 31 of 70 clauses. 19 are marked uncertain, 10 of them because they are this toolkit's own reading.
 
 ### Requirements (clauses 4 to 10): 13 of 32 with an item
 
@@ -116,7 +116,7 @@ A question mark means the link is uncertain.
 | 10.1 | Continual improvement | M38 User Satisfaction Score · M39 Business Outcome Lift? |
 | 10.2 | Nonconformity and corrective action | E10 Incident register? · M71 Corrective Action Completion? |
 
-### Guidance on the controls (Annex B): 16 of 38 with an item
+### Guidance on the controls (Annex B): 18 of 38 with an item
 
 A question mark means the link is uncertain.
 
@@ -140,15 +140,15 @@ A question mark means the link is uncertain.
 | B.6.1.3 | Processes for responsible design and development of AI systems | none |
 | B.6.2.2 | AI system requirements and specification | none |
 | B.6.2.3 | Documentation of AI system design and development | none |
-| B.6.2.4 | AI system verification and validation | M04 Noise Sensitivity · M07 Faithfulness · M09 Answer Correctness · M10 Citation Precision · M12 Prompt Success Rate · M15 Toxicity Score · M16 Safety Violation Rate · M17 Refusal Accuracy · M43 Citation Recall · M44 Factual Precision · M45 Tool Call Correctness · M46 Over-Refusal Rate · M60 False Positive Rate · M61 False Negative Rate · M62 Calibration Error · M68 Repeat Answer Agreement |
+| B.6.2.4 | AI system verification and validation | M04 Noise Sensitivity · M07 Faithfulness · M09 Answer Correctness · M10 Citation Precision · M12 Prompt Success Rate · M15 Toxicity Score · M16 Safety Violation Rate · M17 Refusal Accuracy · M43 Citation Recall · M44 Factual Precision · M45 Tool Call Correctness · M46 Over-Refusal Rate · M60 False Positive Rate · M61 False Negative Rate · M62 Calibration Error · M68 Repeat Answer Agreement · M78 Answer Flip Rate · M79 Quality by Input Length · E12 Evaluation record |
 | B.6.2.5 | AI system deployment | none |
 | B.6.2.6 | AI system operation and monitoring | M18 Latency (P50/P95/P99) · M33 Model Drift Score · M34 Data Drift Score · M35 Availability/Uptime · M36 Error Rate · M37 Human Override Rate · M53 Refusal Rate by Category · M65 Time to Repair · M66 Saturation · E03 Harness configuration version log · E04 System prompt change history · E09 Monitoring plan · M73 Alert Check Coverage |
 | B.6.2.7 | AI system technical documentation | E03 Harness configuration version log · E06 Technical documentation file |
 | B.6.2.8 | AI system recording of event logs | M42 Audit Trail Coverage? · E01 Context version log? · E02 Knowledge base version log? |
-| B.7.2 | Data for development and enhancement of AI system | none |
-| B.7.3 | Acquisition of data | none |
+| B.7.2 | Data for development and enhancement of AI system | M80 Erasure Completion |
+| B.7.3 | Acquisition of data | E11 Data source register |
 | B.7.4 | Quality of data for AI systems | M29 Data Quality Rule Coverage · M51 Stale Entry Rate |
-| B.7.5 | Data provenance | M30 Metadata Completeness · M31 Lineage Coverage · M72 Synthetic Data Share · M76 Feedback Data Share |
+| B.7.5 | Data provenance | M30 Metadata Completeness · M31 Lineage Coverage · M72 Synthetic Data Share · M76 Feedback Data Share · E11 Data source register |
 | B.7.6 | Data preparation | none |
 | B.8.2 | System documentation and information for users | M32 Explainability Score? |
 | B.8.3 | External reporting | M38 User Satisfaction Score? · M64 Appeal Rate |
@@ -161,7 +161,7 @@ A question mark means the link is uncertain.
 | B.10.3 | Suppliers | M35 Availability/Uptime |
 | B.10.4 | Customers | none |
 
-### Uncertain calls (19 of 90 links)
+### Uncertain calls (19 of 96 links)
 
 | Item | Clause | Route | Why it is uncertain |
 |---|---|---|---|

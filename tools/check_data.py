@@ -23,7 +23,7 @@ OPTIONAL = {"toolkit_use_cases"}  # filled in as use cases are written
 
 # How many rows the checks expect to see. A check that inspects fewer rows than
 # this fails loudly instead of passing quietly on an empty or truncated file.
-EXPECTED_METRICS = 75
+EXPECTED_METRICS = 79
 EXPECTED_AREAS = 6
 EXPECTED_NIST = (19, 72)  # AI RMF 1.0 categories, subcategories
 
@@ -40,7 +40,7 @@ FUNCTION_CODES = {"GOVERN": "GV", "MAP": "MP", "MEASURE": "MS", "MANAGE": "MG"}
 
 # Evidence records: logs and registers that must exist and be kept current. They have no
 # calculation and no target, so they do not take the metric card.
-EXPECTED_RECORDS = 10
+EXPECTED_RECORDS = 12
 RECORD_COLUMNS = ["id", "name", "holds", "kept_by", "retention_and_freshness", "feeds_metrics"]
 RECORD_LINK_COLUMNS = ["record_id", "subcategory_id", "rationale", "basis", "basis_quote"]
 

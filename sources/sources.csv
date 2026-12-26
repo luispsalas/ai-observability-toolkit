@@ -178,3 +178,13 @@ S176,Data Feedback Loops: Model-driven Amplification of Dataset Biases,"Rohan Ta
 S177,Runaway Feedback Loops in Predictive Policing,Danielle Ensign et al.,2018,PMLR 81:1-12; arXiv:1706.09847,https://proceedings.mlr.press/v81/ensign18a.html,paper
 S178,Retraining Seeks Stable Signals,Moritz Hardt,2026,arXiv:2607.15623,https://arxiv.org/abs/2607.15623,preprint
 S179,The Denominator Problem in AI Governance,Michael A. Santoro,2026,"Tech Policy Press, published 2026-04-24, read 2026-12-25",https://techpolicy.press/the-denominator-problem-in-ai-governance,report
+S180,Guidelines on Automated individual decision-making and Profiling for the purposes of Regulation 2016/679,Article 29 Data Protection Working Party,2018,"WP251rev.01, revised and adopted 2018-02-06",https://ec.europa.eu/newsroom/article29/redirection/document/49826,report
+S181,The Flaws of Policies Requiring Human Oversight of Government Algorithms,Ben Green,2022,"Computer Law & Security Review, volume 45; arXiv:2109.05067",https://arxiv.org/abs/2109.05067,paper
+S182,Towards Understanding Sycophancy in Language Models,Mrinank Sharma et al.,2023,arXiv:2310.13548,https://arxiv.org/abs/2310.13548,preprint
+S183,SycEval: Evaluating LLM Sycophancy,Aaron Fanous et al.,2025,AIES 2025; arXiv:2502.08177,https://arxiv.org/abs/2502.08177,paper
+S184,Lost in the Middle: How Language Models Use Long Contexts,Nelson F. Liu et al.,2023,accepted by TACL; arXiv:2307.03172,https://arxiv.org/abs/2307.03172,paper
+S185,"Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models",Mosh Levy et al.,2024,ACL 2024; arXiv:2402.14848,https://arxiv.org/abs/2402.14848,paper
+S186,RULER: What's the Real Context Size of Your Long-Context Language Models?,Cheng-Ping Hsieh et al.,2024,COLM 2024; arXiv:2404.06654,https://arxiv.org/abs/2404.06654,paper
+S187,2025 Coordinated Enforcement Action: Implementation of the right to erasure by controllers,European Data Protection Board,2026,adopted 2026-02-10,https://www.edpb.europa.eu/system/files/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf,report
+S188,Text Embeddings Reveal (Almost) As Much As Text,John X. Morris et al.,2023,EMNLP 2023; arXiv:2310.06816,https://arxiv.org/abs/2310.06816,paper
+S189,gTrex: Making LLM Extractions Auditable. Compliance-Grade Provenance with Five Levels of Grounding and Guarded Repair,"A. Orhun Gun, Pierre Jinghong Liang",2026,arXiv:2612.09958,https://arxiv.org/abs/2612.09958,preprint

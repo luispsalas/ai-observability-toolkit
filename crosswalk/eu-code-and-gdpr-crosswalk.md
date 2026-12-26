@@ -4,7 +4,7 @@ Three European texts sit beside the AI Act and ask for evidence this toolkit can
 
 - **The General-Purpose AI Code of Practice** (July 10, 2025) is a voluntary code. The [EU AI Act](eu-ai-act-crosswalk.md) lets the providers of general-purpose AI models rely on it to show that they meet Articles 53 and 55. It turns those short articles into concrete steps, deadlines and documents. On this page, "the Code" means this one.
 - **The Code of Practice on Transparency of AI-Generated Content** (June 10, 2026), called the marking code here, is also voluntary. It does the same for Article 50: how to mark generated content so that software can recognize it, how to test that, and how to label deepfakes.
-- **The General Data Protection Regulation (GDPR)** is the law on personal data. It matters here for the two metrics that measure how well a detector finds personal data, and for reporting a breach.
+- **The General Data Protection Regulation (GDPR)** is the law on personal data. It matters here for finding personal data, deleting it, recording where it is, reviewing automated decisions and reporting a breach.
 
 **Files:** [`eu-code-and-gdpr-crosswalk.csv`](eu-code-and-gdpr-crosswalk.csv) (one row per item and section) · [the official texts](../sources/#code-of-practice-and-gdpr)
 
@@ -13,7 +13,7 @@ Three European texts sit beside the AI Act and ask for evidence this toolkit can
 - **It is not legal advice and gives no compliance verdict.** The Code says of itself that following it "does not constitute conclusive evidence of compliance". A link here says less than that: an item can supply part of the evidence.
 - **The Code concerns few organizations.** It is for companies that provide a general-purpose AI model and choose to sign. The Safety and Security chapter concerns only the most advanced models, those with systemic risk. If you build on someone else's model, it tells you what to ask that provider for, if the provider has signed.
 - **The marking code is for whoever offers a system that generates content, and whoever publishes its output.** Following it does not prove compliance either, and it says so in the same words. Five of its measures are linked. How a label has to look, and the exceptions for artistic work and edited text, are left out because no metric here shows them.
-- **It is not a map of the GDPR.** Only four provisions are linked. Lawful basis, people's rights, impact assessments and most other duties are left out, because no metric here shows them.
+- **It is not a map of the GDPR.** Only seven provisions are linked. The conditions for a lawful basis, most of people's rights, impact assessments and most other duties are left out, because nothing here shows them.
 - **It is one person's mapping.** No lawyer or independent reviewer has checked it. The uncertain links are marked in the tables.
 - **The GDPR may change.** A proposal to amend it, the Digital Omnibus, was still being negotiated as of December 13, 2026. The Council supports a longer deadline for reporting a breach ([European Parliament](https://www.europarl.europa.eu/legislative-train/theme-a-new-plan-for-europe-s-sustainable-prosperity-and-competitiveness/file-digital-package)). The text quoted here is the one in force.
 
@@ -39,12 +39,16 @@ A register with a single "became aware" field cannot show that all three were me
 
 **The marking code allows for weaker marks on short text.** Text cannot carry metadata, so a watermark alone is accepted for it. The code requires one above 200 tokens and acknowledges that it may be less reliable than in long text. Report the detection rate for text by length.
 
+**Deleting a record is not finished until its copies are gone.** AI systems add copies that are easy to forget: search indexes, embedding stores, caches and fine-tuning sets. In 2025, data protection authorities questioned 764 organizations about erasure, and half of the authorities [raised concerns about backups](https://www.edpb.europa.eu/system/files/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf). Their report recommends checking that erasure was carried out and being able to demonstrate it. Erasure completion (M80) is that check, and it can only cover the copies listed in the data source register (E11).
+
+**A review counts only if the person can change the decision.** The GDPR gives people the right not to be subject to certain decisions based solely on automated processing. [EU guidance](https://ec.europa.eu/newsroom/article29/redirection/document/49826) says that human involvement has to be meaningful, by someone with the authority and competence to change the decision. Human review coverage (M77) shows that reviews took place, and is marked uncertain for that reason.
+
 **The Code reads cybersecurity as protecting the model from theft.** Its security commitment is about unauthorized release, access and theft. Resistance to prompt injection (M13) is linked instead to the part on testing whether safety measures hold up. The same metric's link to Article 55(1)(d) in the [Act crosswalk](eu-ai-act-crosswalk.md) is now marked uncertain for this reason.
 
 ## How it was made
 
 1. The Code's three chapters and its form were downloaded from the European Commission's website, as was the marking code, and the GDPR from the Publications Office of the EU. Copies are kept in [`../sources/`](../sources/#code-of-practice-and-gdpr).
-2. All three chapters, the form, the measures of the marking code, and the GDPR articles on principles, protection by design, security and breaches were read against the metrics and records. A link was kept only where the item's output is something the section would use. An item that covers only part of what a section asks for is marked supporting.
+2. All three chapters, the form, the measures of the marking code, and the GDPR articles on principles, erasure, automated decisions, records of processing, protection by design, security and breaches were read against the metrics and records. A link was kept only where the item's output is something the section would use. An item that covers only part of what a section asks for is marked supporting.
 3. Each Code link also names the duty in the Act it serves. The Safety and Security chapter cites Article 55(1) as a whole, so the choice of point (a), (b), (c) or (d) is this toolkit's reading. The marking code's two sections number their measures alike, so its links name the section as well.
 4. `tools/check_data.py` checks that every quote appears word for word in the section the link names. GDPR quotes must appear both in the regulation as published and in the consolidated text.
 
@@ -82,7 +86,7 @@ A register with a single "became aware" field cannot show that all three were me
 | Section 1, Measure 4.3 | Art. 50(2) | M57 AI Literacy Training Coverage | supporting | Counts how many of the people who need this training have completed it. |
 | Section 2, Measure 2.2 | Art. 50(4) | M57 AI Literacy Training Coverage | supporting | Counts how many of the people who label content have been trained. The code encourages training and leaves its form open. |
 
-### GDPR (5 links)
+### GDPR (8 links)
 
 | Provision | Item | Relation | Why |
 |---|---|---|---|
@@ -91,6 +95,9 @@ A register with a single "became aware" field cannot show that all three were me
 | Art. 32(1)(d) | M28 PII Detection Precision | supporting, uncertain | A false alarm exposes nobody, so precision is not evidence of protection. It shows whether people can keep acting on the alerts. |
 | Art. 33(1) | M58 Incident Reporting Timeliness | primary | The article sets the deadline, and the metric counts the notifications that met it. |
 | Art. 33(5) | E10 Incident register | primary | The register is the documentation the article requires, for every breach and not only those that are notified. |
+| Art. 17(1) | M80 Erasure Completion | supporting | Shows whether a deletion reached every copy that was checked. It does not show whether it was done without undue delay unless the time is counted from the request. |
+| Art. 22(1) | M77 Human Review Coverage | supporting, uncertain | Shows how many of these decisions a person reviewed. Uncertain because a review counts only if it is meaningful, and a count cannot show that. |
+| Art. 30(1) | E11 Data source register | supporting | The register holds part of what this record needs, for the data that AI systems use: the sources, their purpose and where copies went. |
 
 <!-- END GENERATED -->
 

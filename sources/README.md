@@ -190,3 +190,14 @@ The audit rows of M74 to M76 cite S47, S51, S73 and S169 to S178, and the [EU AI
 - **S171** to **S174**, **S176** and **S177**, the research papers: the abstract, and the passages behind each figure in the full text. None was read from start to end. S171, S172 and S174 were read as preprints.
 - **S175** and **S178**, both preprints of 2026: the abstract and introduction.
 - **S179**, an opinion article on incident rates: most of the article.
+
+## Sources for the metrics taken from the wiki's signals
+
+The audit rows of M77 to M80 cite S167 and S180 to S188, and those of M10 and M43 cite S189. S180 to S189 were read on December 25, 2026.
+
+- **S180**, EU guidance on automated decisions: the passage on human involvement. The European Data Protection Board later endorsed these guidelines.
+- **S181**, on policies that require human oversight: the abstract only.
+- **S182** to **S186**, the research papers: the abstract, and the passages behind each figure in the full text. None was read from start to end. S182 was read as a preprint.
+- **S187**, the European Data Protection Board's report on the right to erasure: the summary and the section on backups.
+- **S188**, on recovering text from embeddings: the abstract only.
+- **S189**, a preprint on tracing extracted data: the definition of its five levels and the results on figures missing from quotations.
